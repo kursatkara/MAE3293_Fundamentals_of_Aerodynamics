@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  Browser audit of the built pages (index.html, lessons/*.html and calculators/*.html) with Playwright,
+  Browser audit of the built pages (index.html, lessons, calculators and playgrounds) with Playwright,
   at desktop width in the light theme and at phone width in the dark theme:
   duplicate ids, unlabeled inputs, NaN/undefined in figures and readouts, heading
   skips, unlabeled SVG figures, broken in-page anchors, horizontal overflow,
@@ -13,7 +13,8 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const course = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/course.json'), 'utf8'));
 const pages = ['index.html', ...course.lessons.map(L => 'lessons/' + L.slug + '.html'),
-  ...course.calculators.filter(C => !C.legacy).map(C => 'calculators/' + C.slug + '.html')];
+  ...course.calculators.filter(C => !C.legacy).map(C => 'calculators/' + C.slug + '.html'),
+  ...course.playgrounds.map(P => 'playgrounds/' + P.slug + '.html')];
 
 (async () => {
   const b = await chromium.launch(); let problems = 0;

@@ -1,4 +1,4 @@
-  <p class="lede">Interactive lessons and calculators for MAE 3293, Fundamentals of Aerodynamics, at Oklahoma State University. Each lesson pairs the derivations with figures computed live from the exact relations for a calorically perfect gas: change the Mach number, the geometry, or the back pressure and the wave pattern, the pressure distribution, and the forces update at once. The lessons follow Kursat Kara’s lecture notes and J. D. Anderson, <i>Fundamentals of Aerodynamics</i>.</p>
+  <p class="lede">Interactive lessons, playgrounds and calculators for MAE 3293, Fundamentals of Aerodynamics, at Oklahoma State University. Each lesson pairs the derivations with figures computed live from the exact relations for a calorically perfect gas: change the Mach number, the geometry, or the back pressure and the wave pattern, the pressure distribution, and the forces update at once. The lessons follow Kursat Kara’s lecture notes and J. D. Anderson, <i>Fundamentals of Aerodynamics</i>.</p>
 
   <div class="home-grid">
     <section class="sec" id="lessons" aria-labelledby="h-lessons">
@@ -6,6 +6,12 @@
       <ol class="chapters">
 {{chapters}}
       </ol>
+    </section>
+
+    <section class="sec" id="playgrounds" aria-labelledby="h-plays">
+      <div class="sechead"><p class="eyebrow">Experiments</p><h2 id="h-plays">Playgrounds</h2></div>
+      <p class="lede">Each playground is one experiment that fills the page. Change the flow and the geometry, follow a short tutorial, guess an answer before the figure shows it, or compare two cases. Select any part of the figure for the equation behind it, with its numbers.</p>
+{{playgrounds}}
     </section>
 
     <section class="sec" id="calculators" aria-labelledby="h-calcs">
@@ -19,7 +25,7 @@
     <section class="sec" id="using" aria-labelledby="h-using">
       <div class="sechead"><p class="eyebrow">Notes</p><h2 id="h-using">Using the lessons</h2></div>
       <div class="prose">
-        <p>The ratio of specific heats, γ, in the top bar of each lesson and calculator applies to every figure and value on that page. The theme and text size follow the setting chosen on the calculator.</p>
+        <p>The ratio of specific heats, γ, in the top bar of each lesson and calculator applies to every figure and value on that page. The playgrounds use air with γ = 1.4. The theme and text size follow the setting chosen on the calculator.</p>
         <p>Corrections and suggestions are welcome through the <a href="{{repo}}/issues" target="_blank" rel="noopener">issue tracker</a>.</p>
       </div>
     </section>

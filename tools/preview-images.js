@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /*
   Link-preview images (1200 x 630, Open Graph / Twitter) rendered from the built pages
-  with Playwright:  assets/<slug>-preview.png for each lesson and calculator, and assets/course-preview.png
+  with Playwright:  assets/<slug>-preview.png for each lesson and calculator, assets/<slug>-playground-preview.png for each playground, and assets/course-preview.png
   for the course home (made from the lesson previews, so run it after them).
-  Run after `npm run build`:  node tools/preview-images.js [slug ...]
+  Run after `npm run build`:  node tools/preview-images.js [slug ...]   (playground:<slug> for a playground)
   A new lesson needs an entry in CARDS: the figure to show and how to set it up.
 */
 const fs = require('fs'), path = require('path');
@@ -74,29 +74,33 @@ const CARDS = {
   }
 };
 
+// The playgrounds share one card: the figure at its first values. A slug may also be that of a lesson, so their images end in -playground.
+course.playgrounds.forEach(P => { CARDS['playground:' + P.slug] = { dir: 'playgrounds', file: P.slug, eyebrow: 'MAE 3293 · Playground', title: P.title, blurb: P.summary, cols: '330px 1fr', setup: async p => {},
+  figure: () => { const s = document.getElementById('pg_svg').cloneNode(true); s.querySelectorAll('.grip').forEach(e => e.remove()); return s.outerHTML; } }; });
+
 async function card(b, L) {
   const C = CARDS[L.slug]; if (!C) { console.log('no CARDS entry for', L.slug); return; }
   const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
   await p.emulateMedia({ colorScheme: 'light' });
-  await p.goto('file://' + path.join(ROOT, C.dir || 'lessons', L.slug + '.html')); await p.waitForTimeout(800);
+  await p.goto('file://' + path.join(ROOT, C.dir || 'lessons', (C.file || L.slug) + '.html')); await p.waitForTimeout(800);
   await p.evaluate(() => { try { localStorage.removeItem('theme'); } catch (e) {} document.documentElement.setAttribute('data-theme', 'light'); });
   await C.setup(p); await p.waitForTimeout(400);
-  const fig = await p.evaluate(C.figure);
+  const fig = await p.evaluate(C.figure), name = C.file ? C.file + '-playground-preview.png' : L.slug + '-preview.png';
   await p.evaluate(([L, C, fig]) => {
     document.body.innerHTML = `<div style="width:1200px;height:630px;box-sizing:border-box;padding:40px 52px;display:grid;grid-template-columns:${C.cols};gap:28px;align-items:center;background:var(--bg);border-top:10px solid var(--accent)">
       <div style="display:flex;flex-direction:column;gap:18px">
         <p class="eyebrow" style="font-size:17px">${C.eyebrow}</p>
-        <h1 style="font-size:52px;line-height:1.05">${L.title}</h1>
+        <h1 style="font-size:${C.size}px;line-height:1.05">${L.title}</h1>
         <p style="font-size:21px;color:var(--muted);line-height:1.4">${C.blurb}</p>
         <p style="font-size:16px;color:var(--muted)">Kursat Kara · Oklahoma State University</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px">${fig}</div></div>`;
     document.querySelectorAll('svg').forEach(s => { s.style.width = '100%'; s.style.height = 'auto'; s.style.minWidth = '0'; });
     document.body.style.padding = '0'; document.body.style.margin = '0';
-  }, [{ title: C.title || L.title }, { cols: C.cols, blurb: C.blurb, eyebrow: C.eyebrow || 'MAE 3293 · Interactive lesson' }, fig]);
+  }, [{ title: C.title || L.title }, { size: C.file ? 42 : 52, cols: C.cols, blurb: C.blurb, eyebrow: C.eyebrow || 'MAE 3293 · Interactive lesson' }, fig]);
   await p.waitForTimeout(300);
-  await p.screenshot({ path: path.join(ROOT, 'assets', L.slug + '-preview.png') });
-  console.log('assets/' + L.slug + '-preview.png'); await p.close();
+  await p.screenshot({ path: path.join(ROOT, 'assets', name) });
+  console.log('assets/' + name); await p.close();
 }
 
 async function home(b) {
@@ -124,7 +128,7 @@ async function home(b) {
 (async () => {
   const only = process.argv.slice(2);
   const b = await chromium.launch();
-  for (const L of [...course.lessons, ...course.calculators.filter(C => !C.legacy)]) if (!only.length || only.includes(L.slug)) await card(b, L);
+  for (const L of [...course.lessons, ...course.calculators.filter(C => !C.legacy), ...course.playgrounds.map(P => ({ slug: 'playground:' + P.slug }))]) if (!only.length || only.includes(L.slug)) await card(b, L);
   await home(b);
   await b.close();
 })();

@@ -3,9 +3,9 @@
   Build the course site from src/.
 
     npm install        # once: MathJax and the two font packages
-    npm run build      # writes index.html and lessons/*.html
+    npm run build      # writes index.html, lessons/*.html, calculators/*.html and playgrounds/*.html
 
-  Each lesson is assembled from the shared templates, styles and scripts plus
+  Each page is assembled from the shared templates, styles and scripts plus
   its own body.html and modules.js, then made self-contained: the fonts are
   embedded as data URIs and every \( … \) and \[ … \] is pre-rendered by
   MathJax to inline SVG. The published pages make no network requests, so they
@@ -29,7 +29,7 @@ const head = o => fill(rd('src/templates/head.html'), {
   title: o.title, description: esc(o.description), url: o.url, image: o.image,
   image_alt: esc(o.image_alt), favicon: FAVICON, style: o.style || STYLE });
 const header = o => fill(rd('src/templates/header.html'), {
-  calculators: course.base + '#calculators', gamma: '', home_label: 'Course home', ...o });
+  calculators: course.base + '#calculators', playgrounds: course.base + '#playgrounds', gamma: '', home_label: 'Course home', ...o });
 const footer = () => fill(rd('src/templates/footer.html'), { repo: course.repo, doi: course.doi });
 const stripNode = js => js.split('\n').filter(l => !/module\.exports/.test(l)).join('\n');
 const GAMMA = '<div class="gamma-box"><label for="gamma">γ</label><input type="number" id="gamma" value="1.4" min="1.05" max="1.67" step="0.01" aria-describedby="gammaHelp"><span id="gammaHelp" class="note">all figures</span></div>\n      ';
@@ -64,7 +64,17 @@ function lessonPage(L, i) {
                     image: course.base + 'assets/' + L.slug + '-preview.png', image_alt: L.image_alt });
   html += header({ eyebrow: `MAE 3293 · Fundamentals of Aerodynamics · Chapter ${L.chapter}`, h1: L.title,
                    gamma: GAMMA, home: course.base });
-  html += rd(dir + 'body.html') + pager + footer();
+  // playgrounds that use this lesson, from the manifest
+  const plays = course.playgrounds.filter(P => (P.lessons || []).some(x => x[0] === L.slug));
+  const tryIt = plays.length ? `
+      <section class="sec" id="playgrounds" aria-labelledby="h-playgrounds">
+        <div class="sechead"><p class="eyebrow">Experiment</p><h2 id="h-playgrounds">Playgrounds for this chapter</h2></div>
+        <ul class="related">
+${plays.map(P => `          <li><a href="${playURL(P)}">${P.title}</a><span>${P.summary}</span></li>`).join('\n')}
+        </ul>
+      </section>
+` : '';
+  html += rd(dir + 'body.html') + tryIt + pager + footer();
   const js = L.scripts.map(s => stripNode(rd('src/shared/' + s))).join('\n')
     + '\n' + rd(dir + 'modules.js') + '\n' + rd('src/shared/theme.js') + '\n' + rd('src/shared/lesson.js');
   return html + pageScript(js);
@@ -89,13 +99,10 @@ function calcPage(C) {
                    gamma: GAMMA, home: course.base });
   html += calcNav(C) + rd(dir + 'body.html');
   if (C.lessons && C.lessons.length) {
-    const L = slug => course.lessons.find(x => x.slug === slug);
     html += `
       <section class="sec" id="lessons" aria-labelledby="h-lessons">
         <div class="sechead"><p class="eyebrow">Background</p><h2 id="h-lessons">Where these relations come from</h2></div>
-        <ul class="related">
-${C.lessons.map(([slug, sec, label]) => `          <li><a href="${course.base}lessons/${slug}.html#${sec}">${label}</a><span>${L(slug).title}</span></li>`).join('\n')}
-        </ul>
+${relatedList(C.lessons)}
       </section>
 `;
   }
@@ -103,6 +110,32 @@ ${C.lessons.map(([slug, sec, label]) => `          <li><a href="${course.base}le
   const js = C.scripts.map(s => stripNode(rd('src/shared/' + s))).join('\n')
     + '\n' + rd(dir + 'modules.js') + '\n' + rd('src/shared/theme.js') + '\n' + rd('src/shared/lesson.js');
   return html + pageScript(js);
+}
+
+/* ---------- playgrounds ---------- */
+const GROUPS = [['low', 'Low-speed aerodynamics'], ['high', 'High-speed aerodynamics']];
+const playURL = P => course.base + 'playgrounds/' + P.slug + '.html';
+function relatedList(lessons) {
+  return `        <ul class="related">
+${lessons.map(([slug, sec, label]) => `          <li><a href="${course.base}lessons/${slug}.html#${sec}">${label}</a><span>${course.lessons.find(x => x.slug === slug).title}</span></li>`).join('\n')}
+        </ul>`;
+}
+function playPage(P) {
+  const nav = `  <nav class="calcnav" aria-label="Playgrounds">
+${GROUPS.map(([g, name]) => `    <span class="navgroup"><span class="eyebrow">${name.split(' ')[0]}</span>
+${course.playgrounds.filter(Q => Q.group === g).map(Q => `      <a href="${playURL(Q)}"${Q === P ? ' aria-current="page"' : ''}>${Q.title}</a>`).join('\n')}</span>`).join('\n')}
+  </nav>
+`;
+  return head({ title: `${P.title} Playground · MAE 3293`, description: P.description, url: playURL(P),
+                image: course.base + 'assets/' + P.slug + '-playground-preview.png', image_alt: P.image_alt,
+                style: STYLE + '\n' + rd('src/shared/playground.css').trimEnd() })
+    + header({ eyebrow: `MAE 3293 · Playground · ${P.eyebrow}`, h1: P.title, home: course.base })
+    + fill(rd('src/templates/playground.html'), { nav, image_alt: esc(P.image_alt),
+        related: P.lessons ? relatedList(P.lessons) : '', reading: P.reading.replace(/\{base\}/g, course.base) })
+    + footer()
+    + pageScript(['core.js', 'quasi1d.js', 'figures.js', ...(P.scripts || [])].map(s => stripNode(rd('src/shared/' + s))).join('\n')
+      + '\n' + rd('src/playgrounds/' + P.slug + '/figure.js')
+      + '\n' + ['texmath.js', 'theme.js', 'playground.js'].map(s => stripNode(rd('src/shared/' + s))).join('\n'));
 }
 
 /* ---------- course home ---------- */
@@ -121,7 +154,12 @@ function homePage() {
   const calculators = course.calculators.map(C => fill(rd('src/templates/calc-card.html'),
     { slug: C.slug, title: C.title, summary: C.summary, eyebrow: C.eyebrow, url: calcURL(C).replace(course.base, ''),
       thumb: rd('src/thumbs/' + C.slug + '.svg').trim() }).trimEnd()).join('\n');
-  html += fill(rd('src/templates/home.html'), { chapters, calculators, repo: course.repo, doi: course.doi }) + footer();
+  const playgrounds = GROUPS.map(([g, name]) => `      <h3 class="group">${name}</h3>
+      <ul class="chapters plays">
+${course.playgrounds.filter(P => P.group === g).map(P => fill(rd('src/templates/play-card.html'),
+    { ...P, thumb: rd('src/thumbs/' + P.slug + '-playground.svg').trim() }).trimEnd()).join('\n')}
+      </ul>`).join('\n');
+  html += fill(rd('src/templates/home.html'), { chapters, playgrounds, calculators, repo: course.repo, doi: course.doi }) + footer();
   return html + pageScript(rd('src/shared/theme.js'));
 }
 
@@ -151,8 +189,8 @@ async function main() {
   const pages = [['index.html', homePage(), false]];
   course.lessons.forEach((L, i) => pages.push(['lessons/' + L.slug + '.html', lessonPage(L, i), true]));
   course.calculators.filter(ported).forEach(C => pages.push(['calculators/' + C.slug + '.html', calcPage(C), true]));
-  fs.mkdirSync(path.join(ROOT, 'lessons'), { recursive: true });
-  fs.mkdirSync(path.join(ROOT, 'calculators'), { recursive: true });
+  course.playgrounds.forEach(P => pages.push(['playgrounds/' + P.slug + '.html', playPage(P), false]));      // their equations are set in the browser
+  for (const d of ['lessons', 'calculators', 'playgrounds']) fs.mkdirSync(path.join(ROOT, d), { recursive: true });
   if (DEV) {
     for (const [out, html, math] of pages) {
       fs.writeFileSync(path.join(ROOT, out), html.replace('<style>', CDN + (math ? MJ_CDN : '') + '<style>'));

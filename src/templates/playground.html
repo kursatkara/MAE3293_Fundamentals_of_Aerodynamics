@@ -1,0 +1,44 @@
+      <section class="playsec" id="play" aria-label="Playground">
+        <div class="lab playlab">
+          <div class="labmain">
+            <div class="playbar">
+              <div class="seg" id="pg_modes" role="group" aria-label="Ways to use the playground">
+                <button type="button" data-mode="explore" aria-pressed="true">Explore</button>
+                <button type="button" data-mode="tutorial" aria-pressed="false">Tutorial</button>
+                <button type="button" data-mode="questions" aria-pressed="false">Guess first</button>
+              </div>
+              <div class="playrun" id="pg_runs"></div>
+              <div class="playrun">
+                <button type="button" class="mini" id="pg_compare" aria-pressed="false">Compare two cases</button>
+                <button type="button" class="mini" id="pg_swap" hidden>Change case A</button>
+              </div>
+            </div>
+            <div class="playsay" id="pg_say" aria-live="polite"></div>
+            <div class="fig" id="pg_fig">
+              <div class="stage" id="pg_stage" tabindex="0" role="application" aria-label="Figure. The arrow keys move a crosshair, Enter explains the point under it with its equation, and Escape closes the explanation.">
+                <svg id="pg_svg" viewBox="0 0 1600 900" role="img" aria-label="{{image_alt}}"></svg>
+                <canvas id="pg_flow" aria-hidden="true"></canvas>
+                <div class="playtip" id="pg_tip" role="status" hidden></div>
+              </div>
+            </div>
+            <p class="note" id="pg_note"></p>
+          </div>
+          <aside class="rail" aria-label="Values">
+            <div id="pg_controls" class="playctl"></div>
+            <p class="note playbad" id="pg_bad" role="alert" hidden></p>
+            <div class="sep"></div>
+            <label class="check" id="pg_tracebox"><input type="checkbox" id="pg_trace"> Moving tracers</label>
+            <button type="button" class="mini" id="pg_reset">Back to the first values</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="sec" id="lessons" aria-labelledby="h-lessons">
+        <div class="sechead"><p class="eyebrow">Background</p><h2 id="h-lessons">Where these relations come from</h2></div>
+{{related}}
+        <p class="muted">{{reading}}</p>
+      </section>
+
+      <section class="sec" id="more" aria-labelledby="h-more">
+        <div class="sechead"><p class="eyebrow">Experiments</p><h2 id="h-more">All playgrounds</h2></div>
+{{nav}}      </section>

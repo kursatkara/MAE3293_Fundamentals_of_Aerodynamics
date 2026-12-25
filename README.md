@@ -17,12 +17,17 @@ Each lesson pairs the derivations with figures computed live from the exact rela
 
 The [calculators](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/#calculators) on the same site evaluate the isentropic, normal-shock and Prandtl–Meyer relations that Anderson tabulates in Appendices A–C, solve the oblique-shock θ–β–M relation that the textbook gives as a chart, and apply shock-expansion theory to supersonic airfoils: [isentropic flow](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/isentropic-flow.html), [normal shock](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/normal-shock.html), [oblique shock](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/oblique-shock.html), [Prandtl–Meyer expansion](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/prandtl-meyer-expansion.html), and [supersonic airfoils](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/supersonic-airfoils.html). They replace the earlier Compressible Aerodynamics Calculator site, whose pages now forward here.
 
+The [playgrounds](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/#playgrounds) are experiments that fill a page, each with a tutorial, questions to answer before the figure does, a comparison of two cases, and the equation with its numbers behind every part of the figure. They use air with γ = 1.4.
+
+- Low-speed aerodynamics: [low-speed wind tunnel](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/low-speed-wind-tunnel.html), [panel method](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/panel-method.html), [finite wing](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/finite-wing.html), [boundary layer](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/boundary-layer.html).
+- High-speed aerodynamics: [oblique shocks and expansion fans](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/oblique-shocks-expansion-fans.html), [converging-diverging nozzle](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/converging-diverging-nozzle.html), [supersonic wind tunnel](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/supersonic-wind-tunnel.html), [shock tube](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/shock-tube.html).
+
 ## Using the lessons in a course
 
 Students need only a web browser: no programming, installation, or account.
 
 - **Link** to the lessons and calculators on the live site.
-- **Download** any page (in the browser, *Save Page As…*, or from `lessons/` and `calculators/` in this repository). Each page is one HTML file with its fonts and equations embedded, so it works offline and can be uploaded as a file to a learning management system such as Canvas.
+- **Download** any page (in the browser, *Save Page As…*, or from `lessons/`, `calculators/` and `playgrounds/` in this repository). Each page is one HTML file with its fonts and equations embedded, so it works offline and can be uploaded as a file to a learning management system such as Canvas.
 - **Cite or archive a fixed version** by its Zenodo DOI (see *How to cite*).
 
 The lessons follow J. D. Anderson, *Fundamentals of Aerodynamics*, Chapters 7–10, and keep its section and example numbering, so they can be used alongside that textbook. Each page states the models it uses (calorically perfect gas, inviscid two-dimensional waves, quasi-one-dimensional duct flow) and labels features that are drawn schematically.
@@ -32,15 +37,20 @@ To change the content or add a chapter, fork the repository and follow *Building
 ## Repository layout
 
 ```
-index.html, lessons/*.html     built pages (committed; GitHub Pages serves them from master)
+index.html, lessons/*.html,
+calculators/, playgrounds/     built pages (committed; GitHub Pages serves them from master)
 assets/                        link-preview images (1200 x 630)
-src/course.json                course manifest: base URL and the ordered list of lessons
+src/course.json                course manifest: base URL, lessons, calculators, playgrounds
 src/templates/                 page head, header, footer, course home
 src/shared/                    style.css, theme.js, lesson.js, helpers.js (controls and SVG
                                helpers), core.js (oblique shocks, Prandtl-Meyer), quasi1d.js
                                (isentropic quasi-1D flow, normal shocks, Pitot formula,
                                nozzle regimes), atmosphere.js (standard atmosphere, App. D),
                                kit.js (plot frames, known-quantity inversion, example tabs)
+                               figures.js (playground figures, airfoils, panel method),
+                               layers.js (boundary layers), playground.js and .css (their
+                               page), texmath.js (TeX to MathML in the browser)
+src/playgrounds/<slug>/        figure.js: one experiment
 src/lessons/<slug>/            body.html (the lesson text) and modules.js (its interactives)
 tools/                         build, numerical checks, browser audit, preview images
 ```
@@ -53,8 +63,8 @@ Requires Node.js 18 or later; the audit and preview scripts also need Playwright
 npm install            # MathJax and the two font packages
 npm install --no-save playwright@1.63.0   # for the browser audit and previews
 npx playwright install --with-deps chromium
-npm run build          # writes index.html and lessons/*.html
-npm run check          # table and conservation checks, then the browser audit
+npm run build          # writes index.html, lessons, calculators, playgrounds
+npm run check          # table, conservation and playground checks, then the browser audit
 npm run previews       # regenerates assets/*-preview.png
 npm run dev            # quick build that loads MathJax and fonts from CDNs
 ```
@@ -63,16 +73,17 @@ Edit the files in `src/`, never the built pages, then run the build and commit b
 
 ## What the checks cover
 
-`npm run check` runs two scripts; both exit with an error on any failure. Since November 2026 they also run on every pull request (`.github/workflows/checks.yml`), together with a test that the committed pages match the sources.
+`npm run check` runs three scripts; all exit with an error on any failure. Since November 2026 they also run on every pull request (`.github/workflows/checks.yml`), together with a test that the committed pages match the sources.
 
 - **`tools/check-tables.js`** (numerical checks of `src/shared/`):
   - 41 reference values for γ = 1.4 from Anderson's Appendices A–D (isentropic flow, normal shocks, Prandtl–Meyer function, standard atmosphere) and from worked examples in Chapters 8 and 10, each within a tolerance close to the printed precision;
   - the oblique-shock solver against classical values for air: θ_max = 22.97° at β = 64.67° for M₁ = 2, θ_max → 45.58° as M₁ → ∞, and β → μ (weak) and β → 90° (strong) as θ → 0;
   - the numerical (bisection) oblique-shock solution against the closed-form solution of vonEggers Rudd and Lewis (1998) on both branches, for γ = 1.1, 1.3, 1.4, 1.67, M₁ = 1.05–11 in steps of 0.05, and θ = 0.05–0.9999 θ_max: 11,200 solutions, tolerance 10⁻⁶°, with a round trip θ(β) to 10⁻⁹°;
   - mass and momentum (Anderson Eq. 10.5) balances on the Chapter 10 nozzle solutions for four exit-area ratios and seven back pressures: mass-flow spread below 10⁻⁶ and momentum residual below 10⁻⁴, relative.
+- **`tools/check-playgrounds.js`**: draws every state that the tutorials and questions of the playgrounds show, and sweeps every slider, and fails on a coordinate that is not finite, a `NaN` in a text, or an explanation whose equation cannot be set; checks the numbers quoted in the nozzle and oblique-wave playgrounds against the values computed.
 - **`tools/audit-pages.js`** (browser audit with Playwright): loads every page at its default inputs, at 1300 px in the light theme and 390 px in the dark theme, and fails on script errors, network requests, duplicate ids, unlabeled inputs, `NaN` in a figure, heading skips, horizontal overflow, and links to missing course pages or assets.
 
-These checks show agreement with published values and between two solution methods over the sampled conditions. They do not validate the physical models themselves, test inputs other than the defaults in the browser, or check explanatory text, which is reviewed by the instructor. See [AGENTS.md](AGENTS.md) for conventions and for adding a chapter.
+These checks show agreement with published values and between two solution methods over the sampled conditions. They do not validate the physical models themselves, validate the numbers quoted in the other playgrounds, test inputs other than the defaults in the browser, or check explanatory text, which is reviewed by the instructor. See [AGENTS.md](AGENTS.md) for conventions and for adding a chapter.
 
 ## Contributing, reporting problems, and getting help
 

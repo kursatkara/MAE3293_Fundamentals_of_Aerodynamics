@@ -5,9 +5,9 @@ Instructions for people and AI agents (Claude Code, Codex) editing this reposito
 ## What this is
 - A static site on GitHub Pages, served from the `master` branch (repository root):
   https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/. `.nojekyll` makes Pages serve files as they are.
-- `index.html` (course home), `lessons/<slug>.html` and `calculators/<slug>.html` are **built files**. Edit `src/`, run `npm run build`, and
+- `index.html` (course home), `lessons/<slug>.html`, `calculators/<slug>.html` and `playgrounds/<slug>.html` are **built files**. Edit `src/`, run `npm run build`, and
   commit the sources and the built pages together.
-- Each lesson and calculator must stay a single self-contained file: no network requests (fonts embedded, equations pre-rendered to
+- Each lesson, calculator and playground must stay a single self-contained file: no network requests (fonts embedded, equations pre-rendered to
   SVG by the build). Students download lessons from Canvas and use them offline.
 
 ## Workflow
@@ -53,6 +53,18 @@ here). To add one:
 3. When a calculator replaces an existing one, run both on the same inputs over several γ and compare every output
    (they must agree to display rounding). Then draw `src/thumbs/<slug>.svg` (as for lessons; the sketch shows what
    the calculator takes as input) and add its `CARDS` entry (`dir: 'calculators'`) in `tools/preview-images.js`.
+
+## Adding a playground
+A playground is one experiment as a figure of 1600 x 900 units, with a tutorial, questions, two cases to compare and an
+equation behind every point. The page around it is the same for all (`src/templates/playground.html`, `src/shared/playground.js`).
+1. In `src/course.json`, add an entry to `playgrounds`: `slug`, `group` (`low` or `high`), `eyebrow`, `title`, `summary`,
+   `description`, `image_alt`, `reading`, and `lessons` (as for calculators; the lesson then links back by itself).
+   `scripts` names shared scripts beyond `core.js`, `quasi1d.js` and `figures.js`.
+2. Write `src/playgrounds/<slug>/figure.js`. The comment at the top of `src/shared/figures.js` gives the format. All four
+   teaching parts are expected: `steps`, `lesson`, a second case `v.ref`, and `f.tip`. State the model with `terms()`.
+3. Playgrounds use γ = 1.4 and have no γ input. Colors are token names (`'exp'`, `'comp'`), never hex values.
+4. Verify every number quoted in a text by computation and add it to part 3 of `tools/check-playgrounds.js`.
+5. Draw `src/thumbs/<slug>-playground.svg`; the preview image needs no `CARDS` entry.
 
 ## Content
 - Facts, worked examples, and numbering follow Kursat Kara’s lecture notes and J. D. Anderson, *Fundamentals of
