@@ -452,6 +452,8 @@ body{padding-top:18px}
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/low-speed-wind-tunnel.html">Low-Speed Wind Tunnel</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/potential-flow-builder.html">Potential Flow Builder</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/lifting-cylinder.html" aria-current="page">Lifting Cylinder</a>
+      <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/joukowski-airfoil.html">Joukowski Airfoil</a>
+      <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/thin-airfoil-theory.html">Thin Airfoil Theory</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/panel-method.html">Panel Method</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/finite-wing.html">Finite Wing</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/boundary-layer.html">Boundary Layer</a></span>
@@ -967,7 +969,7 @@ const Play = (function () {
    here, in the browser, as MathML. Only the commands below are known; any other throws, and tools/check-playgrounds.js reads
    the equations of every playground at many points. A line break \\ starts a new row. */
 const texToMathML = (function () {
-  const SYMBOL = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', psi: 'ψ', kappa: 'κ', omega: 'ω', Gamma: 'Γ', Lambda: 'Λ', Delta: 'Δ', Sigma: 'Σ', infty: '∞' };
+  const SYMBOL = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', zeta: 'ζ', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', psi: 'ψ', kappa: 'κ', omega: 'ω', Gamma: 'Γ', Lambda: 'Λ', Delta: 'Δ', Sigma: 'Σ', infty: '∞' };
   const OPERATOR = { times: '×', cdot: '⋅', Rightarrow: '⇒', rightarrow: '→', ge: '≥', le: '≤', ne: '≠', approx: '≈', propto: '∝', circ: '∘', dots: '…', '%': '%', '{': '{', '}': '}' };
   const SPACE = { ',': 0.167, ':': 0.222, ';': 0.278, '!': -0.167, ' ': 0.25, quad: 1, qquad: 2 };
   const BIG = { sum: '∑', int: '∫', oint: '∮' }, WORD = ['sin', 'cos', 'tan', 'cot', 'ln', 'max', 'min'];
