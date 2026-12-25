@@ -17,7 +17,8 @@ Instructions for people and AI agents (Claude Code, Codex) editing this reposito
    any table mismatch, duplicate id, unlabeled input, NaN in a figure, heading skip, horizontal overflow at 390 px,
    network request, script error, or link to a missing course page or asset).
 4. After a change to a figure used in a preview, or a title, run `npm run previews`.
-5. The site icon is `src/shared/favicon.svg`. After changing it, run `npm run icons` (writes the PNG copies in `assets/`
+5. The site icon is `src/shared/favicon.svg` (tabs) and `src/shared/icon-large.svg` (Home Screen, with the expansion fan):
+   a diamond airfoil at Mach 2.5 with computed wave angles. After changing either, run `npm run icons` (writes the PNG copies in `assets/`
    for older Safari and the iPad Home Screen) and `npm run build`.
 6. Work on a branch and open a pull request; merging to `master` publishes.
 
