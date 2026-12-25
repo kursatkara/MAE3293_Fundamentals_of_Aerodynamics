@@ -292,6 +292,14 @@
             <div class="key"><b>d’Alembert’s paradox.</b> The pressure distribution is symmetric top to bottom, so there is no lift, and front to back, so there is no drag. Potential flow predicts zero drag for <b>every</b> closed body in a uniform stream. A real cylinder has a large drag: friction, and above all the separation that friction causes, are missing from the theory (Section 3.18).</div>
           </div>
         </div>
+        <div class="prose" style="max-width:none">
+            <details class="deriv" open><summary>Derivation of zero drag and zero lift <span>(three steps)</span></summary><div class="inner">
+              <div class="dstep"><span class="k">1</span><div><p>The pressure pushes inward on each surface element R dθ, against the outward normal (cos θ, sin θ). A constant pressure gives no net force, so p can be replaced by p − p<sub>∞</sub>. Per unit span:</p><div class="eq">\[ \begin{aligned}D'&=-\int_0^{2\pi}(p-p_\infty)\cos\theta\,R\,d\theta\\L'&=-\int_0^{2\pi}(p-p_\infty)\sin\theta\,R\,d\theta\end{aligned} \]</div></div></div>
+              <div class="dstep"><span class="k">2</span><div><p>Divide the drag by q<sub>∞</sub>(2R), where 2R is the diameter, and insert (23):</p><div class="eq">\[ \begin{aligned}c_d&=-\frac12\int_0^{2\pi}\left(1-4\sin^2\theta\right)\cos\theta\,d\theta\\&=-\frac12\left[\sin\theta-\frac43\sin^3\theta\right]_0^{2\pi}=0\end{aligned} \]</div></div></div>
+              <div class="dstep"><span class="k">3</span><div><p>Do the same for the lift. Both integrals vanish, because sin θ and sin³θ change sign between the upper and the lower half:</p><div class="eq">\[ \begin{aligned}c_l&=-\frac12\int_0^{2\pi}\left(1-4\sin^2\theta\right)\sin\theta\,d\theta\\&=0\end{aligned} \]</div></div></div>
+              <p>The two halves do not have zero force each. From θ = 90° to 270°, the front half alone gives c<sub>d</sub> = −1/3: the suction near the top and the bottom pulls it forward more than the stagnation pressure pushes it back. The rear half gives +1/3, and the sum is zero. In a real flow separation changes the pressure on the rear half, and the balance is lost.</p>
+            </div></details>
+        </div>
 
         <h3>Worked example 6</h3>
         <div class="prose" style="max-width:none">

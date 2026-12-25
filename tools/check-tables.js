@@ -46,6 +46,7 @@ chk('App D 5 km p/1e4',At.atm(5000).p/1e4,5.4048,0.003);chk('App D 25 km p/1e3',
  const c=P.cylinder(30,0.2,40);chk('Example 7: stagnation angle',Math.asin(c.g)/D,32.0,0.05);chk('Example 7: lowest Cp',c.cp(Math.PI/2),-8.370,5e-4);chk('Example 7: cl',c.cl,6.667,5e-4);
  let cl=0,cd=0,eq=0;const N=3600;for(let i=0;i<N;i++){const t=T*(i+0.5)/N;cl-=c.cp(t)*Math.sin(t)*T/N/2;cd-=c.cp(t)*Math.cos(t)*T/N/2;const g=40/(T*0.2*30);eq=Math.max(eq,Math.abs(c.cp(t)-(1-(4*Math.sin(t)**2+4*g*Math.sin(t)+g*g))));}
  chk('cylinder: cl from the pressure integral (31)',cl,c.cl,1e-9);chk('cylinder: cd from the pressure integral',cd,0,1e-9);chk('cylinder: Cp against (30)',eq,0,1e-12);
+ {const c0=P.cylinder(30,0.2,0),half=(a,b,g)=>{let s=0;for(let i=0;i<N;i++){const t=a+(b-a)*(i+0.5)/N;s-=c0.cp(t)*g(t)*(b-a)/N/2;}return s;},Q=Math.PI/2;chk('no circulation: cd',half(0,T,Math.cos),0,1e-9);chk('no circulation: cl',half(0,T,Math.sin),0,1e-9);chk('  cd of the front half',half(Q,3*Q,Math.cos),-1/3,1e-5);chk('  cd of the rear half',half(-Q,Q,Math.cos),1/3,1e-5);}
  const u=P.cylinder(1,1,6*Math.PI);chk('Gamma = 6 pi V R: r/R (28)',-u.stag[0][1],2.62,0.005);chk('  speed there',Math.hypot(...u.vel(...u.stag[0])),0,1e-9);
  const v=P.cylinder(1,1,6);chk('circulation: curve around the cylinder',P.circulation(v.vel,0.6,0.1,1.9),6,1e-6);chk('circulation: curve beside it',P.circulation(v.vel,2.6,0,1),0,1e-6);
  const w=500/(1.225*25),us=w/(T*0.15);chk('Example 8: Gamma',w,16.327,5e-4);chk('Example 8: rev/min',us/0.15*60/T,1103,1);}
