@@ -34,7 +34,7 @@ const pages = ['index.html', ...course.lessons.map(L => 'lessons/' + L.slug + '.
       const imgNoAlt = [...document.querySelectorAll('img')].filter(i => !i.hasAttribute('alt')).length;
       const wide = [...document.querySelectorAll('body *')].filter(e => { const q = e.getBoundingClientRect(); return q.right > document.documentElement.clientWidth + 1 && !e.closest('.fig,.tblwrap,.eq,.tabs,.toc,mjx-container'); }).slice(0, 5).map(e => e.tagName + '#' + e.id + '.' + e.className);
       const anchors = [...document.querySelectorAll('a[href^="#"]')].filter(a => a.getAttribute('href').length > 1 && !document.querySelector(a.getAttribute('href'))).map(a => a.getAttribute('href'));
-      const local = [...document.querySelectorAll('a[href],img[src]')].map(e => e.getAttribute('href') || e.getAttribute('src'))
+      const local = [...document.querySelectorAll('a[href],img[src],link[rel~="icon"],link[rel="apple-touch-icon"]')].map(e => e.getAttribute('href') || e.getAttribute('src'))
         .filter(u => u.startsWith(base) || !/^(https?:|data:|#|mailto:)/.test(u))
         .map(u => u.startsWith(base) ? u.slice(base.length) || 'index.html' : u);
       return { dup, unlabeled, nan, skips, svgNoLabel, imgNoAlt, wide, anchors, local, scrollW: document.documentElement.scrollWidth, viewW: document.documentElement.clientWidth };

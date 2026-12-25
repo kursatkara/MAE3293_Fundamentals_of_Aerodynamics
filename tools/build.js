@@ -25,9 +25,12 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, 
 
 const STYLE = rd('src/shared/style.css').trimEnd();
 const FAVICON = 'data:image/svg+xml,' + encodeURIComponent(rd('src/shared/favicon.svg').trim()).replace(/%20/g, ' ');
+// The SVG icon is embedded. Safari before version 26 and the iPad Home Screen need PNG files (npm run icons), linked by a
+// relative path so that a downloaded lesson still makes no network request.
+const iconPath = url => '../'.repeat(url.slice(course.base.length).split('/').length - 1) + 'assets/';
 const head = o => fill(rd('src/templates/head.html'), {
   title: o.title, description: esc(o.description), url: o.url, image: o.image,
-  image_alt: esc(o.image_alt), favicon: FAVICON, style: o.style || STYLE });
+  image_alt: esc(o.image_alt), favicon: FAVICON, icons: iconPath(o.url), style: o.style || STYLE });
 const header = o => fill(rd('src/templates/header.html'), {
   calculators: course.base + '#calculators', playgrounds: course.base + '#playgrounds', gamma: '', home_label: 'Course home', ...o });
 const footer = () => fill(rd('src/templates/footer.html'), { repo: course.repo, doi: course.doi });
