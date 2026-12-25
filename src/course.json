@@ -147,6 +147,16 @@
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (elementary flows, the half-body, the Rankine oval, the cylinder with and without lift, the theorem of Kutta and Joukowski)."
     },
     {
+      "slug": "lifting-cylinder",
+      "group": "low",
+      "eyebrow": "Chapter 3 · Circulation and lift",
+      "title": "Lifting Cylinder",
+      "summary": "Give a cylinder circulation and drag its stagnation points. See the pressure on the surface change and the lift grow, while the drag stays zero.",
+      "description": "Interactive lifting flow over a circular cylinder: streamlines, stagnation points on and off the surface, the pressure coefficient around the cylinder and the lift from the Kutta-Joukowski theorem for any circulation, free stream and radius. MAE 3293, Oklahoma State University.",
+      "image_alt": "Circular cylinder with circulation, its streamlines, stagnation points and pressure arrows, the pressure coefficient around the surface, the height of the stagnation point against circulation and a table of values",
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (lifting flow over a cylinder, and the theorem of Kutta and Joukowski)."
+    },
+    {
       "slug": "panel-method",
       "group": "low",
       "eyebrow": "Chapter 4 · Airfoils",
@@ -219,6 +229,20 @@
       "lessons": [["oblique-shock-expansion-waves", "interactions", "Chapter 9, shock reflection and intersection"],
                   ["oblique-shock-expansion-waves", "theta-beta-m", "Chapter 9, the θ–β–M relation"]],
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 9 (shock interactions and reflections). Three-shock theory, detachment and von Neumann’s condition are in Ben-Dor, <i>Shock Wave Reflection Phenomena</i>."
+    },
+    {
+      "slug": "supersonic-airfoils",
+      "group": "high",
+      "eyebrow": "Chapters 9 and 12 · Lift and wave drag",
+      "title": "Supersonic Airfoils",
+      "summary": "Turn a flat plate or a diamond airfoil in a supersonic stream. Follow the shocks and fans to the lift and the wave drag, and see where linear theory holds.",
+      "description": "Interactive flat plate and diamond airfoil in supersonic flow: shock-expansion theory for the surface pressures, lift, wave drag and center of pressure, compared with linear theory over angle of attack, thickness and Mach number. MAE 3293, Oklahoma State University.",
+      "image_alt": "Diamond airfoil at an angle of attack with shocks, expansion fans, streamlines and the resulting force, the pressure coefficient along the chord, the lift curve and a table of coefficients",
+      "lessons": [
+        ["oblique-shock-expansion-waves", "airfoils", "Chapter 9, supersonic airfoils"],
+        ["oblique-shock-expansion-waves", "prandtl-meyer", "Chapter 9, Prandtl–Meyer expansion waves"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Section 9.7 (shock-expansion theory) and Chapter 12 (linearized supersonic flow). For numbers alone, use the <a href=\"{base}calculators/supersonic-airfoils.html\">supersonic airfoils</a> calculator."
     },
     {
       "slug": "converging-diverging-nozzle",
