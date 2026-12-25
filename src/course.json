@@ -157,6 +157,26 @@
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (lifting flow over a cylinder, and the theorem of Kutta and Joukowski)."
     },
     {
+      "slug": "joukowski-airfoil",
+      "group": "low",
+      "eyebrow": "Chapter 4 · The Kutta condition",
+      "title": "Joukowski Airfoil",
+      "summary": "Turn a lifting cylinder into an airfoil. Move the circle to change thickness and camber, and use the Kutta condition to find the circulation.",
+      "description": "Interactive Joukowski transformation: a lifting cylinder mapped to an airfoil with matching streamlines, the Kutta condition at the trailing edge, the exact pressure coefficient, lift and moment, and the lift curve against thin airfoil theory. MAE 3293, Oklahoma State University.",
+      "image_alt": "Circle with streamlines beside the Joukowski airfoil it maps to, the pressure coefficient along the chord, the lift coefficient against angle of attack and a table of values",
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (lifting flow over a cylinder) and Chapter 4 (the Kutta condition). The transformation itself is treated in Milne-Thomson, <i>Theoretical Aerodynamics</i>."
+    },
+    {
+      "slug": "thin-airfoil-theory",
+      "group": "low",
+      "eyebrow": "Chapter 4 · Camber, lift and moment",
+      "title": "Thin Airfoil Theory",
+      "summary": "Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.",
+      "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, see the vortex sheet and the load along the chord, and compare lift, moment, zero-lift angle and center of pressure with a vortex panel method. MAE 3293, Oklahoma State University.",
+      "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 4 (classical thin airfoil theory: the symmetric airfoil and the cambered airfoil)."
+    },
+    {
       "slug": "panel-method",
       "group": "low",
       "eyebrow": "Chapter 4 · Airfoils",
