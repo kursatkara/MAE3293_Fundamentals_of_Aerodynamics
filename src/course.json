@@ -137,6 +137,19 @@
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (Bernoulli’s equation, flow in a duct, the low-speed wind tunnel) and Chapter 4 (airfoils)."
     },
     {
+      "slug": "pitot-tube-venturi",
+      "group": "low",
+      "eyebrow": "Chapter 3 · Measuring airspeed",
+      "title": "Pitot Tube and Venturi",
+      "summary": "Measure the speed of air from a pressure difference. Move a Pitot-static tube along a duct, narrow the throat, and read two water manometers.",
+      "description": "Interactive Venturi and Pitot-static tube in incompressible flow: static and total pressure along a duct, two water manometers, and the speeds that follow from Bernoulli and continuity. MAE 3293, Oklahoma State University.",
+      "image_alt": "Duct with a throat, streamlines, wall pressure taps and a Pitot-static tube, the static and total pressure along the duct, two water manometers and a table of values",
+      "lessons": [
+        ["normal-shock-waves", "pitot", "Chapter 8, measurement of velocity in a compressible flow"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (the Venturi and the low-speed wind tunnel, and the Pitot tube)."
+    },
+    {
       "slug": "potential-flow-builder",
       "group": "low",
       "eyebrow": "Chapter 3 · Superposition",
@@ -207,6 +220,20 @@
       "description": "Interactive boundary layer on a flat plate, an airfoil and a circular cylinder: laminar growth, transition, trips, turbulent flow and separation by the methods of Thwaites, Michel and Head. MAE 3293, Oklahoma State University.",
       "image_alt": "Boundary layer on an airfoil, laminar and then turbulent, with its velocity profile, the skin friction along the surface and a table of transition and separation points",
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapters 17–19 (introduction to boundary layers, laminar and turbulent boundary layers). The integral methods of Thwaites and Head are in White, <i>Viscous Fluid Flow</i>."
+    },
+    {
+      "slug": "mach-waves-sonic-boom",
+      "group": "high",
+      "eyebrow": "Chapter 9 · Mach waves",
+      "title": "Mach Waves and the Sonic Boom",
+      "summary": "Fly an airplane past an observer below and above the speed of sound. See the Mach cone form, and find out when and why the boom is heard.",
+      "description": "Interactive Mach waves: sound waves from an airplane at subsonic and supersonic speed, the Mach cone and Mach angle, the arrival time of sound at an observer on the ground, and the delay of the sonic boom. MAE 3293, Oklahoma State University.",
+      "image_alt": "Airplane above the ground with circular sound waves and the Mach cone, an observer below, the arrival time of the sound against the place where it was sent, and the Mach angle against Mach number",
+      "lessons": [
+        ["oblique-shock-expansion-waves", "mach-waves", "Chapter 9, Mach waves: why the waves are oblique"],
+        ["normal-shock-waves", "speed-of-sound", "Chapter 8, speed of sound"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 9 (the origin of oblique waves and the Mach angle)."
     },
     {
       "slug": "oblique-shocks-expansion-fans",
