@@ -18,7 +18,7 @@ Instructions for people and AI agents (Claude Code, Codex) editing this reposito
    network request, script error, or link to a missing course page or asset).
 4. After a change to a figure used in a preview, or a title, run `npm run previews`.
 5. The site icon is `src/shared/favicon.svg` (tabs) and `src/shared/icon-large.svg` (Home Screen, with thinner lines):
-   a diamond airfoil at Mach 2.5 with computed wave angles. After changing either, run `npm run icons` (writes the PNG copies in `assets/`
+   a diamond airfoil at Mach 2.5 with computed shock angles (the fans are drawn narrower than in theory). After changing either, run `npm run icons` (writes the PNG copies in `assets/`
    for older Safari and the iPad Home Screen) and `npm run build`.
 6. Work on a branch and open a pull request; merging to `master` publishes.
 
