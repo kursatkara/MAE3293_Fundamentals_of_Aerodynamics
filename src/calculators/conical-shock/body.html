@@ -1,0 +1,74 @@
+  <p class="lede">Shock wave on a sharp right circular cone at zero angle of attack, in a calorically perfect gas. Between the shock and the cone the flow is conical: every property is constant along rays from the vertex and follows from the Taylor–Maccoll equation, solved here numerically. Give any two of the upstream Mach number, the cone half-angle θ<sub>c</sub> and the shock angle β. The γ in the top bar applies to every value on the page.</p>
+
+      <section class="sec" id="calc" aria-labelledby="h-calc">
+        <div class="sechead"><p class="eyebrow">Section 13.6 · Flow over cones</p><h2 id="h-calc">Calculator</h2></div>
+        <div class="lab" id="cn">
+          <div class="labhead"><span class="eyebrow">Enter any two of the three inputs</span><span class="note" id="cn_short"></span></div>
+          <aside class="rail" aria-label="Conical-shock inputs">
+            <div class="ctl"><label for="cn_mode">Solve for</label><select id="cn_mode">
+              <option value="b">β, from M₁ and θc</option>
+              <option value="t">θc, from M₁ and β</option>
+              <option value="M">M₁, from θc and β</option></select></div>
+            <div class="ctl"><label for="cn_M">Upstream Mach number, M₁</label><div class="row"><input type="number" id="cn_M" step="any" value="2" style="width:100%"></div></div>
+            <div class="ctl"><label for="cn_th">Cone half-angle, θ<sub>c</sub> <small>deg</small></label><div class="row"><input type="number" id="cn_th" step="any" value="20" style="width:100%"></div></div>
+            <div class="ctl"><label for="cn_b">Shock angle, β <small>deg</small></label><div class="row"><input type="number" id="cn_b" step="any" value="" style="width:100%"></div></div>
+            <div class="ctl" id="cn_brbox"><label for="cn_br">Shock solution</label><select id="cn_br"><option value="weak">Weak (the one usually seen)</option><option value="strong">Strong</option></select></div>
+            <p class="note" id="cn_note"></p>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="cn_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div id="cn_msg"></div>
+            <div class="fig"><svg id="cn_sch" viewBox="0 0 760 300" role="img" aria-label="Cone drawn to scale in a plane through its axis, with the conical shock at the shock angle beta and curved streamlines between the shock and the surface"></svg></div>
+            <div class="tblwrap"><table id="cn_tab"></table></div>
+            <div class="fig"><svg id="cn_fig" viewBox="0 0 760 330" role="img" aria-label="Shock angle versus half-angle for a cone and for a wedge at the current upstream Mach number, weak branches solid and strong branches dashed, with the current solution marked"></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--comp)"></i>cone, weak branch</span><span><i class="sw" style="border-color:var(--comp);border-top-style:dashed"></i>cone, strong branch</span><span><i class="sw" style="border-color:var(--muted)"></i>wedge (θ–β–M relation)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="wedge" aria-labelledby="h-wedge">
+        <div class="sechead"><p class="eyebrow">Section 9.3 · Wedges and cones</p><h2 id="h-wedge">The same angle on a wedge</h2></div>
+        <div class="prose">
+          <p>A wedge turns the flow through its full half-angle at the shock, and the flow behind the shock is uniform. A cone leaves the streamlines room to spread around it, so its shock is weaker and turns the flow through less than θ<sub>c</sub>. The rest of the turning is isentropic compression between the shock and the surface.</p>
+          <div class="tblwrap"><table id="cn_cmp"></table></div>
+          <p class="note" id="cn_cmpn"></p>
+        </div>
+      </section>
+
+      <section class="sec" id="layer" aria-labelledby="h-layer">
+        <div class="sechead"><p class="eyebrow">Section 13.6 · Numerical solution</p><h2 id="h-layer">Between the shock and the surface</h2></div>
+        <div class="fig"><svg id="cn_lay" viewBox="0 0 760 300" role="img" aria-label="Mach number and pressure ratio against the ray angle, from the surface of the cone to the shock"></svg></div>
+        <div class="prose">
+          <p>Each row is one ray from the vertex, at the angle θ from the axis. The integration starts just behind the shock, at θ = β, and goes toward the axis until V<sub>θ</sub> = 0. A streamline cannot cross that ray, so it is the surface of the cone.</p>
+          <div class="tblwrap"><table id="cn_ray"></table></div>
+          <p class="note">V′<sub>r</sub> and V′<sub>θ</sub> are the velocity components along and across the ray, divided by the maximum speed V<sub>max</sub>, which the gas would reach in an expansion to zero temperature. V′<sub>θ</sub> is negative because the flow crosses the rays toward the axis. The flow angle is measured from the axis.</p>
+        </div>
+      </section>
+
+      <section class="sec" id="relations" aria-labelledby="h-rel">
+        <div class="sechead"><p class="eyebrow">Reference</p><h2 id="h-rel">Relations used</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <h3>The Taylor–Maccoll equation</h3>
+            <p>For steady, axisymmetric, conical flow the entropy is the same on every ray behind the straight shock, so the flow there is irrotational. Continuity, Euler’s equation and irrotationality then reduce to one ordinary differential equation for V′<sub>r</sub>(θ), with V′ = V/V<sub>max</sub>:</p>
+            <div class="eq">\[ V'_\theta=\frac{dV'_r}{d\theta} \]</div>
+            <div class="eq">\[ a\left[2V'_r+V'_\theta\cot\theta+\frac{dV'_\theta}{d\theta}\right]=V'^{\,2}_\theta\left(V'_r+\frac{dV'_\theta}{d\theta}\right) \]</div>
+            <div class="eq">\[ a=\frac{\gamma-1}{2}\left(1-V'^{\,2}_r-V'^{\,2}_\theta\right) \]</div>
+            <p>The Mach number on each ray follows from the speed:</p>
+            <div class="eq">\[ V'=\left[\frac{2}{(\gamma-1)M^2}+1\right]^{-1/2} \]</div>
+          </div>
+          <div class="prose">
+            <h3>Procedure</h3>
+            <p>1. Assume a shock angle β. The oblique-shock relations (9.13)–(9.18) and (9.23) give the Mach number M<sub>2</sub> and the flow deflection δ just behind the shock.</p>
+            <p>2. These set the starting values on the ray θ = β:</p>
+            <div class="eq">\[ V'_r=V'\cos(\beta-\delta),\qquad V'_\theta=-V'\sin(\beta-\delta) \]</div>
+            <p>3. Integrate toward the axis (here by a fourth-order Runge–Kutta method) until V′<sub>θ</sub> = 0. That ray is the cone surface, θ = θ<sub>c</sub>.</p>
+            <p>4. For a given cone, repeat with a new β until θ<sub>c</sub> has the value wanted. This calculator does it by bisection on the weak or the strong branch.</p>
+            <p>Behind the shock p<sub>0</sub> and T<sub>0</sub> are constant, so pressure, density and temperature on the surface follow from M<sub>2</sub>, M<sub>c</sub> and the isentropic relations. The pressure coefficient is</p>
+            <div class="eq">\[ C_{p,c}=\frac{2}{\gamma M_1^2}\left(\frac{p_c}{p_1}-1\right) \]</div>
+            <p>The solution is inviscid. It holds for a sharp cone at zero angle of attack with an attached shock, over the part of a finite cone that its base cannot influence.</p>
+          </div>
+        </div>
+      </section>

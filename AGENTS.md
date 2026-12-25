@@ -46,7 +46,7 @@ Instructions for people and AI agents (Claude Code, Codex) editing this reposito
 6. The previous and next links, the course home list, and the canonical and Open Graph URLs come from the manifest.
 
 ## Adding or porting a calculator
-All five calculators live here (they replace the old `MAE3293-Compressible-Aerodynamics-Calculator` site, whose pages forward
+All six calculators live here (they replace the old `MAE3293-Compressible-Aerodynamics-Calculator` site, whose pages forward
 here). To add one:
 1. In `src/course.json`, `calculators` lists every calculator in display order. Each entry needs `slug`, `title`, `summary`,
    `scripts`, `description`, `image_alt`, and `lessons` (`[lesson slug, section id, label]` for the "Where these
