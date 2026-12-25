@@ -44,6 +44,24 @@ chk('theta->0 weak beta = mu, M=2',C.oblique(2,1e-9,g,false).beta/OD,30,1e-4);ch
  chk('closed form vs bisection, max deg',worst,0,1e-6);chk('round trip theta(beta), max deg',rt,0,1e-9);
  if(miss){bad++;console.log('BAD closed form gave no pair of physical roots in',miss,'cases');}
  console.log('    ('+n+' oblique-shock solutions, gamma 1.1-1.67, M1 1.05-11, theta up to 0.9999 theta_max: largest differences '+worst.toExponential(1)+' and '+rt.toExponential(1)+' deg)');}
+// Conical shocks (Section 13.6): NASA SP-3004 (J. L. Sims, 1964, cone of 2.5 deg), an independent solution (DOP853 with a root search for
+// beta, relative tolerance 1e-12), limits, both branches, and the residuals of continuity and momentum
+Object.assign(global,{shockFromBeta:C.shockFromBeta,T0T:C.T0T});
+const K=require('../src/shared/conical.js');
+for(const [M,p] of [[2,1.0302014],[3,1.0575531],[5,1.1305648]])chk('SP-3004 cone 2.5 deg, M='+M+' pc/p1',K.coneShock(M,2.5*OD,g).pc1,p,0.0001);
+for(const [gg,M,t,b,Mc,p] of [[1.4,2,2.5,30.00577,1.98084,1.03024],[1.4,2.35,10,26.73672,2.14683,1.37394],[1.4,2,20,37.79594,1.56774,1.91153],[1.4,4,20,26.48511,2.88898,4.00618],[1.4,1.5,10,42.66603,1.37484,1.19501],[1.4,6,45,52.79380,1.57967,28.08121],[1.4,1.2,2,56.44458,1.19255,1.00975],[1.3,3,20,29.24455,2.37855,2.65154]]){
+  const r=K.coneShock(M,t*OD,gg),n='cone '+t+' deg, M='+M+', gamma='+gg;chk(n+' beta',r.beta/OD,b,2e-5);chk(n+' Mc',r.Mc,Mc,2e-5);chk(n+' pc/p1',r.pc1/p,1,1e-5);}
+chk('M=2 largest cone deg',K.coneMax(2,g).cone/OD,40.69,0.005);chk('M->inf largest cone deg',K.coneMax(1e5,g).cone/OD,57.686,0.001);
+{let worst=0,cont=0,order=0,n=0;
+ for(const gg of [1.1,1.3,1.4,1.67])for(const M of [1.05,1.2,1.5,2,3,5,10,20,50]){const m=K.coneMax(M,gg);
+  for(const q of [0.1,0.3,0.6,0.9,0.99,0.9999])for(const strong of [false,true]){const t=q*m.cone,r=K.coneShock(M,t,gg,strong,true);n++;
+   worst=Math.max(worst,Math.abs(r.cone-t)/OD);if(strong!==(r.beta>m.beta)||!(r.pc1>=r.shock.p21&&r.Mc<=r.shock.M2+1e-9))order++;
+   // mass between the shock and the surface: rho v_t sin t from the shock changes by the integral of -2 rho v_r sin t
+   const rho=(a,b)=>Math.pow(1-a*a-b*b,1/(gg-1));let I=0;const P=r.path,F=x=>2*rho(x[1],x[2])*x[1]*Math.sin(x[0]);for(let i=1;i<P.length;i++)I+=(F(P[i])+F(P[i-1]))/2*(P[i-1][0]-P[i][0]);
+   const s=P[0],lhs=-rho(s[1],s[2])*s[2]*Math.sin(s[0]);cont=Math.max(cont,Math.abs(lhs-I)/lhs);}}
+ chk('cone angle of the solution, max deg',worst,0,1e-6);chk('mass balance shock to surface, max relative',cont,0,3e-4);
+ if(order){bad++;console.log('BAD order of cone solutions in',order,'cases');}
+ console.log('    ('+n+' conical-shock solutions, gamma 1.1-1.67, M1 1.05-50: largest differences '+worst.toExponential(1)+' deg and '+cont.toExponential(1)+' in mass)');}
 console.log(bad?bad+' table checks FAILED':'all table checks pass');
 // Momentum (Eq. 10.5) balance on nozzle profiles: mdot u_e + p_e A_e - mdot u_i - p_i A_i = int p dA
 function Ax(x,Ae){const XT=0.3,AI=3;return x<=XT?1+(AI-1)*(1-Math.cos(Math.PI*(XT-x)/XT))/2:1+(Ae-1)*(1-Math.cos(Math.PI*(x-XT)/(1-XT)))/2;}

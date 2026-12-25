@@ -52,6 +52,13 @@ const CARDS = {
     setup: async p => {},
     figure: () => document.getElementById('ob_sch').outerHTML + document.getElementById('ob_fig').outerHTML
   },
+  'conical-shock': {
+    dir: 'calculators', eyebrow: 'MAE 3293 · Calculator', title: 'Conical Shock Calculator',
+    blurb: 'The Taylor–Maccoll solution: any two of M₁, the cone angle and the shock angle give the third, with the state on the surface.',
+    cols: '420px 1fr',
+    setup: async p => {},
+    figure: () => document.getElementById('cn_sch').outerHTML + document.getElementById('cn_fig').outerHTML
+  },
   'prandtl-meyer-expansion': {
     dir: 'calculators', eyebrow: 'MAE 3293 · Calculator', title: 'Prandtl–Meyer Function Calculator',
     blurb: 'ν and μ in place of Appendix C, and M₂ with the pressure, density and temperature ratios for an expansion or an isentropic compression.',

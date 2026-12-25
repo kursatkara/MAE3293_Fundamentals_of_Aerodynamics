@@ -4,7 +4,7 @@
   1. every state that the tutorial and the questions show, and sweeps of every slider at three settings of the others, can be drawn,
      with finite coordinates and no NaN or undefined in a text;
   2. every explanation found on a grid of points over the figure has an equation that shared/texmath.js can set;
-  3. numbers quoted in the texts of the nozzle, oblique-wave and shock-reflection playgrounds, and closed forms of potential flow,
+  3. numbers quoted in the texts of the nozzle, oblique-wave, shock-reflection and cone playgrounds, and closed forms of potential flow,
      against the values the figures use.
   Run: npm run check  (exit code 1 on any failure)
 */
@@ -73,6 +73,14 @@ worst = 0; for (const [M, u, l] of [[3, 10, 20], [3, 5, 15], [2, 6, 4], [4.5, 15
 const speed = M => M / Math.sqrt(1 + 0.2 * M * M);
 { const A = w(3, 10), B = w(3, 20), y = T.meet(A.M2, A.p21, -10 * D, B.M2, B.p21, 20 * D); chk('crossing at M = 3, 20 and 10 deg: p/p1', A.p21 * y.u.p, 6.52, 0.005); chk('crossing: direction, deg', y.d / D, 9.7, 0.05); chk('crossing: speeds, %', 100 * (speed(y.u.M) / speed(y.l.M) - 1), 1.5, 0.05); }
 { const A = w(3, 10), B = w(A.M2, 10), y = T.meet(3, 1, 0, B.M2, A.p21 * B.p21, 20 * D); chk('merging at M = 3: total pressure above, %', 100 * y.u.p0, 79.3, 0.05); chk('merging: total pressure below, %', 100 * A.p0r * B.p0r * y.l.p0, 94.0, 0.05); chk('merging: speeds, %', 100 * (speed(y.l.M) / speed(y.u.M) - 1), 3.0, 0.05); }
+
+/* cone against wedge: the quoted numbers */
+{ const Q = load(course.playgrounds.find(P => P.slug === 'cones-and-wedges')).game.theory.solved, q = (M, t) => Q({ M, t }), d = x => x / D;
+  for (const [t, bc, bw] of [[5, 30.1, 34.3], [10, 31.2, 39.3], [20, 37.8, 53.4]]) { chk(`cone of ${t} deg at M = 2: beta`, d(q(2, t).cone.b), bc, 0.05); chk(`wedge of ${t} deg at M = 2: beta`, d(q(2, t).wedge.b), bw, 0.05); }
+  const a = q(2, 10), b = q(2, 20), c = q(4, 20), e = q(2, 30), h = q(2, 40);
+  for (const [name, x, ref, tol] of [['10 deg, cone pc/p1', a.cone.pc, 1.29, 0.005], ['10 deg, wedge p2/p1', a.wedge.pc, 1.71, 0.005], ['20 deg, behind the shock', b.cone.p2, 1.59, 0.005], ['20 deg, on the surface', b.cone.pc, 1.91, 0.005], ['20 deg, turn at the shock', d(b.cone.turn), 8.6, 0.05],
+    ['M = 4, beta', d(c.cone.b), 26.5, 0.05], ['M = 4, pc/p1', c.cone.pc, 4.01, 0.005], ['M = 2, normal Mach number', 2 * Math.sin(b.cone.b), 1.23, 0.005], ['M = 4, normal Mach number', 4 * Math.sin(c.cone.b), 1.78, 0.005], ['30 deg, beta', d(e.cone.b), 48.1, 0.05], ['30 deg, wedge detached', e.wedge ? 1 : 0, 0, 0],
+    ['largest cone angle', d(e.most.cone), 40.7, 0.05], ['largest wedge angle', d(e.most.wedge), 23.0, 0.05], ['40 deg, surface Mach number', h.cone.Mc, 0.81, 0.005]]) chk('cone: ' + name, x, ref, tol); }
 
 /* potential flow: against closed forms */
 const F0 = load(course.playgrounds.find(P => P.slug === 'potential-flow-builder')).game, { field, setup } = F0.theory, base = name => ({ ...setup(name) }), TAU = 2 * Math.PI;

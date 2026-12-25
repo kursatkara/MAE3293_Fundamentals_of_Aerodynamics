@@ -84,6 +84,20 @@
       ]
     },
     {
+      "slug": "conical-shock",
+      "eyebrow": "Section 13.6 · Flow over cones",
+      "title": "Conical Shock",
+      "scripts": ["core.js", "conical.js", "helpers.js", "kit.js"],
+      "summary": "The Taylor–Maccoll solution for a cone: any two of Mach number, cone half-angle and shock angle give the third, with the surface Mach number and pressure, beside a wedge of the same angle.",
+      "description": "Conical-shock calculator for a sharp cone at zero angle of attack in a calorically perfect gas: the Taylor-Maccoll equation solved numerically for the shock angle, the surface Mach number, pressure, density, temperature and pressure coefficient, the total-pressure ratio and the largest cone angle with an attached shock, compared with a wedge. MAE 3293, Oklahoma State University.",
+      "image_alt": "Cone drawn to scale with the conical shock and curved streamlines, and the shock angle against the half-angle for a cone and a wedge",
+      "lessons": [
+        ["oblique-shock-expansion-waves", "corner", "Chapter 9, supersonic flow over a corner"],
+        ["oblique-shock-expansion-waves", "relations", "Chapter 9, oblique shock relations"],
+        ["oblique-shock-expansion-waves", "theta-beta-m", "Chapter 9, the θ–β–M relation"]
+      ]
+    },
+    {
       "slug": "prandtl-meyer-expansion",
       "eyebrow": "Appendix C · Prandtl–Meyer function",
       "title": "Prandtl–Meyer Function",
@@ -178,6 +192,21 @@
         ["oblique-shock-expansion-waves", "prandtl-meyer", "Chapter 9, Prandtl–Meyer expansion waves"]
       ],
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 9. For numbers alone, use the <a href=\"{base}calculators/oblique-shock.html\">oblique shock</a> and <a href=\"{base}calculators/prandtl-meyer-expansion.html\">Prandtl–Meyer</a> calculators."
+    },
+    {
+      "slug": "cones-and-wedges",
+      "group": "high",
+      "eyebrow": "Sections 9.3 and 13.6 · Conical flow",
+      "title": "Cones and Wedges",
+      "scripts": ["conical.js"],
+      "summary": "Put a cone and a wedge of the same angle in one supersonic stream. Compare their shocks and surface pressures, and find the angle at which each shock detaches.",
+      "description": "Interactive supersonic flow over a cone and a wedge of the same half-angle: the conical shock from the Taylor-Maccoll equation beside the oblique shock from the theta-beta-M relation, with pressure, Mach number and flow direction between the shock and the surface. MAE 3293, Oklahoma State University.",
+      "image_alt": "Cone and wedge of the same half-angle on one axis with their shocks and streamlines, the pressure against the ray angle, the shock-angle curves of both bodies and a table of values",
+      "lessons": [
+        ["oblique-shock-expansion-waves", "corner", "Chapter 9, supersonic flow over a corner"],
+        ["oblique-shock-expansion-waves", "theta-beta-m", "Chapter 9, the θ–β–M relation"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Sections 9.3 (wedges and cones) and 13.6 (flow over cones). For numbers alone, use the <a href=\"{base}calculators/conical-shock.html\">conical shock</a> and <a href=\"{base}calculators/oblique-shock.html\">oblique shock</a> calculators."
     },
     {
       "slug": "shock-reflection-interaction",
