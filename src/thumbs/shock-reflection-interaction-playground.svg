@@ -1,0 +1,15 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs><marker id="pl10" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" style="fill:var(--ink)"/></marker></defs>
+  <polygon points="16,24 392,24 392,8 16,8" style="fill:var(--soft)"/>
+  <polygon points="16,178 90,178 244,112.6 392,112.6 392,202 16,202" style="fill:var(--soft)"/>
+  <polyline points="16.0,70.0 212.1,70.0 244.1,56.4" style="fill:none;stroke:var(--stream);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="16.0,105.0 172.5,105.0 242.5,75.3" style="fill:none;stroke:var(--stream);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="16.0,140.0 133.0,140.0 203.0,110.3" style="fill:none;stroke:var(--stream);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="16.0,40.0 225.8,40.0 295.8,34.0" style="fill:none;stroke:var(--stream);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="90.0,178.0 225.8,57.9 225.8,24.0" style="fill:none;stroke:var(--comp);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="225.8,57.9 283.8,91.4" style="fill:none;stroke:var(--comp);stroke-width:3;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="225.8,57.9 317.8,47.4" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:7 5"/>
+  <polyline points="16.0,24.0 392.0,24.0" style="fill:none;stroke:var(--body);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="16.0,178.0 90.0,178.0 244.0,112.6 392.0,112.6" style="fill:none;stroke:var(--body);stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round"/>
+  <line x1="20" y1="162" x2="66" y2="162" style="stroke:var(--ink);stroke-width:2.2" marker-end="url(#pl10)"/>
+</svg>
