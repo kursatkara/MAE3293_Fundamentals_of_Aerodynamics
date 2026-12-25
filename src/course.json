@@ -137,6 +137,19 @@
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (Bernoulli’s equation, flow in a duct, the low-speed wind tunnel) and Chapter 4 (airfoils)."
     },
     {
+      "slug": "pitot-tube-venturi",
+      "group": "low",
+      "eyebrow": "Chapter 3 · Measuring airspeed",
+      "title": "Pitot Tube and Venturi",
+      "summary": "Measure the speed of air from a pressure difference. Move a Pitot-static tube along a duct, narrow the throat, and read two water manometers.",
+      "description": "Interactive Venturi and Pitot-static tube in incompressible flow: static and total pressure along a duct, two water manometers, and the speeds that follow from Bernoulli and continuity. MAE 3293, Oklahoma State University.",
+      "image_alt": "Duct with a throat, streamlines, wall pressure taps and a Pitot-static tube, the static and total pressure along the duct, two water manometers and a table of values",
+      "lessons": [
+        ["normal-shock-waves", "pitot", "Chapter 8, measurement of velocity in a compressible flow"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (the Venturi and the low-speed wind tunnel, and the Pitot tube)."
+    },
+    {
       "slug": "potential-flow-builder",
       "group": "low",
       "eyebrow": "Chapter 3 · Superposition",
@@ -209,6 +222,20 @@
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapters 17–19 (introduction to boundary layers, laminar and turbulent boundary layers). The integral methods of Thwaites and Head are in White, <i>Viscous Fluid Flow</i>."
     },
     {
+      "slug": "mach-waves-sonic-boom",
+      "group": "high",
+      "eyebrow": "Chapter 9 · Mach waves",
+      "title": "Mach Waves and the Sonic Boom",
+      "summary": "Fly an airplane past an observer below and above the speed of sound. See the Mach cone form, and find out when and why the boom is heard.",
+      "description": "Interactive Mach waves: sound waves from an airplane at subsonic and supersonic speed, the Mach cone and Mach angle, the arrival time of sound at an observer on the ground, and the delay of the sonic boom. MAE 3293, Oklahoma State University.",
+      "image_alt": "Airplane above the ground with circular sound waves and the Mach cone, an observer below, the arrival time of the sound against the place where it was sent, and the Mach angle against Mach number",
+      "lessons": [
+        ["oblique-shock-expansion-waves", "mach-waves", "Chapter 9, Mach waves: why the waves are oblique"],
+        ["normal-shock-waves", "speed-of-sound", "Chapter 8, speed of sound"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 9 (the origin of oblique waves and the Mach angle)."
+    },
+    {
       "slug": "oblique-shocks-expansion-fans",
       "group": "high",
       "eyebrow": "Chapter 9 · Waves at a corner",
@@ -278,6 +305,33 @@
         ["nozzles-diffusers-wind-tunnels", "rocket", "Chapter 10, rocket engine thrust"]
       ],
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 10 (nozzle flows)."
+    },
+    {
+      "slug": "shock-diamonds",
+      "group": "high",
+      "eyebrow": "Chapter 10 · Jets",
+      "title": "Shock Diamonds",
+      "summary": "Let a supersonic jet out of a nozzle at too high or too low a pressure. See fans and shocks cross the jet again and again, up to the Mach disk.",
+      "description": "Interactive over- and underexpanded jets: a plane supersonic jet computed with the Euler equations, its shock diamonds, the pressure on the axis, the length of the cells, and when a Mach disk forms. MAE 3293, Oklahoma State University.",
+      "image_alt": "Supersonic jet leaving a nozzle, colored by pressure with repeated cells of low and high pressure, the pressure on the axis below, and a map of the exit pressure ratio against the exit Mach number",
+      "lessons": [
+        ["nozzles-diffusers-wind-tunnels", "nozzle", "Chapter 10, nozzle flows: over- and underexpanded nozzles"],
+        ["oblique-shock-expansion-waves", "interactions", "Chapter 9, shock interactions and reflections"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 10 (nozzle flows) and Chapter 9 (shock interactions and reflections, Prandtl-Meyer expansion waves)."
+    },
+    {
+      "slug": "fanno-rayleigh-flow",
+      "group": "high",
+      "eyebrow": "Compressible flow · Friction and heat",
+      "title": "Fanno and Rayleigh Flow",
+      "summary": "Send air through a duct with friction at the wall or with heat added. Watch the flow move toward Mach 1 on the T-s diagram until it chokes.",
+      "description": "Interactive one-dimensional flow with friction (Fanno) and with heat addition (Rayleigh): Mach number, pressure, temperature and total pressure along a duct, the T-s diagram, and choking. MAE 3293, Oklahoma State University.",
+      "image_alt": "Duct of constant area colored by Mach number with friction at the wall, the properties along it, a table of values, and the Fanno line in a temperature-entropy diagram",
+      "lessons": [
+        ["normal-shock-waves", "shock-relations", "Chapter 8, normal shock relations"]
+      ],
+      "reading": "Anderson, <i>Modern Compressible Flow</i>, Chapter 3 (one-dimensional flow with heat addition and with friction). These flows are not covered in <i>Fundamentals of Aerodynamics</i>."
     },
     {
       "slug": "supersonic-wind-tunnel",
