@@ -4,7 +4,7 @@
   1. every state that the tutorial and the questions show, and sweeps of every slider at three settings of the others, can be drawn,
      with finite coordinates and no NaN or undefined in a text;
   2. every explanation found on a grid of points over the figure has an equation that shared/texmath.js can set;
-  3. numbers quoted in the texts of the nozzle, oblique-wave, shock-reflection and cone playgrounds, and closed forms of potential flow,
+  3. numbers quoted in the texts of the nozzle, oblique-wave, shock-reflection, cone, airfoil and cylinder playgrounds, and closed forms of potential flow,
      against the values the figures use.
   Run: npm run check  (exit code 1 on any failure)
 */
@@ -81,6 +81,24 @@ const speed = M => M / Math.sqrt(1 + 0.2 * M * M);
   for (const [name, x, ref, tol] of [['10 deg, cone pc/p1', a.cone.pc, 1.29, 0.005], ['10 deg, wedge p2/p1', a.wedge.pc, 1.71, 0.005], ['20 deg, behind the shock', b.cone.p2, 1.59, 0.005], ['20 deg, on the surface', b.cone.pc, 1.91, 0.005], ['20 deg, turn at the shock', d(b.cone.turn), 8.6, 0.05],
     ['M = 4, beta', d(c.cone.b), 26.5, 0.05], ['M = 4, pc/p1', c.cone.pc, 4.01, 0.005], ['M = 2, normal Mach number', 2 * Math.sin(b.cone.b), 1.23, 0.005], ['M = 4, normal Mach number', 4 * Math.sin(c.cone.b), 1.78, 0.005], ['30 deg, beta', d(e.cone.b), 48.1, 0.05], ['30 deg, wedge detached', e.wedge ? 1 : 0, 0, 0],
     ['largest cone angle', d(e.most.cone), 40.7, 0.05], ['largest wedge angle', d(e.most.wedge), 23.0, 0.05], ['40 deg, surface Mach number', h.cone.Mc, 0.81, 0.005]]) chk('cone: ' + name, x, ref, tol); }
+
+/* supersonic airfoils: the quoted numbers, limits, and linear theory for thin airfoils at small angles */
+{ const { solved } = load(course.playgrounds.find(P => P.slug === 'supersonic-airfoils')).game.theory, q = (M, a, e) => solved({ M, a, e });
+  const p2 = q(2, 5, 0), p4 = q(4, 5, 0), t0 = q(2, 4, 0), t5 = q(2, 4, 5), p12 = q(3, 12, 0), big = q(3, 15, 10), par = q(2, 5, 5);
+  for (const [name, x, ref, tol] of [['plate, M = 2, 5 deg: cd', p2.cd, 0.0177, 5e-5], ['p below', p2.f[2].p, 1.32, 0.005], ['p above', p2.f[0].p, 0.75, 0.005], ['cl at M = 2', p2.cl, 0.202, 5e-4], ['cl at M = 4', p4.cl, 0.092, 5e-4], ['plate at 4 deg: cd', t0.cd, 0.0113, 5e-5], ['diamond at 4 deg: cd', t5.cd, 0.0294, 5.1e-5], ['change of lift, %', 100 * (t5.cl / t0.cl - 1), 1.4, 0.05],
+    ['M = 3, 12 deg: cl', p12.cl, 0.308, 5e-4], ['its linear cl', p12.lin.cl, 0.296, 5e-4], ['Cp below', p12.cp[2], 0.213, 5e-4], ['Cp above', p12.cp[0], -0.102, 5e-4], ['linear Cp', p12.lin.cp[2], 0.148, 5e-4], ['center of pressure of the plate', p2.xcp, 0.5, 1e-9], ['alpha = eps: p on face 1', par.f[0].p, 1, 1e-9], ['M = 3, 15 deg, eps = 10: cd', big.cd, 0.171, 5e-4], ['its linear cd', big.lin.cd, 0.141, 5e-4]]) chk('airfoils: ' + name, x, ref, tol);
+  // streamlines next to the airfoil stay outside it and leave in the direction of the wake
+  let inB = 0, way = 0; for (const [M, a, e] of [[2, 4, 5], [2, 8, 5], [5, 0, 15], [3, 15, 10], [4, 20, 0], [5, 12, 5]]) for (const S of q(M, a, e).sides) { let x = -250, h = S.P[0][1] + 6; const wall = x => { for (let i = 0; i < 2; i++) if (x >= S.P[i][0] && x <= S.P[i + 1][0]) return S.P[i][1] + (S.P[i + 1][1] - S.P[i][1]) * (x - S.P[i][0]) / (S.P[i + 1][0] - S.P[i][0]); return -1e9; };
+    while (x < 560) { const u = S.vel(x, h); x += u[0] / 2; h += u[1] / 2; inB = Math.max(inB, wall(x) - h); } const u = S.vel(x, h); way = Math.max(way, Math.abs(Math.atan2(u[1], u[0]) - S.k * q(M, a, e).d)); }
+  chk('airfoils: depth of a streamline inside the body', inB, 0, 0); chk('airfoils: direction behind the airfoil', way, 0, 1e-9);
+  const small = q(2, 0.1, 0.1); chk('airfoils: thin limit, cl over linear', small.cl / small.lin.cl, 1, 1e-3); chk('airfoils: thin limit, cd over linear', small.cd / small.lin.cd, 1, 1e-2); }
+
+/* lifting cylinder: the quoted numbers, and the pressure integral against the theorem of Kutta and Joukowski */
+{ const { flow } = load(course.playgrounds.find(P => P.slug === 'lifting-cylinder')).game.theory, F = flow({ V: 1, R: 1, G: 6 }), q = (G, V = 1, R = 1) => flow({ G, V, R }), at = F => Math.asin(F.g) / D;
+  for (const [name, x, ref, tol] of [['speed at the top', F.top, 2.95, 0.006], ['speed at the bottom', F.low, 1.05, 0.006], ['stagnation angle at 6', at(F), 28.5, 0.05], ['at 12', at(q(12)), 72.7, 0.05], ['they meet at', 4 * Math.PI, 12.57, 0.005], ['depth at 16', -q(16).stag[0][1], 2.06, 0.005], ['cl at V = 1', F.cl, 6, 1e-9], ['cl at V = 2', q(6, 2).cl, 3, 1e-9], ['lift in air', F.lift, 7.35, 1e-9], ['cl where they meet', q(12.566).cl, 12.6, 0.05]]) chk('cylinder: ' + name, x, ref, tol);
+  let off = 0, dr = 0, sp = 0, ps = 0; for (const [G, V, R] of [[0, 1, 1], [6, 1, 1], [16, 1, 1], [9, 2.5, 0.6], [25, 1, 0.5]]) { const F = q(G, V, R), N = 720; let L = 0, d = 0; for (let i = 0; i < N; i++) { const t = 2 * Math.PI * (i + 0.5) / N; L -= F.cp(t) * Math.sin(t) * Math.PI / N; d -= F.cp(t) * Math.cos(t) * Math.PI / N; const u = F.vel(R * Math.cos(t), R * Math.sin(t)); ps = Math.max(ps, Math.abs(u[0] * Math.cos(t) + u[1] * Math.sin(t)), Math.abs(Math.hypot(...u) - Math.abs(F.slip(t)))); }
+    off = Math.max(off, Math.abs(L - F.cl)); dr = Math.max(dr, Math.abs(d)); F.stag.forEach(z => { sp = Math.max(sp, Math.hypot(...F.vel(...z))); }); const h = 1e-5, x = 1.3, y = -0.9, u = F.vel(x, y); ps = Math.max(ps, 1e-3 * Math.abs((F.psi(x, y + h) - F.psi(x, y - h)) / (2 * h) - u[0]), 1e-3 * Math.abs((F.psi(x + h, y) - F.psi(x - h, y)) / (2 * h) + u[1])); }
+  chk('cylinder: pressure integral against Γ/(RV)', off, 0, 1e-9); chk('cylinder: drag', dr, 0, 1e-9); chk('cylinder: speed at the stagnation points', sp, 0, 1e-9); chk('cylinder: surface and stream function', ps, 0, 1e-9); }
 
 /* potential flow: against closed forms */
 const F0 = load(course.playgrounds.find(P => P.slug === 'potential-flow-builder')).game, { field, setup } = F0.theory, base = name => ({ ...setup(name) }), TAU = 2 * Math.PI;
