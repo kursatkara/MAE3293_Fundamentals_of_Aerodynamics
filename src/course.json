@@ -295,6 +295,20 @@
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 10 (diffusers, supersonic wind tunnels)."
     },
     {
+      "slug": "compressibility-corrections",
+      "group": "high",
+      "eyebrow": "Chapter 11 · Subsonic airfoils",
+      "title": "Compressibility Corrections",
+      "summary": "Raise the Mach number of an airfoil and watch its pressures grow with the rules of Prandtl-Glauert, Kármán-Tsien and Laitone, up to the critical Mach number.",
+      "description": "Interactive compressibility corrections for subsonic airfoils: the Prandtl-Glauert, Kármán-Tsien and Laitone rules applied to a panel-method pressure distribution, the critical pressure coefficient, and the critical Mach number for several NACA airfoils. MAE 3293, Oklahoma State University.",
+      "image_alt": "Airfoil with streamlines, its corrected and incompressible pressure coefficients along the chord with the critical value, and the lowest pressure coefficient against Mach number for three rules",
+      "lessons": [
+        ["compressible-flow-preliminaries", "isentropic", "Chapter 7, isentropic relations"],
+        ["normal-shock-waves", "energy-forms", "Chapter 8, special forms of the energy equation"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 11 (linearized subsonic flow, compressibility corrections and the critical Mach number)."
+    },
+    {
       "slug": "shock-tube",
       "group": "high",
       "eyebrow": "Moving shock waves",
