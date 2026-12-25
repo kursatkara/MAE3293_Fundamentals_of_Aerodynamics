@@ -66,7 +66,7 @@ function lessonPage(L, i) {
   let html = head({ title: `${L.title} · MAE 3293`, description: L.description, url,
                     image: course.base + 'assets/' + L.slug + '-preview.png', image_alt: L.image_alt });
   html += header({ eyebrow: `MAE 3293 · Fundamentals of Aerodynamics · Chapter ${L.chapter}`, h1: L.title,
-                   gamma: GAMMA, home: course.base });
+                   gamma: L.gamma === false ? '' : GAMMA, home: course.base });
   // playgrounds that use this lesson, from the manifest
   const plays = course.playgrounds.filter(P => (P.lessons || []).some(x => x[0] === L.slug));
   const tryIt = plays.length ? `
@@ -148,7 +148,7 @@ function homePage() {
   const chapters = course.lessons.map(L => fill(rd('src/templates/chapter.html'),
     { ...L, thumb: rd('src/thumbs/' + L.slug + '.svg').trim() }).trimEnd()).join('\n');
   let html = head({ title: 'MAE 3293 Fundamentals of Aerodynamics · Interactive Lessons',
-    description: 'Interactive lessons for MAE 3293, Fundamentals of Aerodynamics, at Oklahoma State University: oblique shock and expansion waves, supersonic airfoils, and quasi-one-dimensional nozzle, diffuser, and wind-tunnel flows, with every figure computed live. By Kursat Kara.',
+    description: 'Interactive lessons for MAE 3293, Fundamentals of Aerodynamics, at Oklahoma State University: potential flow and the lifting cylinder, oblique shock and expansion waves, supersonic airfoils, and quasi-one-dimensional nozzle, diffuser, and wind-tunnel flows, with every figure computed live. By Kursat Kara.',
     url: course.base, image: course.base + 'assets/course-preview.png',
     image_alt: 'Course home for MAE 3293 Fundamentals of Aerodynamics with previews of the interactive lessons' });
   html += header({ eyebrow: 'MAE 3293 · Oklahoma State University', h1: 'Fundamentals of Aerodynamics',

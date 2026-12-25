@@ -31,6 +31,25 @@ chk('T*/T0',N.TT0(1,g),0.8333,0.0001);chk('rho*/rho0',N.rr0(1,g),0.6339,0.0001);
 const At=require('../src/shared/atmosphere.js');
 chk('App D 5 km T',At.atm(5000).T,255.69,0.02);chk('App D 10 km T',At.atm(10000).T,223.26,0.02);chk('App D 25 km T',At.atm(25000).T,216.66,0.01);
 chk('App D 5 km p/1e4',At.atm(5000).p/1e4,5.4048,0.003);chk('App D 25 km p/1e3',At.atm(25000).p/1e3,2.5273,0.006);chk('App D 10 km rho',At.atm(10000).rho,0.41351,0.0005);
+// Potential flow (Chapter 3): the shared functions, the numbers in the text and examples of the lesson, and the integrals behind them
+{const P=require('../src/shared/potential.js'),D=Math.PI/180,T=2*Math.PI,h=1e-5;let worst=0;
+ for(const k of Object.keys(P.elem)) for(const [x,y] of [[1.3,0.7],[-0.8,1.1],[0.4,-1.6]]){const e=P.elem[k],o=e(5,x,y),d=(f,a,b)=>(e(5,x+a,y+b)[f]-e(5,x-a,y-b)[f])/(2*h);
+  worst=Math.max(worst,Math.abs(d('phi',h,0)-o.u),Math.abs(d('phi',0,h)-o.v),Math.abs(d('psi',0,h)-o.u),Math.abs(d('psi',h,0)+o.v));}
+ chk('elementary flows: V = grad phi = curl psi',worst,0,1e-6);
+ {const d=998*9.81*0.12,t=P.duct(d,8,1.225),u=P.duct(d,2,1.225);chk('Example 1: p1 - p2',d,1174.8,0.05);chk('Example 1: V2',t.V2,44.14,0.005);chk('Example 1: V1',t.V1,5.52,0.005);chk('duct: Bernoulli',t.q2-t.q1,d,1e-9);chk('duct: Venturi (3) against (4)',Math.sqrt(2*d/(1.225*3)),u.V1,1e-9);
+  chk('Example 1: V1 neglected, % low',100*(1-Math.sqrt(2*d/1.225)/t.V2),0.8,0.05);chk('Example 1: reading for 60 m/s, mm',0.5*1.225*3600*(1-1/64)/(998*9.81)*1000,221.7,0.05);chk('Example 1: M at 60 m/s',60/340.3,0.18,0.005);
+  chk('Example 2: V',P.pitot(1800,0.9093),62.92,0.005);chk('Example 2: speed shown',P.pitot(1800,1.225),54.21,0.005);}
+ const b=P.body(20,12,0);chk('half-body: nose',-b.nose,0.0955,5e-5);chk('half-body: V at the nose',b.vel(b.nose,0)[0],0,1e-9);chk('half-body: height at the source',b.top(0),0.15,1e-9);chk('half-body: Cp there',b.cp(0,b.top(0)),-4/Math.PI**2,1e-9);chk('half-body: far half-width',b.top(1e4),0.3,1e-4);
+ let lo=[0,0];for(let t=1;t<179;t+=0.05){const r=12*(Math.PI-t*D)/(T*20*Math.sin(t*D)),c=b.cp(r*Math.cos(t*D),r*Math.sin(t*D));if(c<lo[0])lo=[c,t];}chk('half-body: lowest Cp',lo[0],-0.587,5e-4);chk('half-body: at theta (deg)',lo[1],63,0.1);
+ const r=P.body(20,12,1);chk('Rankine oval: stagnation point',Math.hypot(...r.vel(r.nose,0),...r.vel(r.tail,0)),0,1e-9);chk('Rankine oval: length (20)',r.tail-r.nose,2*Math.sqrt(0.25+12/(T*20)),1e-9);chk('Rankine oval: h equation',12/(Math.PI*20)*Math.atan(1/(2*r.half)),r.half,1e-9);
+ const near=P.body(20,12/0.01,0.01),R0=Math.sqrt(12/(T*20));chk('oval, L -> 0: radius of the cylinder (21)',near.half,R0,1e-4);
+ const c=P.cylinder(30,0.2,40);chk('Example 7: stagnation angle',Math.asin(c.g)/D,32.0,0.05);chk('Example 7: lowest Cp',c.cp(Math.PI/2),-8.370,5e-4);chk('Example 7: cl',c.cl,6.667,5e-4);
+ let cl=0,cd=0,eq=0;const N=3600;for(let i=0;i<N;i++){const t=T*(i+0.5)/N;cl-=c.cp(t)*Math.sin(t)*T/N/2;cd-=c.cp(t)*Math.cos(t)*T/N/2;const g=40/(T*0.2*30);eq=Math.max(eq,Math.abs(c.cp(t)-(1-(4*Math.sin(t)**2+4*g*Math.sin(t)+g*g))));}
+ chk('cylinder: cl from the pressure integral (31)',cl,c.cl,1e-9);chk('cylinder: cd from the pressure integral',cd,0,1e-9);chk('cylinder: Cp against (30)',eq,0,1e-12);
+ {const c0=P.cylinder(30,0.2,0),half=(a,b,g)=>{let s=0;for(let i=0;i<N;i++){const t=a+(b-a)*(i+0.5)/N;s-=c0.cp(t)*g(t)*(b-a)/N/2;}return s;},Q=Math.PI/2;chk('no circulation: cd',half(0,T,Math.cos),0,1e-9);chk('no circulation: cl',half(0,T,Math.sin),0,1e-9);chk('  cd of the front half',half(Q,3*Q,Math.cos),-1/3,1e-5);chk('  cd of the rear half',half(-Q,Q,Math.cos),1/3,1e-5);}
+ const u=P.cylinder(1,1,6*Math.PI);chk('Gamma = 6 pi V R: r/R (28)',-u.stag[0][1],2.62,0.005);chk('  speed there',Math.hypot(...u.vel(...u.stag[0])),0,1e-9);
+ const v=P.cylinder(1,1,6);chk('circulation: curve around the cylinder',P.circulation(v.vel,0.6,0.1,1.9),6,1e-6);chk('circulation: curve beside it',P.circulation(v.vel,2.6,0,1),0,1e-6);
+ const w=500/(1.225*25),us=w/(T*0.15);chk('Example 8: Gamma',w,16.327,5e-4);chk('Example 8: rev/min',us/0.15*60/T,1103,1);}
 // Oblique shocks (Section 9.2): classical values for air, limits, and two independent solution methods
 const OD=Math.PI/180;
 chk('M=2 theta_max deg',C.thetaMax(2,g)/OD,22.97,0.005);chk('M=2 beta at theta_max deg',C.betaMax(2,g)/OD,64.67,0.005);
