@@ -123,6 +123,16 @@
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (Bernoulli’s equation, flow in a duct, the low-speed wind tunnel) and Chapter 4 (airfoils)."
     },
     {
+      "slug": "potential-flow-builder",
+      "group": "low",
+      "eyebrow": "Chapter 3 · Superposition",
+      "title": "Potential Flow Builder",
+      "summary": "Place sources, sinks, vortices and doublets in a stream and drag them. Watch the streamlines, the stagnation points and the body they make.",
+      "description": "Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images. MAE 3293, Oklahoma State University.",
+      "image_alt": "Streamlines of a source in a uniform stream, with its stagnation point and the half-body it makes, the pressure coefficient along the body and a table of strengths",
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (elementary flows, the half-body, the Rankine oval, the cylinder with and without lift, the theorem of Kutta and Joukowski)."
+    },
+    {
       "slug": "panel-method",
       "group": "low",
       "eyebrow": "Chapter 4 · Airfoils",
@@ -168,6 +178,18 @@
         ["oblique-shock-expansion-waves", "prandtl-meyer", "Chapter 9, Prandtl–Meyer expansion waves"]
       ],
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 9. For numbers alone, use the <a href=\"{base}calculators/oblique-shock.html\">oblique shock</a> and <a href=\"{base}calculators/prandtl-meyer-expansion.html\">Prandtl–Meyer</a> calculators."
+    },
+    {
+      "slug": "shock-reflection-interaction",
+      "group": "high",
+      "eyebrow": "Chapter 9 · Waves that meet",
+      "title": "Shock Reflection and Interaction",
+      "summary": "Send an oblique shock against a wall or into another shock. Follow it on the shock polars from regular to Mach reflection, with the triple point and the slip line.",
+      "description": "Interactive shock reflection and interaction: regular and Mach reflection from a wall, crossing and merging oblique shocks, slip lines, shock polars and the range with two solutions. MAE 3293, Oklahoma State University.",
+      "image_alt": "Oblique shock from a ramp reflected from the opposite wall, with streamlines, the shock polars, a map of regular and Mach reflection, and a table of Mach numbers and pressure ratios",
+      "lessons": [["oblique-shock-expansion-waves", "interactions", "Chapter 9, shock reflection and intersection"],
+                  ["oblique-shock-expansion-waves", "theta-beta-m", "Chapter 9, the θ–β–M relation"]],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 9 (shock interactions and reflections). Three-shock theory, detachment and von Neumann’s condition are in Ben-Dor, <i>Shock Wave Reflection Phenomena</i>."
     },
     {
       "slug": "converging-diverging-nozzle",
