@@ -36,14 +36,87 @@ function dragXY(svgId,hit,cb){const svg=$(svgId);let on=false,off=[0,0];
 })();
 
 /* =====================================================================
-   Worked example 1 · pressure coefficient
+   Interactive 1 · Low-speed wind tunnel and Venturi; static figure of the Pitot-static tube
+   ===================================================================== */
+const RHOM=998, GRAV=9.81, SOUND=340.3;
+(function(){
+  const go=sched(render);let ven=false;
+  const S=controls('wt_ctl',[{k:'h',id:'wt_h',label:'Manometer reading, Δh',unit:'mm of water',min:0,max:300,step:1,v:120,nmax:1500,dec:1,aria:'Manometer reading slider'},{k:'c',id:'wt_c',label:'Area ratio, A₁/A₂',unit:'',min:1.5,max:16,step:0.1,v:8,nmin:1.1,nmax:16,aria:'Area ratio slider'},
+    {k:'x',id:'wt_x',label:'Position of the Pitot-static tube',unit:'0 to 1',min:0,max:1,step:0.01,v:0.1,aria:'Position of the Pitot-static tube slider'}],go);
+  const mode=v=>{ven=v;$('wt_tun').setAttribute('aria-pressed',String(!v));$('wt_ven').setAttribute('aria-pressed',String(v));};
+  $('wt_tun').onclick=()=>{mode(false);S.set({c:8});};$('wt_ven').onclick=()=>{mode(true);S.set({c:2});};
+  presets('wt_pre',[['Example 1: Δh = 120 mm',{h:120,c:8,x:0.1,v:0}],['Twice the reading, Δh = 240 mm',{h:240,c:8,x:0.6,v:0}],['Tube in the test section',{h:120,c:8,x:0.6,v:0}],['Venturi, half the area',{h:120,c:2,x:0.1,v:1}]],{set:p=>{mode(!!p.v);const q={...p};delete q.v;S.set(q);}});
+  renderers.push(go);
+  const x0=54,W=640,cy=154,X=x=>x0+W*x,B=[0.24,0.48,0.74,1],P={x0,y0:462,w:W,h:150},ease=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
+  dragX('wt_fig',{x0,w:W,xmin:0,xmax:1,y0:30,y1:P.y0+P.h},x=>S.set({x:Math.round(x*100)/100}));
+  function render(){
+    const {h,c,x:s}=S,dp=RHOM*GRAV*h/1000,T=PF.duct(dp,c,RHO),end=ven?c:Math.min(c,2.5),r2=ven?Math.min(62,116/Math.sqrt(c)):29;
+    const rad=x=>{const a=x<B[1]?Math.sqrt(c):Math.sqrt(end),k=x<B[1]?1-ease((x-B[0])/(B[1]-B[0])):ease((x-B[2])/(B[3]-B[2]));return 1+(a-1)*k;};   // radius over that of station 2
+    const area=x=>rad(x)**2,V=x=>T.V2/area(x),q=x=>0.5*RHO*V(x)**2,p=x=>T.q1-q(x),xs=[];for(let i=0;i<=100;i++)xs.push(i/100);   // p relative to p1
+    const wall=g=>xs.map(x=>[X(x),cy+g*(r2*rad(x)+2)]),halo='style="paint-order:stroke;stroke:var(--bg);stroke-width:5px"',mid='text-anchor="middle"';
+    let o=markers('wt')+`<polygon points="${[...wall(-1),...wall(1).reverse()].map(z=>fx(z[0])+','+fx(z[1])).join(' ')}" style="fill:var(--soft)"/>`;
+    [-0.8,-0.48,-0.16,0.16,0.48,0.8].forEach((k,i)=>{const l=xs.map(x=>[X(x),cy+k*r2*rad(x)]);o+=pl(l,'stream',1.5);if(h>0&&i%5===0)o+=head(l,0.17,'stream')+head(l,0.52,'stream')+head(l,0.93,'stream');});
+    o+=pl(wall(-1),'body',3.4)+pl(wall(1),'body',3.4);
+    const names=ven?[[0.12,'Inlet, station 1'],[0.61,'Throat, station 2'],[0.93,'Outlet']]:[[0.12,'Settling chamber'],[0.36,'Contraction'],[0.61,'Test section'],[0.88,'Diffuser']];
+    names.forEach(([x,n])=>{o+=tx([X(x),18],n,'flab',mid);});
+    if(!ven){const xf=X(1)+20,R=r2*rad(1);o+=ln([xf,cy-R+3],[xf,cy+R-3],'mach',7)+ln([xf,cy],[xf+20,cy],'mach',11)+tx([xf+6,cy+R+20],'Fan','flab',mid);}
+    /* manometer: the water stands higher on the side of the lower pressure */
+    const la=X(0.24),lb=X(0.24)+64,top=322,bot=436,my=378,d=Math.min(94,0.31*h),ya=my+d/2,yb=my-d/2,t1=X(0.07),t2=X(0.61);
+    o+=pl([[t1,cy+r2*rad(0.07)+3],[t1,302],[la,302],[la,top]],'mach',2.2)+pl([[t2,cy+r2+3],[t2,302],[lb,302],[lb,top]],'mach',2.2);
+    o+=pl([[la,ya],[la,bot],[lb,bot],[lb,yb]],'water',13);
+    [[la-8,lb+8,bot+8],[la+8,lb-8,bot-8]].forEach(([a,b,y])=>{o+=pl([[a,top],[a,y],[b,y],[b,top]],'body',1.8);});
+    o+=tx([la-15,top+8],'p₁','flab','text-anchor="end"')+tx([lb+15,top+8],'p₂','flab');
+    if(d>1)o+=ln([la+10,ya],[lb+66,ya],'exp',1.1,'stroke-dasharray="4 3"')+ln([lb+10,yb],[lb+66,yb],'exp',1.1,'stroke-dasharray="4 3"');if(d>16)o+=arrow([lb+58,my],[lb+58,yb+1],'exp','wt',1.6)+arrow([lb+58,my],[lb+58,ya-1],'exp','wt',1.6);
+    o+=tx([lb+76,my-4],`Δh = ${f(h,h%1?1:0)} mm of water`,'flab','style="fill:var(--exp)"')+tx([lb+76,my+16],`p₁ − p₂ = ρₘgΔh = ${f(dp,0)} N/m²`,'axlab');
+    /* Pitot-static tube */
+    const nx=X(s),sx=Math.min(nx+44,X(1)-6),up=cy-r2*rad((sx-x0)/W)-16;
+    o+=pl([[nx,cy],[sx,cy],[sx,up]],'body',8)+dot([nx+1,cy],'accent',4.5)+(sx-nx>32?dot([nx+22,cy],'exp',2.4):'');
+    /* pressures along the duct */
+    const lo=-1.12*Math.max(dp,20),hi=Math.max(1.35*T.q1,0.14*Math.max(dp,20)),st=[5,10,20,50,100,200,500,1000,2000,5000].find(z=>(hi-lo)/z<=6)||1e4,yt=[];for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st)yt.push(v);
+    const A=frame({...P,xmin:0,xmax:1,ymin:lo,ymax:hi,xt:[],yt,fy:v=>f(v,0),xlab:'Position along the duct',ylab:'p − p₁ (N/m²)',ylabdx:44});
+    o+=A.svg+path(curve(()=>T.q1,0,1,A.X,A.Y,2),'accent',2.4)+path(curve(p,0,1,A.X,A.Y),'exp',2.6)+ln([nx,P.y0],[nx,P.y0+P.h],'ink',1,'stroke-dasharray="3 3"');
+    const ga=A.Y(T.q1),gb=A.Y(p(s)),left=s>0.7;o+=dot([nx,ga],'accent',5)+dot([nx,gb],'exp',5);
+    if(gb-ga>26)o+=`<text x="${fx(nx+(left?-10:10))}" y="${fx((ga+gb)/2+5)}" class="flab" text-anchor="${left?'end':'start'}" ${halo}>p₀ − p = ½ρV²</text>`;
+    $('wt_fig').innerHTML=o;
+    const M=T.V2/SOUND,two=ven?'throat':'test section';
+    tiles('wt_tiles',[[`V<sub>2</sub>, ${two} (m/s)`,f(T.V2,1),ven?'(A<sub>1</sub>/A<sub>2</sub>)V<sub>1</sub>, (2)':'from (4)'],[`V<sub>1</sub>, ${ven?'inlet':'settling chamber'} (m/s)`,f(T.V1,2),ven?'from (3)':'(A<sub>2</sub>/A<sub>1</sub>)V<sub>2</sub>, (2)'],['½ρV<sub>2</sub>² (N/m²)',f(T.q2,0),dp>0?`${f(T.q2/dp,3)} × (p<sub>1</sub> − p<sub>2</sub>)`:'no flow'],['M<sub>2</sub>',f(M,3),M>0.3?'above 0.3':'below 0.3']]);
+    $('wt_out').innerHTML=readout([['At the Pitot-static tube: A/A<sub>2</sub>',f(area(s),2)],['Static pressure, p − p<sub>1</sub>',`${f(p(s),1)} N/m²`],['Pitot-static reading, p<sub>0</sub> − p',`${f(q(s),1)} N/m²`],['Speed from (7)',`${f(V(s),2)} m/s`,'hl']]);
+    $('wt_msg').innerHTML=M>0.3?banner('warn','M<sub>2</sub> is above 0.3.','The density of the air changes noticeably. The values below come from the constant-density relations and are only approximate.'):'';
+    $('wt_short').innerHTML=`V<sub>2</sub> = ${f(T.V2,1)} m/s at Δh = ${f(h,h%1?1:0)} mm`;
+  }
+  /* static figure */
+  let s=markers('pt');
+  [[34,20],[62,46],[118,132],[146,158]].forEach(([a,b],i)=>{const pts=[];for(let k=0;k<=40;k++){const x=8+404*k/40;pts.push([x,a+(b-a)*ease((x-40)/110)]);}s+=pl(pts,'stream',1.5)+head(pts,0.12,'stream');});
+  s+=arrow([8,90],[88,90],'stream','pt',1.8)+tx([10,82],'V, p','flab','style="fill:var(--stream)"');
+  s+=`<path d="M318,206 V112 H122 C102,112 96,102 96,95 H302 V206Z" style="fill:var(--soft);stroke:var(--body)" stroke-width="2"/><path d="M96,85 C96,78 102,68 122,68 H350 V206 H334 V85Z" style="fill:var(--soft);stroke:var(--body)" stroke-width="2"/>`;
+  s+=ln([190,68],[204,68],'bg',4)+ln([190,112],[204,112],'bg',4);
+  s+=dot([96,90],'accent',5)+tx([112,40],'stagnation point: p₀','flab','style="fill:var(--accent)"')+ln([116,45],[98,83],'accent',1.1);
+  s+=dot([197,112],'exp',3.6)+dot([197,68],'exp',3.6)+tx([197,150],'side holes: static pressure p','flab','text-anchor="middle" style="fill:var(--exp)"');
+  s+=tx([326,226],'to the gauge: p₀ − p = ½ρV²','flab','text-anchor="middle"');
+  $('pt_fig').innerHTML=s;
+})();
+
+/* =====================================================================
+   Worked examples 1–2 · wind tunnel, Pitot tube
+   ===================================================================== */
+watch(['t_c','t_A','t_h','t_V'],()=>{const c=num('t_c'),A=num('t_A'),h=num('t_h'),V=num('t_V');if(!(c>1&&A>0&&h>=0&&V>=0)){$('t_tab').innerHTML='';return;}
+  const dp=RHOM*GRAV*h/1000,T=PF.duct(dp,c,RHO),d=0.5*RHO*V*V*(1-1/c/c);
+  exTable('t_tab',[{sect:'(a) Speeds'},['p<sub>1</sub> − p<sub>2</sub> (N/m²)','ρ<sub>m</sub>gΔh (5)',f(dp,1)],['V<sub>2</sub> (m/s)','√(2(p<sub>1</sub> − p<sub>2</sub>)/(ρ[1 − (A<sub>2</sub>/A<sub>1</sub>)²])) (4)',f(T.V2,2),null,1],['V<sub>1</sub> (m/s)','(A<sub>2</sub>/A<sub>1</sub>)V<sub>2</sub> (2)',f(T.V1,2),null,1],
+    {sect:'(b) Mass flow'},['ρA<sub>2</sub>V<sub>2</sub> (kg/s)','',f(RHO*A*T.V2,1),null,1],
+    {sect:`(c) Reading for V<sub>2</sub> = ${f(V,V%1?1:0)} m/s`},['p<sub>1</sub> − p<sub>2</sub> (N/m²)','½ρV<sub>2</sub>²[1 − (A<sub>2</sub>/A<sub>1</sub>)²], from (4)',f(d,1)],['Δh (mm)','(p<sub>1</sub> − p<sub>2</sub>)/(ρ<sub>m</sub>g) (5)',f(1000*d/(RHOM*GRAV),1),null,1]]);});
+watch(['p_p','p_r','p_0'],()=>{const p=num('p_p'),r=num('p_r'),o=num('p_0');if(!(p>0&&r>0&&o>=p)){$('p_tab').innerHTML='';return;}
+  const q=o-p,V=PF.pitot(q,r),e=PF.pitot(q,RHO);
+  exTable('p_tab',[['½ρV² (N/m²)','p<sub>0</sub> − p (6)',f(q,0)],['Airspeed V (m/s)','√(2(p<sub>0</sub> − p)/ρ) (7)',f(V,2),null,1],['Speed shown (m/s)','(7) with ρ = 1.225 kg/m³',f(e,2),null,1],['Shown/true','√(ρ/1.225)',f(Math.sqrt(r/RHO),3)]]);});
+
+/* =====================================================================
+   Worked example 3 · pressure coefficient
    ===================================================================== */
 watch(['a_V','a_p','a_r','a_v'],()=>{const V=num('a_V'),p=num('a_p'),r=num('a_r'),v=num('a_v');if(!(V>0&&p>0&&r>0&&v>=0)){$('a_tab').innerHTML='';return;}
   const q=0.5*r*V*V,c=1-v*v/(V*V);
-  exTable('a_tab',[['q<sub>∞</sub> (N/m²)','½ρ<sub>∞</sub>V<sub>∞</sub>² (2)',f(q,1)],['V/V<sub>∞</sub>','',f(v/V,4)],['C<sub>p</sub>','1 − (V/V<sub>∞</sub>)² (3)',f(c,4),null,1],['p − p<sub>∞</sub> (N/m²)','q<sub>∞</sub>C<sub>p</sub>',f(q*c,1)],['p (N/m²)','p<sub>∞</sub> + q<sub>∞</sub>C<sub>p</sub>',f(p+q*c,0),null,1]]);});
+  exTable('a_tab',[['q<sub>∞</sub> (N/m²)','½ρ<sub>∞</sub>V<sub>∞</sub>² (8)',f(q,1)],['V/V<sub>∞</sub>','',f(v/V,4)],['C<sub>p</sub>','1 − (V/V<sub>∞</sub>)² (9)',f(c,4),null,1],['p − p<sub>∞</sub> (N/m²)','q<sub>∞</sub>C<sub>p</sub>',f(q*c,1)],['p (N/m²)','p<sub>∞</sub> + q<sub>∞</sub>C<sub>p</sub>',f(p+q*c,0),null,1]]);});
 
 /* =====================================================================
-   Interactive 1 · The elementary flows
+   Interactive 2 · The elementary flows
    ===================================================================== */
 (function(){
   const go=sched(render),W=720,H=360,x0=20,y0=16,sc=90,X=x=>x0+W/2+sc*x,Y=y=>y0+H/2-sc*y;
@@ -92,7 +165,7 @@ watch(['a_V','a_p','a_r','a_v'],()=>{const V=num('a_V'),p=num('a_p'),r=num('a_r'
 })();
 
 /* =====================================================================
-   Interactive 2 · Half-body and Rankine oval
+   Interactive 3 · Half-body and Rankine oval
    ===================================================================== */
 (function(){
   const go=sched(render);let oval=false;
@@ -126,36 +199,36 @@ watch(['a_V','a_p','a_r','a_v'],()=>{const V=num('a_V'),p=num('a_p'),r=num('a_r'
     s+=A.svg+ln([A.X(xa),A.Y(0)],[A.X(xb),A.Y(0)],'mach',1.2)+pl(poly(cp,A.X,A.Y),'exp',2.6)+dot([A.X(B.nose),A.Y(-1)],'accent',5)+(B.oval?dot([A.X(B.tail),A.Y(-1)],'accent',5):'');
     s+=dot([A.X(best[0]),A.Y(best[1])],'exp',5)+tx([A.X(best[0])+10,A.Y(best[1])-6],`lowest Cₚ = ${f(-best[1],2)}`,'flab','style="fill:var(--exp)"');
     $('bd_fig').innerHTML=s;
-    tiles('bd_tiles',[['Nose ahead of the source (m)',f(-B.nose,3),B.oval?'from (14)':'Λ/(2πV<sub>∞</sub>), (11)'],B.oval?['Length of the oval (m)',f(B.tail-B.nose,3),'from (14)']:['Final width (m)',f(L/V,3),'Λ/V<sub>∞</sub>'],B.oval?['Height of the oval (m)',f(2*B.half,3),`length/height = ${f((B.tail-B.nose)/(2*B.half),2)}`]:['Width at the source (m)',f(2*B.top(0),3),'Λ/(2V<sub>∞</sub>), half the final width'],['Lowest C<sub>p</sub>',f(-best[1],3),B.oval?'−3 for a circle':'the same for every half-body']]);
+    tiles('bd_tiles',[['Nose ahead of the source (m)',f(-B.nose,3),B.oval?'from (20)':'Λ/(2πV<sub>∞</sub>), (17)'],B.oval?['Length of the oval (m)',f(B.tail-B.nose,3),'from (20)']:['Final width (m)',f(L/V,3),'Λ/V<sub>∞</sub>'],B.oval?['Height of the oval (m)',f(2*B.half,3),`length/height = ${f((B.tail-B.nose)/(2*B.half),2)}`]:['Width at the source (m)',f(2*B.top(0),3),'Λ/(2V<sub>∞</sub>), half the final width'],['Lowest C<sub>p</sub>',f(-best[1],3),B.oval?'−3 for a circle':'the same for every half-body']]);
     $('bd_short').textContent=B.oval?`${f(B.tail-B.nose,2)} m long, ${f(2*B.half,2)} m high`:`${f(L/V,2)} m wide far downstream`;
   }
 })();
 
 /* =====================================================================
-   Worked examples 2–3 · half-body, Rankine oval
+   Worked examples 4–5 · half-body, Rankine oval
    ===================================================================== */
 (function(){
   tabset('exB');
   watch(['b2_L','b2_V'],()=>{const L=num('b2_L'),V=num('b2_V');if(!(L>0&&V>0)){$('b2_tab').innerHTML='';return;}
     const r=L/(4*V),vr=L/(TAU*r),v=Math.hypot(V,vr);
-    exTable('b2_tab',[{sect:'(a) Stagnation point and width'},['Distance upstream of the source (m)','Λ/(2πV<sub>∞</sub>) (11)',f(L/(TAU*V),4),null,1],['Final width (m)','Λ/V<sub>∞</sub>',f(L/V,3),null,1],
-      {sect:'(b) On the surface at θ = π/2'},['r (m)','Λ(π − θ)/(2πV<sub>∞</sub> sin θ) = Λ/(4V<sub>∞</sub>) (12)',f(r,4)],['V<sub>r</sub> (m/s)','V<sub>∞</sub> cos θ + Λ/(2πr) (10)',f(vr,3)],['V<sub>θ</sub> (m/s)','−V<sub>∞</sub> sin θ (10)',f(-V,3)],['V (m/s)','√(V<sub>r</sub>² + V<sub>θ</sub>²)',f(v,3),null,1],['C<sub>p</sub>','1 − (V/V<sub>∞</sub>)² (3)',f(1-v*v/V/V,4),null,1]]);});
+    exTable('b2_tab',[{sect:'(a) Stagnation point and width'},['Distance upstream of the source (m)','Λ/(2πV<sub>∞</sub>) (17)',f(L/(TAU*V),4),null,1],['Final width (m)','Λ/V<sub>∞</sub>',f(L/V,3),null,1],
+      {sect:'(b) On the surface at θ = π/2'},['r (m)','Λ(π − θ)/(2πV<sub>∞</sub> sin θ) = Λ/(4V<sub>∞</sub>) (18)',f(r,4)],['V<sub>r</sub> (m/s)','V<sub>∞</sub> cos θ + Λ/(2πr) (16)',f(vr,3)],['V<sub>θ</sub> (m/s)','−V<sub>∞</sub> sin θ (16)',f(-V,3)],['V (m/s)','√(V<sub>r</sub>² + V<sub>θ</sub>²)',f(v,3),null,1],['C<sub>p</sub>','1 − (V/V<sub>∞</sub>)² (9)',f(1-v*v/V/V,4),null,1]]);});
   watch(['b3_L','b3_s','b3_V'],()=>{const L=num('b3_L'),d=num('b3_s'),V=num('b3_V');if(!(L>0&&V>0&&d>0)){$('b3_tab').innerHTML='';return;}
     const B=PF.body(V,L,d),h=B.half,u=V+L/Math.PI*(d/2)/(d*d/4+h*h),h1=L/(Math.PI*V)*Math.atan(d/(2*(L/(2*V))));
-    exTable('b3_tab',[['Length ℓ (m)','2√((L/2)² + ΛL/(2πV<sub>∞</sub>)) (14)',f(B.tail-B.nose,4),null,1],['First value of h (m)','Λ/(2V<sub>∞</sub>)',f(L/(2*V),4)],['Second value of h (m)','(Λ/πV<sub>∞</sub>) tan<sup>−1</sup>(L/2h)',f(h1,4)],['h, converged (m)','the same, repeated',f(h,4)],['Height 2h (m)','',f(2*h,4),null,1],
-      ['u at the middle of the side (m/s)','V<sub>∞</sub> + (Λ/π)(L/2)/((L/2)² + h²)',f(u,3)],['C<sub>p</sub>','1 − (u/V<sub>∞</sub>)² (3); v = 0 by symmetry',f(1-u*u/V/V,4),null,1]]);});
+    exTable('b3_tab',[['Length ℓ (m)','2√((L/2)² + ΛL/(2πV<sub>∞</sub>)) (20)',f(B.tail-B.nose,4),null,1],['First value of h (m)','Λ/(2V<sub>∞</sub>)',f(L/(2*V),4)],['Second value of h (m)','(Λ/πV<sub>∞</sub>) tan<sup>−1</sup>(L/2h)',f(h1,4)],['h, converged (m)','the same, repeated',f(h,4)],['Height 2h (m)','',f(2*h,4),null,1],
+      ['u at the middle of the side (m/s)','V<sub>∞</sub> + (Λ/π)(L/2)/((L/2)² + h²)',f(u,3)],['C<sub>p</sub>','1 − (u/V<sub>∞</sub>)² (9); v = 0 by symmetry',f(1-u*u/V/V,4),null,1]]);});
 })();
 
 /* =====================================================================
-   Worked example 4 · cylinder without circulation
+   Worked example 6 · cylinder without circulation
    ===================================================================== */
 watch(['c_V','c_t'],()=>{const V=num('c_V'),t=num('c_t');if(!(V>0&&isFinite(t))){$('c_tab').innerHTML='';return;}
   const q=0.5*RHO*V*V,s=Math.sin(t/RD),c=1-4*s*s;
-  exTable('c_tab',[{sect:'(a) Where p = p<sub>∞</sub>'},['sin θ','C<sub>p</sub> = 1 − 4 sin²θ = 0 (17)','±½'],['θ','','30°, 150°, 210°, 330°',null,1],
+  exTable('c_tab',[{sect:'(a) Where p = p<sub>∞</sub>'},['sin θ','C<sub>p</sub> = 1 − 4 sin²θ = 0 (23)','±½'],['θ','','30°, 150°, 210°, 330°',null,1],
     {sect:'(b) Highest and lowest pressure'},['q<sub>∞</sub> (N/m²)','½ρ<sub>∞</sub>V<sub>∞</sub>²',f(q,1)],['p at the front and rear (N/m²)','p<sub>∞</sub> + q<sub>∞</sub>, C<sub>p</sub> = 1',f(PATM+q,0),null,1],['p at the top and bottom (N/m²)','p<sub>∞</sub> − 3q<sub>∞</sub>, C<sub>p</sub> = −3',f(PATM-3*q,0),null,1],
-    {sect:`(c) At θ = ${f(t,1)}°`},['V<sub>θ</sub> (m/s)','−2V<sub>∞</sub> sin θ (17)',f(-2*V*s,2)],['C<sub>p</sub>','1 − 4 sin²θ',f(c,4)],['p (N/m²)','p<sub>∞</sub> + q<sub>∞</sub>C<sub>p</sub>',f(PATM+q*c,0),null,1]]);});
+    {sect:`(c) At θ = ${f(t,1)}°`},['V<sub>θ</sub> (m/s)','−2V<sub>∞</sub> sin θ (23)',f(-2*V*s,2)],['C<sub>p</sub>','1 − 4 sin²θ',f(c,4)],['p (N/m²)','p<sub>∞</sub> + q<sub>∞</sub>C<sub>p</sub>',f(PATM+q*c,0),null,1]]);});
 
-/* streamlines over the cylinder in units of R and V∞ (V = R = 1, Γ = 4πg), shared by Interactives 3 and 4 */
+/* streamlines over the cylinder in units of R and V∞ (V = R = 1, Γ = 4πg), shared by Interactives 4 and 5 */
 function cylSVG(g,xm,yt,yb,X,Y,o={}){
   const C=PF.cylinder(1,1,2*TAU*g),far=7,h=0.04,inn=(x,y)=>Math.hypot(x,y)<0.999,out=q=>q[0]>xm||Math.abs(q[1])>far||inn(...q);let s='';
   const D=o.step||0.5,lo=C.psi(-xm,-far),hi=C.psi(-xm,far);
@@ -171,13 +244,13 @@ function cylSVG(g,xm,yt,yb,X,Y,o={}){
   return {C,svg:s};}
 
 /* =====================================================================
-   Interactive 3 · The lifting cylinder
+   Interactive 4 · The lifting cylinder
    ===================================================================== */
 (function(){
   const go=sched(render),GM=1.5;
   const S=controls('lc_ctl',[{k:'G',id:'lc_G',label:'Circulation, Γ',unit:'m²/s, clockwise',min:0,max:120,step:0.5,v:40,nmax:500,aria:'Circulation slider'},{k:'V',id:'lc_V',label:'Freestream, V∞',unit:'m/s',min:10,max:60,step:1,v:30,nmin:1,nmax:100,aria:'Freestream velocity slider'},
     {k:'R',id:'lc_R',label:'Radius, R',unit:'m',min:0.1,max:0.5,step:0.01,v:0.2,nmin:0.01,nmax:5,dec:3,aria:'Radius slider'},{k:'t',id:'lc_t',label:'Point on the surface, θ',unit:'degrees',min:0,max:360,step:1,v:60,dec:1,aria:'Angle on the surface slider'}],go);
-  presets('lc_pre',[['No circulation',{G:0,V:30,R:0.2}],['Example 5: Γ = 40 m²/s',{G:40,V:30,R:0.2}],['Stagnation points meet',{G:75.4,V:30,R:0.2}],['One point in the flow',{G:95,V:30,R:0.2}]],S);
+  presets('lc_pre',[['No circulation',{G:0,V:30,R:0.2}],['Example 7: Γ = 40 m²/s',{G:40,V:30,R:0.2}],['Stagnation points meet',{G:75.4,V:30,R:0.2}],['One point in the flow',{G:95,V:30,R:0.2}]],S);
   hooks.lc=o=>{S.set(o);$('lc').scrollIntoView({behavior:reduceMotion?'auto':'smooth'});};
   $('lc_arr').addEventListener('change',go);renderers.push(go);
   const x0=54,y0=14,W=690,H=376,sc=82,cy=y0+176,X=x=>x0+W/2+sc*x,Y=y=>cy-sc*y,xm=W/2/sc,yt=(cy-y0)/sc,yb=(H-(cy-y0))/sc,P={x0,y0:y0+H+34,w:W,h:168};
@@ -202,7 +275,7 @@ function cylSVG(g,xm,yt,yb,X,Y,o={}){
     s+=ln([A.X(t),P.y0],[A.X(t),P.y0+P.h],'ink',1,'stroke-dasharray="3 3"')+dot([A.X(t),A.Y(cp(t))],'ink',5);
     $('lc_fig').innerHTML=s;
     const ph=Math.asin(Math.min(1,snap))*RD,L=RHO*V*Gam;
-    tiles('lc_tiles',[['Γ/(4πV<sub>∞</sub>R)',f(g,3),snap<1?'two points on the surface':snap===1?'they meet at the bottom':'one point in the flow'],snap<=1?['Stagnation points',f(ph,1)+'°',`below the horizontal: θ = ${f(180+ph,1)}°${snap<1?`, ${f(360-ph,1)}°`:''}`]:['Stagnation point, r/R',f(-C.stag[0][1]/R,3),'θ = 270°, from (22)'],['c<sub>l</sub>',f(C.cl,3),'Γ/(RV<sub>∞</sub>), (26)'],['L′ (N/m)',f(L,1),'ρ<sub>∞</sub>V<sub>∞</sub>Γ, (27); drag is zero']]);
+    tiles('lc_tiles',[['Γ/(4πV<sub>∞</sub>R)',f(g,3),snap<1?'two points on the surface':snap===1?'they meet at the bottom':'one point in the flow'],snap<=1?['Stagnation points',f(ph,1)+'°',`below the horizontal: θ = ${f(180+ph,1)}°${snap<1?`, ${f(360-ph,1)}°`:''}`]:['Stagnation point, r/R',f(-C.stag[0][1]/R,3),'θ = 270°, from (28)'],['c<sub>l</sub>',f(C.cl,3),'Γ/(RV<sub>∞</sub>), (32)'],['L′ (N/m)',f(L,1),'ρ<sub>∞</sub>V<sub>∞</sub>Γ, (33); drag is zero']]);
     $('lc_out').innerHTML=readout([['Speed at the top, V/V<sub>∞</sub>, and C<sub>p</sub>',`${f(Math.abs(C.vt(Math.PI/2))/V,3)}, ${f(C.cp(Math.PI/2),3)}`],['Speed at the bottom, V/V<sub>∞</sub>, and C<sub>p</sub>',`${f(Math.abs(C.vt(1.5*Math.PI))/V,3)}, ${f(C.cp(1.5*Math.PI),3)}`],[`At θ = ${f(t,1)}°: V<sub>θ</sub>, C<sub>p</sub>, p − p<sub>∞</sub>`,`${f(C.vt(t/RD),2)} m/s, ${f(C.cp(t/RD),3)}, ${f(0.5*RHO*V*V*C.cp(t/RD),1)} N/m²`,'hl']]);
     $('lc_msg').innerHTML=big?banner('warn','Very strong circulation.',`The stagnation point is ${f(-C.stag[0][1]/R,1)} radii below the center, outside the figure. The values below remain exact for this model.`):'';
     $('lc_short').innerHTML=`c<sub>l</sub> = ${f(C.cl,2)}, L′ = ${f(L,0)} N/m`;
@@ -210,7 +283,7 @@ function cylSVG(g,xm,yt,yb,X,Y,o={}){
 })();
 
 /* =====================================================================
-   Interactive 4 · Circulation around a curve
+   Interactive 5 · Circulation around a curve
    ===================================================================== */
 (function(){
   const go=sched(render);
@@ -241,18 +314,18 @@ function cylSVG(g,xm,yt,yb,X,Y,o={}){
 })();
 
 /* =====================================================================
-   Worked examples 5–6 · lifting cylinder
+   Worked examples 7–8 · lifting cylinder
    ===================================================================== */
 (function(){
   tabset('exD');
   watch(['d5_V','d5_R','d5_G'],()=>{const V=num('d5_V'),R=num('d5_R'),Gam=num('d5_G');if(!(V>0&&R>0&&Gam>=0)){$('d5_tab').innerHTML='';return;}
     const C=PF.cylinder(V,R,Gam),ph=Math.asin(Math.min(1,C.g))*RD,m=C.vt(Math.PI/2);
-    exTable('d5_tab',[{sect:'(a) Stagnation points'},['4πV<sub>∞</sub>R (m²/s)','limit for points on the surface',f(4*Math.PI*V*R,2)],...(C.g<=1?[['sin θ','−Γ/(4πV<sub>∞</sub>R) (21)',f(-C.g,4)],['θ','third and fourth quadrants',`${f(180+ph,1)}°, ${f(360-ph,1)}°`,null,1]]:[['Γ/(4πV<sub>∞</sub>R)','&gt; 1: off the surface',f(C.g,4)],['r (m), at θ = 270°','(22)',f(-C.stag[0][1],4),null,1]]),
-      {sect:'(b) Lowest pressure coefficient, at the top'},['V<sub>θ</sub> at θ = 90° (m/s)','−2V<sub>∞</sub> − Γ/(2πR) (23)',f(m,2)],['C<sub>p</sub>','1 − (V<sub>θ</sub>/V<sub>∞</sub>)² (3)',f(C.cp(Math.PI/2),3),null,1],
-      {sect:'(c) Lift'},['c<sub>l</sub>','Γ/(RV<sub>∞</sub>) (26)',f(C.cl,3),null,1],['L′ (N/m)','ρ<sub>∞</sub>V<sub>∞</sub>Γ (27)',f(RHO*V*Gam,1),null,1],['Check: c<sub>l</sub>q<sub>∞</sub>(2R) (N/m)','',f(C.cl*0.5*RHO*V*V*2*R,1)]]);});
+    exTable('d5_tab',[{sect:'(a) Stagnation points'},['4πV<sub>∞</sub>R (m²/s)','limit for points on the surface',f(4*Math.PI*V*R,2)],...(C.g<=1?[['sin θ','−Γ/(4πV<sub>∞</sub>R) (27)',f(-C.g,4)],['θ','third and fourth quadrants',`${f(180+ph,1)}°, ${f(360-ph,1)}°`,null,1]]:[['Γ/(4πV<sub>∞</sub>R)','&gt; 1: off the surface',f(C.g,4)],['r (m), at θ = 270°','(28)',f(-C.stag[0][1],4),null,1]]),
+      {sect:'(b) Lowest pressure coefficient, at the top'},['V<sub>θ</sub> at θ = 90° (m/s)','−2V<sub>∞</sub> − Γ/(2πR) (29)',f(m,2)],['C<sub>p</sub>','1 − (V<sub>θ</sub>/V<sub>∞</sub>)² (9)',f(C.cp(Math.PI/2),3),null,1],
+      {sect:'(c) Lift'},['c<sub>l</sub>','Γ/(RV<sub>∞</sub>) (32)',f(C.cl,3),null,1],['L′ (N/m)','ρ<sub>∞</sub>V<sub>∞</sub>Γ (33)',f(RHO*V*Gam,1),null,1],['Check: c<sub>l</sub>q<sub>∞</sub>(2R) (N/m)','',f(C.cl*0.5*RHO*V*V*2*R,1)]]);});
   watch(['d6_R','d6_L','d6_V'],()=>{const R=num('d6_R'),L=num('d6_L'),V=num('d6_V');if(!(R>0&&L>=0&&V>0)){$('d6_tab').innerHTML='';return;}
     const Gam=L/(RHO*V),us=Gam/(TAU*R),w=us/R;
-    exTable('d6_tab',[['Γ (m²/s)','L′/(ρ<sub>∞</sub>V<sub>∞</sub>) (27)',f(Gam,3),null,1],['c<sub>l</sub>','Γ/(RV<sub>∞</sub>) (26)',f(Gam/(R*V),3)],['Γ/(4πV<sub>∞</sub>R)','stagnation points on the surface if ≤ 1',f(Gam/(4*Math.PI*V*R),4)],{sect:'Estimate of the spin'},['Surface speed ωR (m/s)','Γ/(2πR)',f(us,2)],['ω (rad/s)','(ωR)/R',f(w,1)],['Rotation (rev/min)','60ω/(2π)',f(w*60/TAU,0),null,1]]);});
+    exTable('d6_tab',[['Γ (m²/s)','L′/(ρ<sub>∞</sub>V<sub>∞</sub>) (33)',f(Gam,3),null,1],['c<sub>l</sub>','Γ/(RV<sub>∞</sub>) (32)',f(Gam/(R*V),3)],['Γ/(4πV<sub>∞</sub>R)','stagnation points on the surface if ≤ 1',f(Gam/(4*Math.PI*V*R),4)],{sect:'Estimate of the spin'},['Surface speed ωR (m/s)','Γ/(2πR)',f(us,2)],['ω (rad/s)','(ωR)/R',f(w,1)],['Rotation (rev/min)','60ω/(2π)',f(w*60/TAU,0),null,1]]);});
   $('d5_go').onclick=()=>hooks.lc({G:num('d5_G'),V:num('d5_V'),R:num('d5_R')});
 })();
 
@@ -263,6 +336,9 @@ function cylSVG(g,xm,yt,yb,X,Y,o={}){
   const Q=[
     ['At a point on a body in low-speed flow, V = 1.5 V<sub>∞</sub>. The pressure coefficient there is…',['−0.5','−1.25','1.5','2.25'],1,'C<sub>p</sub> = 1 − (V/V<sub>∞</sub>)² = 1 − 2.25 = −1.25.'],
     ['When does Bernoulli’s equation hold between any two points of a steady, inviscid, incompressible flow, and not only along a streamline?',['Always','When the flow is irrotational','When the flow is two-dimensional','Never'],1,'If ∇ × V = 0, the constant p + ½ρV² is the same on every streamline.'],
+    ['The water manometer of a wind tunnel reads 50 mm at 30 m/s. At 60 m/s it reads…',['50 mm','100 mm','150 mm','200 mm'],3,'p<sub>1</sub> − p<sub>2</sub> is proportional to V<sub>2</sub>², (4). Twice the speed needs four times the pressure difference.'],
+    ['The throat of a Venturi has half the area of its inlet. The pressure falls from the inlet to the throat by…',['½ρV<sub>1</sub>²','2 × ½ρV<sub>1</sub>²','3 × ½ρV<sub>1</sub>²','4 × ½ρV<sub>1</sub>²'],2,'V<sub>2</sub> = 2V<sub>1</sub>, so p<sub>1</sub> − p<sub>2</sub> = ½ρ(4V<sub>1</sub>² − V<sub>1</sub>²) = 3 × ½ρV<sub>1</sub>².'],
+    ['A Pitot tube is moved from the settling chamber into the test section, with no losses in between. The total pressure p<sub>0</sub> at its mouth…',['rises','stays the same','falls','becomes zero'],1,'p + ½ρV² is the same at both stations. The static pressure falls by as much as ½ρV² rises.'],
     ['Why can elementary flows be added?',['Bernoulli’s equation is linear','Laplace’s equation is linear','The flows do not touch','The pressure is the same in each'],1,'A sum of solutions of ∇²φ = 0 is again a solution. The velocities add; the pressures do not, since Bernoulli’s equation is quadratic in V.'],
     ['On the surface of a body in potential flow, the velocity is…',['zero','normal to the surface','tangent to the surface','equal to V<sub>∞</sub>'],2,'The wall condition is V · n = 0. The surface is a streamline. There is no no-slip condition without viscosity.'],
     ['A source has V<sub>r</sub> = 4 m/s at r = 0.5 m. At r = 2 m it is…',['4 m/s','2 m/s','1 m/s','0.25 m/s'],2,'V<sub>r</sub> = Λ/(2πr) falls as 1/r: four times the distance, one quarter of the speed.'],
@@ -271,7 +347,7 @@ function cylSVG(g,xm,yt,yb,X,Y,o={}){
     ['What must be true of the sources and sinks inside a closed body?',['They are all sources','Their strengths add up to zero','They are equally spaced','There are only two'],1,'Otherwise fluid would have to cross the surface, and the body would stay open, like the half-body.'],
     ['On a cylinder without circulation, where is p = p<sub>∞</sub>?',['At the top and bottom','30° from the front and rear stagnation points','45° from them','Nowhere'],1,'1 − 4 sin²θ = 0 gives sin θ = ±½: θ = 30°, 150°, 210° and 330°.'],
     ['A clockwise circulation is added to a cylinder in a stream from left to right. The stagnation points move…',['up, and the lift is up','down, and the lift is up','down, and the lift is down','upstream, and there is drag'],1,'sin θ = −Γ/(4πV<sub>∞</sub>R) &lt; 0: both move to the lower half. The flow over the top is faster and its pressure lower, so the lift is up.'],
-    ['Γ = 6πV<sub>∞</sub>R on a cylinder. The stagnation points are…',['two, on the surface','at the bottom of the cylinder','one below the cylinder, in the flow','at the front and rear'],2,'Γ/(4πV<sub>∞</sub>R) = 1.5 > 1. By (22), r/R = 1.5 + √1.25 = 2.62, straight below the center.'],
+    ['Γ = 6πV<sub>∞</sub>R on a cylinder. The stagnation points are…',['two, on the surface','at the bottom of the cylinder','one below the cylinder, in the flow','at the front and rear'],2,'Γ/(4πV<sub>∞</sub>R) = 1.5 > 1. By (28), r/R = 1.5 + √1.25 = 2.62, straight below the center.'],
     ['V<sub>∞</sub> and Γ stay the same and the radius of the cylinder doubles. The lift per unit span…',['stays the same','doubles','falls by half','grows four times'],0,'L′ = ρ<sub>∞</sub>V<sub>∞</sub>Γ contains no length. The lift coefficient Γ/(RV<sub>∞</sub>) falls by half, because it is referred to the diameter.'],
     ['Why does a real circular cylinder have a large drag, while potential flow predicts none?',['The air is compressible','The boundary layer separates and leaves a low-pressure wake','A real cylinder has no circulation','Bernoulli’s equation fails outside the wake'],1,'Friction slows the flow near the wall, and the pressure rise over the rear half makes it separate. The pressure on the rear then stays low.']];
   const box=$('quiz'),ans={};

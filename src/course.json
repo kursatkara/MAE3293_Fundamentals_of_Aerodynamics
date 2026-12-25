@@ -9,8 +9,8 @@
       "title": "Potential Flow and the Lifting Cylinder",
       "gamma": false,
       "scripts": ["potential.js", "helpers.js", "kit.js"],
-      "summary": "Inviscid, incompressible flow: Bernoulli’s equation and the pressure coefficient, Laplace’s equation, the four elementary flows and their superposition, the half-body and the Rankine oval, the circular cylinder without and with circulation, and the Kutta–Joukowski theorem.",
-      "description": "Interactive lesson on incompressible potential flow: the pressure coefficient, Laplace's equation, uniform, source, doublet and vortex flow, superposition into half-bodies and Rankine ovals, flow over a circular cylinder without and with circulation, d'Alembert's paradox and the Kutta-Joukowski theorem. MAE 3293, Oklahoma State University.",
+      "summary": "Inviscid, incompressible flow: Bernoulli’s equation, the Venturi, the low-speed wind tunnel and the Pitot tube, the pressure coefficient, Laplace’s equation, the four elementary flows and their superposition, the half-body and the Rankine oval, the circular cylinder without and with circulation, and the Kutta–Joukowski theorem.",
+      "description": "Interactive lesson on incompressible potential flow: Bernoulli's equation, the Venturi, the low-speed wind tunnel, the Pitot tube, the pressure coefficient, Laplace's equation, uniform, source, doublet and vortex flow, superposition into half-bodies and Rankine ovals, flow over a circular cylinder without and with circulation, d'Alembert's paradox and the Kutta-Joukowski theorem. MAE 3293, Oklahoma State University.",
       "image_alt": "Streamlines over a circular cylinder with circulation, its two stagnation points and the surface pressure arrows, with the pressure coefficient around the surface"
     },
     {
@@ -144,7 +144,8 @@
       "summary": "Set the test-section speed with the contraction and the pressure drop, read the water manometer, and turn an airfoil in the flow.",
       "description": "Interactive low-speed wind tunnel: the test-section speed from Bernoulli’s equation and continuity, a water manometer, and the pressure distribution and lift of a NACA airfoil from a panel method. MAE 3293, Oklahoma State University.",
       "image_alt": "Low-speed wind tunnel with a contraction, a water manometer and an airfoil in the test section, the pressure coefficient along the airfoil, and a table of speeds and lift",
-      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (Bernoulli’s equation, flow in a duct, the low-speed wind tunnel) and Chapter 4 (airfoils)."
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (Bernoulli’s equation, flow in a duct, the low-speed wind tunnel) and Chapter 4 (airfoils).",
+      "lessons": [["potential-flow-lifting-cylinder", "duct", "Chapter 3, the Venturi and the low-speed wind tunnel"]]
     },
     {
       "slug": "pitot-tube-venturi",
@@ -154,7 +155,7 @@
       "summary": "Measure the speed of air from a pressure difference. Move a Pitot-static tube along a duct, narrow the throat, and read two water manometers.",
       "description": "Interactive Venturi and Pitot-static tube in incompressible flow: static and total pressure along a duct, two water manometers, and the speeds that follow from Bernoulli and continuity. MAE 3293, Oklahoma State University.",
       "image_alt": "Duct with a throat, streamlines, wall pressure taps and a Pitot-static tube, the static and total pressure along the duct, two water manometers and a table of values",
-      "lessons": [
+      "lessons": [["potential-flow-lifting-cylinder", "duct", "Chapter 3, the Venturi and the low-speed wind tunnel"], ["potential-flow-lifting-cylinder", "pitot", "Chapter 3, the Pitot tube"], 
         ["normal-shock-waves", "pitot", "Chapter 8, measurement of velocity in a compressible flow"]
       ],
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (the Venturi and the low-speed wind tunnel, and the Pitot tube)."

@@ -1,4 +1,4 @@
-/* ---------- plane potential flow: elementary flows, half-body, Rankine oval, circular cylinder with circulation ---------- */
+/* ---------- duct flow by Bernoulli and continuity; plane potential flow: elementary flows, half-body, Rankine oval, circular cylinder with circulation ---------- */
 /* Signs follow Anderson: a positive circulation is clockwise, and θ is measured counterclockwise from the +x axis (the rear of a body in a
    stream from the left). Every velocity is [u, v]. Needs no other script. */
 const PF=(()=>{
@@ -36,6 +36,11 @@ const PF=(()=>{
     return pts;}
   /* circulation Γ = -∮V·ds, counterclockwise around a circle */
   function circulation(vel,xc,yc,s,n=720){let c=0;for(let i=0;i<n;i++){const t=TAU*(i+0.5)/n,[u,v]=vel(xc+s*Math.cos(t),yc+s*Math.sin(t));c-=(-u*Math.sin(t)+v*Math.cos(t))*s*TAU/n;}return c;}
-  return {elem,body,cylinder,trace,circulation};
+  /* one-dimensional incompressible flow in a duct: pressure drop dp = p1 - p2 (N/m²), area ratio c = A1/A2 > 1, density rho.
+     Station 1 is the wide section, station 2 the narrow one. */
+  function duct(dp,c,rho){const V2=Math.sqrt(2*dp/(rho*(1-1/(c*c)))),V1=V2/c;return {V1,V2,q1:0.5*rho*V1*V1,q2:0.5*rho*V2*V2};}
+  /* speed from the reading p0 - p of a Pitot-static tube */
+  const pitot=(dp,rho)=>Math.sqrt(2*dp/rho);
+  return {duct,pitot,elem,body,cylinder,trace,circulation};
 })();
 if(typeof module!=='undefined')module.exports=PF;

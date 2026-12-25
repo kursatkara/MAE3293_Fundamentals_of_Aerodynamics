@@ -1,9 +1,12 @@
-  <p class="lede">At low speed, and outside the thin boundary layer, air behaves as an inviscid, incompressible and irrotational fluid. One linear equation then governs the flow, Laplace’s equation, and complicated flows are sums of simple ones. This chapter builds that method: the pressure coefficient, the four elementary flows, the bodies that their sums create, and the circular cylinder with circulation. It ends with the Kutta–Joukowski theorem, which gives the lift of any two-dimensional body, including an airfoil. Every figure is computed live.</p>
+  <p class="lede">At low speed, and outside the thin boundary layer, air behaves as an inviscid, incompressible and irrotational fluid. One linear equation then governs the flow, Laplace’s equation, and complicated flows are sums of simple ones. This chapter begins with Bernoulli’s equation and what it measures, the speed in a wind tunnel and the airspeed of an airplane, and then builds that method: the pressure coefficient, the four elementary flows, the bodies that their sums create, and the circular cylinder with circulation. It ends with the Kutta–Joukowski theorem, which gives the lift of any two-dimensional body, including an airfoil. Every figure is computed live.</p>
 
   <div class="lesson">
     <nav class="toc" id="toc" aria-label="Lesson contents">
       <span class="eyebrow">Contents</span>
-      <a href="#pressure"><span class="n">3.2</span><span>Bernoulli’s equation and the pressure coefficient</span></a>
+      <a href="#bernoulli"><span class="n">3.2</span><span>Bernoulli’s equation</span></a>
+      <a href="#duct"><span class="n">3.3</span><span>Flow in a duct: the Venturi and the low-speed wind tunnel</span></a>
+      <a href="#pitot"><span class="n">3.4</span><span>The Pitot tube</span></a>
+      <a href="#pressure"><span class="n">3.5</span><span>The pressure coefficient</span></a>
       <a href="#laplace"><span class="n">3.7</span><span>Laplace’s equation</span></a>
       <a href="#elementary"><span class="n">3.9</span><span>Four elementary flows</span></a>
       <a href="#superposition"><span class="n">3.11</span><span>Half-body and Rankine oval</span></a>
@@ -17,29 +20,118 @@
 
     <div class="content">
 
-<!-- ================= 3.2, 3.5 BERNOULLI AND CP ================= -->
-      <section class="sec" id="pressure" aria-labelledby="h-pr">
-        <div class="sechead"><p class="eyebrow">Sections 3.2 and 3.5</p><h2 id="h-pr">Bernoulli’s equation and the pressure coefficient</h2></div>
+<!-- ================= 3.2 BERNOULLI ================= -->
+      <section class="sec" id="bernoulli" aria-labelledby="h-be">
+        <div class="sechead"><p class="eyebrow">Section 3.2</p><h2 id="h-be">Bernoulli’s equation</h2></div>
         <div class="cols2">
           <div class="prose">
             <p>In a steady, inviscid, incompressible flow without body forces, the momentum equation along a streamline reduces to dp = −ρV dV. With constant density it integrates to <b>Bernoulli’s equation</b>:</p>
             <div class="eq">\[ p_1+\tfrac12\rho V_1^2=p_2+\tfrac12\rho V_2^2 \tag{1} \]</div>
-            <p>In general the sum p + ½ρV² may differ from one streamline to the next. If the flow is also <b>irrotational</b>, \(\nabla\times\vec V=0\), it is the same constant throughout the flow, and (1) holds between any two points. A uniform freestream is irrotational, and an inviscid flow of constant density keeps it so. All flows in this chapter are of this kind.</p>
+            <p>Where the speed rises, the pressure falls.</p>
           </div>
           <div class="prose">
-            <p>The <b>pressure coefficient</b> compares the pressure at a point with the freestream:</p>
-            <div class="eq">\[ C_p\equiv\frac{p-p_\infty}{q_\infty},\qquad q_\infty=\tfrac12\rho_\infty V_\infty^2 \tag{2} \]</div>
-            <p>With (1) between the freestream and the point, C<sub>p</sub> depends on the velocity ratio alone:</p>
-            <div class="eq">\[ C_p=1-\left(\frac{V}{V_\infty}\right)^2 \tag{3} \]</div>
-            <div class="key"><b>Reading C<sub>p</sub>.</b> C<sub>p</sub> = 1 at a stagnation point, the largest value possible in incompressible flow. C<sub>p</sub> = 0 where V = V<sub>∞</sub>. C<sub>p</sub> &lt; 0 where the flow is faster than the freestream (suction).</div>
+            <p>In general the sum p + ½ρV² may differ from one streamline to the next. If the flow is also <b>irrotational</b>, \(\nabla\times\vec V=0\), it is the same constant throughout the flow, and (1) holds between any two points. A uniform freestream is irrotational, and an inviscid flow of constant density keeps it so. All flows over bodies in this chapter are of this kind.</p>
+          </div>
+        </div>
+      </section>
+
+<!-- ================= 3.3 DUCT, VENTURI, WIND TUNNEL ================= -->
+      <section class="sec" id="duct" aria-labelledby="h-du">
+        <div class="sechead"><p class="eyebrow">Section 3.3</p><h2 id="h-du">Flow in a duct: the Venturi and the low-speed wind tunnel</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>In a duct whose cross-section A changes gradually, the flow properties are taken as uniform over each cross-section. This is <b>quasi-one-dimensional flow</b>. The mass flow ρAV is the same at every station, and at constant density so is the volume flow:</p>
+            <div class="eq">\[ A_1V_1=A_2V_2 \tag{2} \]</div>
+            <p>The air is fastest where the duct is narrowest and, by (1), the pressure is lowest there.</p>
+            <h3>The Venturi</h3>
+            <p>A <b>Venturi</b> is a duct that narrows to a throat, station 2, and widens again. Put V<sub>2</sub> = (A<sub>1</sub>/A<sub>2</sub>)V<sub>1</sub> into (1) and solve for the speed at the inlet, station 1:</p>
+            <div class="eq">\[ V_1=\sqrt{\frac{2(p_1-p_2)}{\rho\left[(A_1/A_2)^2-1\right]}} \tag{3} \]</div>
+            <p>Two pressure taps in the wall and the area ratio give the speed, and nothing stands in the flow.</p>
+          </div>
+          <div class="prose">
+            <h3>The low-speed wind tunnel</h3>
+            <p>A <b>low-speed wind tunnel</b> is a Venturi with a fan. The air is slow in the settling chamber, station 1, and speeds up through the contraction into the <b>test section</b>, station 2, where the model stands. The diffuser then slows it down and recovers most of the pressure, which reduces the power of the fan. An open-circuit tunnel draws its air from the room and returns it there; a closed-circuit tunnel leads it back to the settling chamber. With V<sub>1</sub> = (A<sub>2</sub>/A<sub>1</sub>)V<sub>2</sub> in (1):</p>
+            <div class="eq">\[ V_2=\sqrt{\frac{2(p_1-p_2)}{\rho\left[1-(A_2/A_1)^2\right]}} \tag{4} \]</div>
+            <p>A<sub>1</sub>/A<sub>2</sub> is the <b>contraction ratio</b>, fixed for a given tunnel, so the pressure difference sets the speed. A U-tube manometer with a liquid of density ρ<sub>m</sub> shows it as a height:</p>
+            <div class="eq">\[ p_1-p_2=\rho_m g\,\Delta h \tag{5} \]</div>
+            <div class="key"><b>One reading, one speed.</b> The operator changes the fan speed until Δh has the value that (4) and (5) give for the desired V<sub>2</sub>. The speed grows with √Δh: twice the speed needs four times the reading. The fan adds energy to the air, so (1) holds from the settling chamber to the diffuser, but not across the fan.</div>
+          </div>
+        </div>
+
+        <div class="lab" id="wt">
+          <div class="labhead"><span class="eyebrow">Interactive 1 · Low-speed wind tunnel and Venturi</span><span class="note" id="wt_short"></span></div>
+          <aside class="rail" aria-label="Wind tunnel inputs">
+            <div class="seg" role="group" aria-label="Duct"><button type="button" id="wt_tun" aria-pressed="true">Wind tunnel</button><button type="button" id="wt_ven" aria-pressed="false">Venturi</button></div>
+            <div id="wt_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="wt_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div id="wt_msg"></div>
+            <div class="fig"><svg id="wt_fig" viewBox="0 0 760 660" role="img" aria-label="A low-speed wind tunnel or a Venturi with streamlines, a water manometer between the wide section and the narrow section, and a movable Pitot-static tube. Below it, the static and the total pressure along the duct." style="cursor:ew-resize"></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--stream)"></i>Streamlines</span><span><i class="sw" style="border-color:var(--exp)"></i>Static pressure p</span><span><i class="sw" style="border-color:var(--accent)"></i>Total pressure p<sub>0</sub> = p + ½ρV²</span></div>
+            <div class="tiles" id="wt_tiles"></div>
+            <div class="readout" id="wt_out"></div>
+            <p class="note">Circular cross-sections, drawn to scale; air at sea level, ρ = 1.225 kg/m³; water, ρ<sub>m</sub> = 998 kg/m³. No losses are included. Drag in the figure to move the Pitot-static tube, which Section 3.4 explains.</p>
           </div>
         </div>
 
         <h3>Worked example 1</h3>
         <div class="prose" style="max-width:none">
+          <p class="problem">The settling chamber of a low-speed wind tunnel has <input type="number" id="t_c" value="8" min="1.05" step="0.5" aria-label="Contraction ratio"> times the cross-sectional area of its test section, which is <input type="number" id="t_A" value="0.9" min="0.01" step="0.1" aria-label="Test-section area in square meters"> m². A water manometer (ρ<sub>m</sub> = 998 kg/m³) between the two reads <input type="number" id="t_h" value="120" min="0" step="10" aria-label="Manometer reading in mm"> mm, and the air has ρ = 1.225 kg/m³. Find (a) the speeds in the test section and in the settling chamber, (b) the mass flow, and (c) the reading that sets the test section to <input type="number" id="t_V" value="60" min="0" step="5" aria-label="Desired test-section speed in m/s"> m/s.</p>
+          <div class="tblwrap"><table id="t_tab"></table></div>
+          <p class="exnote">Neglecting V<sub>1</sub> altogether, V<sub>2</sub> ≈ √(2Δp/ρ), would give a speed only 0.8% too low at this contraction ratio. At 60 m/s the Mach number is 0.18, so constant density is a good assumption.</p>
+        </div>
+        <p class="note">More to try: the <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/low-speed-wind-tunnel.html">Low-Speed Wind Tunnel playground</a> has an airfoil in the test section.</p>
+      </section>
+
+<!-- ================= 3.4 PITOT TUBE ================= -->
+      <section class="sec" id="pitot" aria-labelledby="h-pi">
+        <div class="sechead"><p class="eyebrow">Section 3.4</p><h2 id="h-pi">The Pitot tube: measurement of airspeed</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>A <b>Pitot tube</b> points into the flow and is closed at its other end by a pressure gauge. The air inside it is at rest, so the flow stops at its mouth, a stagnation point. The pressure there is the <b>total pressure</b> p<sub>0</sub>. From (1), with V = 0 at the mouth:</p>
+            <div class="eq">\[ p_0=p+\tfrac12\rho V^2 \tag{6} \]</div>
+            <p>p is the <b>static pressure</b>, the pressure felt by an observer who moves with the flow. A tap in a wall parallel to the flow measures it, and so do small holes in the side of the tube. A <b>Pitot-static tube</b> has both openings, and the difference between them gives the speed:</p>
+            <div class="eq">\[ V=\sqrt{\frac{2(p_0-p)}{\rho}} \tag{7} \]</div>
+          </div>
+          <div class="prose">
+            <div class="fig narrow"><svg id="pt_fig" viewBox="0 0 420 236" role="img" aria-label="Section through a Pitot-static tube. The air stops at the opening in the nose, which gives the total pressure. Holes in the side feel the static pressure. A gauge shows the difference, one half rho V squared."></svg></div>
+            <p>½ρV² is the <b>dynamic pressure</b>. A Pitot tube measures the speed at one point. In a duct without losses p<sub>0</sub> is the same everywhere, so only the static part of the reading changes from station to station.</p>
+            <div class="key"><b>Only at low speed.</b> Equations (3), (4), (6) and (7) assume constant density. Above M ≈ 0.3, use the compressible relations (<a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/normal-shock-waves.html#pitot">Chapter 8, measurement of velocity in a compressible flow</a>).</div>
+          </div>
+        </div>
+
+        <h3>Worked example 2</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">A light airplane flies at an altitude of 3000 m, where p = <input type="number" id="p_p" value="70120" min="1" step="10" style="width:92px" aria-label="Static pressure in N per square meter"> N/m² and ρ = <input type="number" id="p_r" value="0.9093" min="0.01" step="0.01" style="width:84px" aria-label="Air density in kg per cubic meter"> kg/m³. Its Pitot tube reads <input type="number" id="p_0" value="71920" min="1" step="10" style="width:92px" aria-label="Pitot pressure in N per square meter"> N/m². Find its airspeed, and the speed shown by an instrument that is calibrated for the density at sea level, 1.225 kg/m³.</p>
+          <div class="tblwrap"><table id="p_tab"></table></div>
+          <p class="exnote">The airspeed indicator measures p<sub>0</sub> − p, not the speed. In the thinner air at altitude the true airspeed is higher than the value it shows, by the factor √(1.225/ρ). The lower value, the equivalent airspeed, is still useful to the pilot: lift depends on ½ρV², so the airplane stalls near the same equivalent airspeed at every altitude.</p>
+        </div>
+        <p class="note">More to try: the <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/pitot-tube-venturi.html">Pitot Tube and Venturi playground</a> shows both instruments in one duct.</p>
+      </section>
+
+<!-- ================= 3.5 CP ================= -->
+      <section class="sec" id="pressure" aria-labelledby="h-pr">
+        <div class="sechead"><p class="eyebrow">Section 3.5</p><h2 id="h-pr">The pressure coefficient</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>The <b>pressure coefficient</b> compares the pressure at a point with the freestream:</p>
+            <div class="eq">\[ C_p\equiv\frac{p-p_\infty}{q_\infty},\qquad q_\infty=\tfrac12\rho_\infty V_\infty^2 \tag{8} \]</div>
+            <p>With (1) between the freestream and the point, C<sub>p</sub> depends on the velocity ratio alone:</p>
+            <div class="eq">\[ C_p=1-\left(\frac{V}{V_\infty}\right)^2 \tag{9} \]</div>
+          </div>
+          <div class="prose">
+            <div class="key"><b>Reading C<sub>p</sub>.</b> C<sub>p</sub> = 1 at a stagnation point, the largest value possible in incompressible flow. C<sub>p</sub> = 0 where V = V<sub>∞</sub>. C<sub>p</sub> &lt; 0 where the flow is faster than the freestream (suction).</div>
+          </div>
+        </div>
+
+        <h3>Worked example 3</h3>
+        <div class="prose" style="max-width:none">
           <p class="problem">A light airplane flies at <input type="number" id="a_V" value="60" min="1" step="5" aria-label="Flight speed in m/s"> m/s at sea level, where p<sub>∞</sub> = <input type="number" id="a_p" value="101325" min="1" step="100" style="width:92px" aria-label="Freestream pressure in N per square meter"> N/m² and ρ<sub>∞</sub> = <input type="number" id="a_r" value="1.225" min="0.01" step="0.01" aria-label="Freestream density in kg per cubic meter"> kg/m³. At one point on its wing the air moves at <input type="number" id="a_v" value="75" min="0" step="5" aria-label="Speed at the point in m/s"> m/s relative to the wing. Find the pressure coefficient and the pressure at that point.</p>
           <div class="tblwrap"><table id="a_tab"></table></div>
-          <p class="exnote">A velocity 25% above the freestream gives C<sub>p</sub> = 1 − 1.25² = −0.5625, whatever the flight speed or the altitude. The actual pressure change is small, about 1.2% of p<sub>∞</sub>: at low speed, forces come from small pressure differences over large areas. Equation (3) assumes constant density, so keep it below M<sub>∞</sub> ≈ 0.3 (<a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/compressible-flow-preliminaries.html#compressibility">Chapter 7, compressibility</a>).</p>
+          <p class="exnote">A velocity 25% above the freestream gives C<sub>p</sub> = 1 − 1.25² = −0.5625, whatever the flight speed or the altitude. The actual pressure change is small, about 1.2% of p<sub>∞</sub>: at low speed, forces come from small pressure differences over large areas. Equation (9) assumes constant density, so keep it below M<sub>∞</sub> ≈ 0.3 (<a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/compressible-flow-preliminaries.html#compressibility">Chapter 7, compressibility</a>).</p>
         </div>
       </section>
 
@@ -49,12 +141,12 @@
         <div class="cols2">
           <div class="prose">
             <p>For incompressible flow, continuity becomes a condition on the velocity alone, \(\nabla\cdot\vec V=0\). An irrotational velocity field is the gradient of a scalar, the <b>velocity potential</b> φ, with \(\vec V=\nabla\phi\). Together:</p>
-            <div class="eq">\[ \nabla\cdot(\nabla\phi)=\nabla^2\phi=0 \tag{4} \]</div>
+            <div class="eq">\[ \nabla\cdot(\nabla\phi)=\nabla^2\phi=0 \tag{10} \]</div>
             <p>A plane incompressible flow also has a <b>stream function</b> ψ, constant along each streamline, which satisfies continuity by construction. Irrotationality, ∂v/∂x − ∂u/∂y = 0, then gives</p>
-            <div class="eq">\[ \frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}=0 \tag{5} \]</div>
+            <div class="eq">\[ \frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}=0 \tag{11} \]</div>
             <p>Both functions obey <b>Laplace’s equation</b>. The velocity follows from either one:</p>
-            <div class="eq">\[ u=\frac{\partial\phi}{\partial x}=\frac{\partial\psi}{\partial y},\qquad v=\frac{\partial\phi}{\partial y}=-\frac{\partial\psi}{\partial x} \tag{6} \]</div>
-            <div class="eq">\[ \begin{aligned}V_r&=\frac{\partial\phi}{\partial r}=\frac1r\frac{\partial\psi}{\partial\theta}\\V_\theta&=\frac1r\frac{\partial\phi}{\partial\theta}=-\frac{\partial\psi}{\partial r}\end{aligned} \tag{7} \]</div>
+            <div class="eq">\[ u=\frac{\partial\phi}{\partial x}=\frac{\partial\psi}{\partial y},\qquad v=\frac{\partial\phi}{\partial y}=-\frac{\partial\psi}{\partial x} \tag{12} \]</div>
+            <div class="eq">\[ \begin{aligned}V_r&=\frac{\partial\phi}{\partial r}=\frac1r\frac{\partial\psi}{\partial\theta}\\V_\theta&=\frac1r\frac{\partial\phi}{\partial\theta}=-\frac{\partial\psi}{\partial r}\end{aligned} \tag{13} \]</div>
           </div>
           <div class="prose">
             <div class="fig narrow"><svg id="bc_fig" viewBox="0 0 420 230" role="img" aria-label="Boundary conditions for flow over a body: far away the velocity is the uniform freestream, and on the body surface the velocity is tangent to the surface, so its normal component is zero and the surface is a streamline."></svg></div>
@@ -68,7 +160,7 @@
           </div>
         </div>
         <div class="prose">
-          <p>The solution procedure is always the same: find φ or ψ that satisfies Laplace’s equation and the boundary conditions, differentiate it for the velocity, then use (3) for the pressure. The pressure comes last.</p>
+          <p>The solution procedure is always the same: find φ or ψ that satisfies Laplace’s equation and the boundary conditions, differentiate it for the velocity, then use (9) for the pressure. The pressure comes last.</p>
         </div>
       </section>
 
@@ -97,14 +189,14 @@
           </div>
           <div class="prose">
             <p><b>Vortex.</b> The streamlines are circles and the speed falls as 1/r. Its strength is the <b>circulation</b>, defined with a minus sign so that it is positive clockwise, the direction that gives lift in a stream from left to right:</p>
-            <div class="eq">\[ \Gamma\equiv-\oint_C\vec V\cdot d\vec s \tag{8} \]</div>
+            <div class="eq">\[ \Gamma\equiv-\oint_C\vec V\cdot d\vec s \tag{14} \]</div>
             <p>On a circle of radius r this gives Γ = −V<sub>θ</sub>(2πr), so V<sub>θ</sub> = −Γ/(2πr). Vortex flow is irrotational everywhere except at the origin: fluid elements travel around the center without turning about their own axes. All the vorticity sits at r = 0.</p>
             <div class="key"><b>Source and vortex are twins.</b> Exchange the streamlines and the equipotential lines of one and you obtain the other. In every flow the two families cross at right angles, wherever V ≠ 0.</div>
           </div>
         </div>
 
         <div class="lab" id="el">
-          <div class="labhead"><span class="eyebrow">Interactive 1 · The elementary flows</span><span class="note" id="el_short"></span></div>
+          <div class="labhead"><span class="eyebrow">Interactive 2 · The elementary flows</span><span class="note" id="el_short"></span></div>
           <aside class="rail" aria-label="Elementary flow inputs">
             <div class="ctl"><label for="el_kind">Flow</label><select id="el_kind"><option value="uniform">Uniform flow</option><option value="source" selected>Source or sink</option><option value="doublet">Doublet</option><option value="vortex">Vortex</option></select></div>
             <div id="el_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -127,27 +219,27 @@
           <div class="prose">
             <h3>Source in a stream: the half-body</h3>
             <p>Add a source at the origin to a uniform flow:</p>
-            <div class="eq">\[ \psi=V_\infty r\sin\theta+\frac{\Lambda}{2\pi}\theta \tag{9} \]</div>
-            <div class="eq">\[ \begin{aligned}V_r&=V_\infty\cos\theta+\frac{\Lambda}{2\pi r}\\V_\theta&=-V_\infty\sin\theta\end{aligned} \tag{10} \]</div>
+            <div class="eq">\[ \psi=V_\infty r\sin\theta+\frac{\Lambda}{2\pi}\theta \tag{15} \]</div>
+            <div class="eq">\[ \begin{aligned}V_r&=V_\infty\cos\theta+\frac{\Lambda}{2\pi r}\\V_\theta&=-V_\infty\sin\theta\end{aligned} \tag{16} \]</div>
             <p>Both components vanish at one point, directly upstream of the source, where its outflow just cancels the stream:</p>
-            <div class="eq">\[ (r,\theta)=\left(\frac{\Lambda}{2\pi V_\infty},\ \pi\right) \tag{11} \]</div>
+            <div class="eq">\[ (r,\theta)=\left(\frac{\Lambda}{2\pi V_\infty},\ \pi\right) \tag{17} \]</div>
             <p>There ψ = Λ/2, so the streamline through the stagnation point is ψ = Λ/2. It separates the fluid of the stream from the fluid of the source. No flow crosses it, so it can be replaced by a solid wall: the flow outside is the flow over a <b>half-body</b>, open downstream. Its surface is</p>
-            <div class="eq">\[ r=\frac{\Lambda(\pi-\theta)}{2\pi V_\infty\sin\theta} \tag{12} \]</div>
+            <div class="eq">\[ r=\frac{\Lambda(\pi-\theta)}{2\pi V_\infty\sin\theta} \tag{18} \]</div>
             <p>With y = r sin θ → Λ/(2V<sub>∞</sub>) as θ → 0, the body is Λ/V<sub>∞</sub> wide far downstream. All the fluid of the source leaves through that width at the speed V<sub>∞</sub>.</p>
           </div>
           <div class="prose">
             <h3>Source and sink: the Rankine oval</h3>
             <p>A sink of the same strength, a distance L downstream, takes in all the fluid of the source. The dividing streamline closes into an oval:</p>
-            <div class="eq">\[ \psi=V_\infty r\sin\theta+\frac{\Lambda}{2\pi}(\theta_1-\theta_2)=0 \tag{13} \]</div>
+            <div class="eq">\[ \psi=V_\infty r\sin\theta+\frac{\Lambda}{2\pi}(\theta_1-\theta_2)=0 \tag{19} \]</div>
             <p>θ<sub>1</sub> and θ<sub>2</sub> are the angles at the source and at the sink. The stagnation points lie on the axis, at a distance from the center of the oval of</p>
-            <div class="eq">\[ \frac{\ell}{2}=\sqrt{\left(\frac L2\right)^2+\frac{\Lambda L}{2\pi V_\infty}} \tag{14} \]</div>
+            <div class="eq">\[ \frac{\ell}{2}=\sqrt{\left(\frac L2\right)^2+\frac{\Lambda L}{2\pi V_\infty}} \tag{20} \]</div>
             <p>where ℓ is the length of the oval. The half-height h solves \(h=\dfrac{\Lambda}{\pi V_\infty}\tan^{-1}\dfrac{L}{2h}\).</p>
             <div class="key"><b>Closed bodies.</b> A body is closed only if the strengths inside it sum to zero, ΣΛ = 0. A longer row of sources and sinks can represent a body of any given shape. This idea leads to the source panel method (Section 3.17).</div>
           </div>
         </div>
 
         <div class="lab" id="bd">
-          <div class="labhead"><span class="eyebrow">Interactive 2 · Half-body and Rankine oval</span><span class="note" id="bd_short"></span></div>
+          <div class="labhead"><span class="eyebrow">Interactive 3 · Half-body and Rankine oval</span><span class="note" id="bd_short"></span></div>
           <aside class="rail" aria-label="Half-body and oval inputs">
             <div class="seg" role="group" aria-label="Body"><button type="button" id="bd_half" aria-pressed="true">Half-body</button><button type="button" id="bd_oval" aria-pressed="false">Rankine oval</button></div>
             <div id="bd_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -163,11 +255,11 @@
           </div>
         </div>
 
-        <h3>Worked examples 2–3</h3>
+        <h3>Worked examples 4–5</h3>
         <div id="exB">
           <div class="tabs" role="tablist" aria-label="Superposition example">
-            <button role="tab" aria-selected="true" data-ex="b2">Example 2 · Half-body</button>
-            <button role="tab" aria-selected="false" data-ex="b3">Example 3 · Rankine oval</button>
+            <button role="tab" aria-selected="true" data-ex="b2">Example 4 · Half-body</button>
+            <button role="tab" aria-selected="false" data-ex="b3">Example 5 · Rankine oval</button>
           </div>
           <div data-expanel="b2" class="prose" style="max-width:none">
             <p class="problem">A source of strength Λ = <input type="number" id="b2_L" value="12" min="0.1" step="1" aria-label="Source strength in square meters per second"> m²/s is placed in a uniform stream of <input type="number" id="b2_V" value="20" min="0.1" step="1" aria-label="Freestream velocity in m/s"> m/s. Find (a) the position of the stagnation point and the final width of the half-body, and (b) the velocity and the pressure coefficient on its surface directly above the source.</p>
@@ -188,11 +280,11 @@
         <div class="cols2">
           <div class="prose">
             <p>Bring the source and the sink of the oval together, with κ = LΛ fixed. The oval becomes a circle. A uniform flow plus a doublet is the flow over a circular cylinder:</p>
-            <div class="eq">\[ \begin{aligned}\psi&=V_\infty r\sin\theta-\frac{\kappa}{2\pi}\frac{\sin\theta}{r}\\&=V_\infty r\sin\theta\left(1-\frac{R^2}{r^2}\right)\\R^2&\equiv\frac{\kappa}{2\pi V_\infty}\end{aligned} \tag{15} \]</div>
-            <p>ψ = 0 on r = R for every θ, so the circle is a streamline. From (7):</p>
-            <div class="eq">\[ \begin{aligned}V_r&=\left(1-\frac{R^2}{r^2}\right)V_\infty\cos\theta\\V_\theta&=-\left(1+\frac{R^2}{r^2}\right)V_\infty\sin\theta\end{aligned} \tag{16} \]</div>
+            <div class="eq">\[ \begin{aligned}\psi&=V_\infty r\sin\theta-\frac{\kappa}{2\pi}\frac{\sin\theta}{r}\\&=V_\infty r\sin\theta\left(1-\frac{R^2}{r^2}\right)\\R^2&\equiv\frac{\kappa}{2\pi V_\infty}\end{aligned} \tag{21} \]</div>
+            <p>ψ = 0 on r = R for every θ, so the circle is a streamline. From (13):</p>
+            <div class="eq">\[ \begin{aligned}V_r&=\left(1-\frac{R^2}{r^2}\right)V_\infty\cos\theta\\V_\theta&=-\left(1+\frac{R^2}{r^2}\right)V_\infty\sin\theta\end{aligned} \tag{22} \]</div>
             <p>At the surface V<sub>r</sub> = 0, as the wall requires, and</p>
-            <div class="eq">\[ \begin{aligned}V_\theta&=-2V_\infty\sin\theta\\C_p&=1-4\sin^2\theta\end{aligned} \tag{17} \]</div>
+            <div class="eq">\[ \begin{aligned}V_\theta&=-2V_\infty\sin\theta\\C_p&=1-4\sin^2\theta\end{aligned} \tag{23} \]</div>
             <p>The second relation is Anderson’s (3.101). The flow stops at the front (θ = 180°) and at the rear (θ = 0), and reaches 2V<sub>∞</sub> at the top and the bottom, where C<sub>p</sub> = −3. None of this depends on the size of the cylinder.</p>
           </div>
           <div class="prose">
@@ -201,7 +293,7 @@
           </div>
         </div>
 
-        <h3>Worked example 4</h3>
+        <h3>Worked example 6</h3>
         <div class="prose" style="max-width:none">
           <p class="problem">Air at sea level (p<sub>∞</sub> = 101 325 N/m², ρ<sub>∞</sub> = 1.225 kg/m³) flows at <input type="number" id="c_V" value="40" min="0.1" step="5" aria-label="Freestream velocity in m/s"> m/s over a circular cylinder without circulation. (a) Where on the surface does the pressure equal p<sub>∞</sub>? (b) What are the highest and the lowest pressures? (c) Find the pressure at θ = <input type="number" id="c_t" value="135" min="0" max="360" step="5" aria-label="Angle theta in degrees">°.</p>
           <div class="tblwrap"><table id="c_tab"></table></div>
@@ -215,29 +307,29 @@
         <div class="cols2">
           <div class="prose">
             <p>Add a vortex of strength Γ at the center. Its streamlines are circles, so the cylinder remains a streamline. With the constant chosen such that ψ = 0 on r = R:</p>
-            <div class="eq">\[ \begin{aligned}\psi&=V_\infty r\sin\theta\left(1-\frac{R^2}{r^2}\right)\\&\quad+\frac{\Gamma}{2\pi}\ln\frac rR\end{aligned} \tag{18} \]</div>
-            <div class="eq">\[ V_r=\left(1-\frac{R^2}{r^2}\right)V_\infty\cos\theta \tag{19} \]</div>
-            <div class="eq">\[ V_\theta=-\left(1+\frac{R^2}{r^2}\right)V_\infty\sin\theta-\frac{\Gamma}{2\pi r} \tag{20} \]</div>
+            <div class="eq">\[ \begin{aligned}\psi&=V_\infty r\sin\theta\left(1-\frac{R^2}{r^2}\right)\\&\quad+\frac{\Gamma}{2\pi}\ln\frac rR\end{aligned} \tag{24} \]</div>
+            <div class="eq">\[ V_r=\left(1-\frac{R^2}{r^2}\right)V_\infty\cos\theta \tag{25} \]</div>
+            <div class="eq">\[ V_\theta=-\left(1+\frac{R^2}{r^2}\right)V_\infty\sin\theta-\frac{\Gamma}{2\pi r} \tag{26} \]</div>
             <p><b>Stagnation points.</b> On the surface, V<sub>r</sub> = 0 and V<sub>θ</sub> = 0 gives</p>
-            <div class="eq">\[ \sin\theta=-\frac{\Gamma}{4\pi V_\infty R} \tag{21} \]</div>
+            <div class="eq">\[ \sin\theta=-\frac{\Gamma}{4\pi V_\infty R} \tag{27} \]</div>
             <ul>
               <li>Γ &lt; 4πV<sub>∞</sub>R: two points on the lower half of the surface;</li>
               <li>Γ = 4πV<sub>∞</sub>R: they meet at the bottom, θ = 270°;</li>
-              <li>Γ &gt; 4πV<sub>∞</sub>R: (21) has no solution. With θ = 270° in (20), one point lies in the flow, directly below the cylinder:</li>
+              <li>Γ &gt; 4πV<sub>∞</sub>R: (27) has no solution. With θ = 270° in (26), one point lies in the flow, directly below the cylinder:</li>
             </ul>
-            <div class="eq">\[ \frac rR=g+\sqrt{g^2-1},\qquad g=\frac{\Gamma}{4\pi V_\infty R} \tag{22} \]</div>
+            <div class="eq">\[ \frac rR=g+\sqrt{g^2-1},\qquad g=\frac{\Gamma}{4\pi V_\infty R} \tag{28} \]</div>
           </div>
           <div class="prose">
-            <p><b>Surface velocity and pressure.</b> With r = R in (20):</p>
-            <div class="eq">\[ V_\theta=-2V_\infty\sin\theta-\frac{\Gamma}{2\pi R} \tag{23} \]</div>
-            <div class="eq">\[ \begin{aligned}C_p=1-\biggl[&4\sin^2\theta+\frac{2\Gamma\sin\theta}{\pi RV_\infty}\\&+\left(\frac{\Gamma}{2\pi RV_\infty}\right)^2\biggr]\end{aligned} \tag{24} \]</div>
-            <p>A clockwise vortex adds to the speed over the top and subtracts from it below. The middle term of (24) changes sign between top and bottom, so the pressure is lower above: <b>lift</b>. Every term is the same at θ and 180° − θ, front and rear, so the drag is still zero.</p>
+            <p><b>Surface velocity and pressure.</b> With r = R in (26):</p>
+            <div class="eq">\[ V_\theta=-2V_\infty\sin\theta-\frac{\Gamma}{2\pi R} \tag{29} \]</div>
+            <div class="eq">\[ \begin{aligned}C_p=1-\biggl[&4\sin^2\theta+\frac{2\Gamma\sin\theta}{\pi RV_\infty}\\&+\left(\frac{\Gamma}{2\pi RV_\infty}\right)^2\biggr]\end{aligned} \tag{30} \]</div>
+            <p>A clockwise vortex adds to the speed over the top and subtracts from it below. The middle term of (30) changes sign between top and bottom, so the pressure is lower above: <b>lift</b>. Every term is the same at θ and 180° − θ, front and rear, so the drag is still zero.</p>
             <div class="key"><b>The circulation is free.</b> Every Γ satisfies Laplace’s equation and both boundary conditions. There are infinitely many potential flows over a cylinder, and the theory cannot choose among them. For an airfoil, the sharp trailing edge makes the choice: the Kutta condition (Chapter 4).</div>
           </div>
         </div>
 
         <div class="lab" id="lc">
-          <div class="labhead"><span class="eyebrow">Interactive 3 · The lifting cylinder</span><span class="note" id="lc_short"></span></div>
+          <div class="labhead"><span class="eyebrow">Interactive 4 · The lifting cylinder</span><span class="note" id="lc_short"></span></div>
           <aside class="rail" aria-label="Lifting cylinder inputs">
             <div id="lc_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
             <label class="check"><input type="checkbox" id="lc_arr" checked> Pressure arrows</label>
@@ -262,20 +354,20 @@
         <div class="cols2">
           <div class="prose">
             <p>Integrate the pressure over the cylinder. With the diameter 2R as the reference length, the lift and drag coefficients per unit span are</p>
-            <div class="eq">\[ \begin{aligned}c_l&=-\frac12\int_0^{2\pi}C_p\sin\theta\,d\theta\\c_d&=-\frac12\int_0^{2\pi}C_p\cos\theta\,d\theta\end{aligned} \tag{25} \]</div>
-            <p>Of the terms in (24), only the middle one survives in c<sub>l</sub>, and none survives in c<sub>d</sub>:</p>
-            <div class="eq">\[ c_l=\frac{\Gamma}{RV_\infty},\qquad c_d=0 \tag{26} \]</div>
-            <details class="deriv"><summary>Derivation of (26) and (27) <span>(four steps)</span></summary><div class="inner">
+            <div class="eq">\[ \begin{aligned}c_l&=-\frac12\int_0^{2\pi}C_p\sin\theta\,d\theta\\c_d&=-\frac12\int_0^{2\pi}C_p\cos\theta\,d\theta\end{aligned} \tag{31} \]</div>
+            <p>Of the terms in (30), only the middle one survives in c<sub>l</sub>, and none survives in c<sub>d</sub>:</p>
+            <div class="eq">\[ c_l=\frac{\Gamma}{RV_\infty},\qquad c_d=0 \tag{32} \]</div>
+            <details class="deriv"><summary>Derivation of (32) and (33) <span>(four steps)</span></summary><div class="inner">
               <div class="dstep"><span class="k">1</span><div><p>The pressure pushes inward on each surface element R dθ. Its upward component is −p sin θ R dθ. A constant pressure gives no net force, so p can be replaced by p − p<sub>∞</sub>:</p><div class="eq">\[ L'=-\int_0^{2\pi}(p-p_\infty)\sin\theta\,R\,d\theta \]</div></div></div>
-              <div class="dstep"><span class="k">2</span><div><p>Divide by q<sub>∞</sub>(2R) to obtain (25), and insert (24). The integrals needed are</p><div class="eq">\[ \int_0^{2\pi}\sin\theta\,d\theta=0,\qquad\int_0^{2\pi}\sin^2\theta\,d\theta=\pi,\qquad\int_0^{2\pi}\sin^3\theta\,d\theta=0 \]</div></div></div>
+              <div class="dstep"><span class="k">2</span><div><p>Divide by q<sub>∞</sub>(2R) to obtain (31), and insert (30). The integrals needed are</p><div class="eq">\[ \int_0^{2\pi}\sin\theta\,d\theta=0,\qquad\int_0^{2\pi}\sin^2\theta\,d\theta=\pi,\qquad\int_0^{2\pi}\sin^3\theta\,d\theta=0 \]</div></div></div>
               <div class="dstep"><span class="k">3</span><div class="eq">\[ c_l=-\frac12\left(-\frac{2\Gamma}{\pi RV_\infty}\right)\pi=\frac{\Gamma}{RV_\infty} \]</div></div>
               <div class="dstep"><span class="k">4</span><div class="eq">\[ L'=c_l\,\tfrac12\rho_\infty V_\infty^2(2R)=\frac{\Gamma}{RV_\infty}\,\rho_\infty V_\infty^2R=\rho_\infty V_\infty\Gamma \]</div></div>
             </div></details>
             <p>In terms of the force itself, the <b>Kutta–Joukowski theorem</b> (Anderson’s (3.140)):</p>
-            <div class="eq">\[ L'=\rho_\infty V_\infty\Gamma \tag{27} \]</div>
+            <div class="eq">\[ L'=\rho_\infty V_\infty\Gamma \tag{33} \]</div>
           </div>
           <div class="prose">
-            <p>The radius has dropped out, and so has the shape. The theorem holds for <b>any</b> two-dimensional body in a uniform stream, where Γ is the circulation (8) taken around any closed curve that encloses the body.</p>
+            <p>The radius has dropped out, and so has the shape. The theorem holds for <b>any</b> two-dimensional body in a uniform stream, where Γ is the circulation (14) taken around any closed curve that encloses the body.</p>
             <p>Why any curve? Outside the body the flow is irrotational. By Stokes’ theorem, two curves that both enclose the body differ by the vorticity between them, which is zero. A curve that does not enclose the body has Γ = 0.</p>
             <div class="key"><b>What the theorem says.</b> It does not say that a vortex causes the lift. The pressure on the surface causes it. Circulation measures how much faster the flow is above than below, and by Bernoulli’s equation that difference <b>is</b> the pressure difference.</div>
             <p>In practice the theorem turns the problem of lift into the problem of finding Γ. Thin airfoil theory and the vortex panel method (Chapter 4) both do exactly that.</p>
@@ -283,7 +375,7 @@
         </div>
 
         <div class="lab" id="cc">
-          <div class="labhead"><span class="eyebrow">Interactive 4 · Circulation around a curve</span><span class="note" id="cc_short"></span></div>
+          <div class="labhead"><span class="eyebrow">Interactive 5 · Circulation around a curve</span><span class="note" id="cc_short"></span></div>
           <aside class="rail" aria-label="Closed curve inputs">
             <div id="cc_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
             <div class="sep"></div>
@@ -299,16 +391,16 @@
           </div>
         </div>
 
-        <h3>Worked examples 5–6</h3>
+        <h3>Worked examples 7–8</h3>
         <div id="exD">
           <div class="tabs" role="tablist" aria-label="Lifting cylinder example">
-            <button role="tab" aria-selected="true" data-ex="d5">Example 5 · Known circulation</button>
-            <button role="tab" aria-selected="false" data-ex="d6">Example 6 · Lift from a spinning cylinder</button>
+            <button role="tab" aria-selected="true" data-ex="d5">Example 7 · Known circulation</button>
+            <button role="tab" aria-selected="false" data-ex="d6">Example 8 · Lift from a spinning cylinder</button>
           </div>
           <div data-expanel="d5" class="prose" style="max-width:none">
             <p class="problem">Air at sea level (ρ<sub>∞</sub> = 1.225 kg/m³) flows at <input type="number" id="d5_V" value="30" min="0.1" step="5" aria-label="Freestream velocity in m/s"> m/s over a cylinder of radius <input type="number" id="d5_R" value="0.2" min="0.001" step="0.05" aria-label="Radius in m"> m with a circulation of <input type="number" id="d5_G" value="40" min="0" step="5" aria-label="Circulation in square meters per second"> m²/s. Find (a) the stagnation points, (b) the lowest pressure coefficient, and (c) the lift coefficient and the lift per unit span.</p>
             <div class="tblwrap"><table id="d5_tab"></table></div>
-            <div class="row" style="flex-wrap:wrap;gap:6px"><button type="button" class="mini" id="d5_go">Show this flow in Interactive 3</button></div>
+            <div class="row" style="flex-wrap:wrap;gap:6px"><button type="button" class="mini" id="d5_go">Show this flow in Interactive 4</button></div>
             <p class="exnote">sin θ is negative, so both angles are in the third and fourth quadrants. A calculator returns only −32.0°; add 360° for the rear point, and use 180° + 32.0° for the front one. The peak suction is almost three times that of the cylinder without circulation.</p>
           </div>
           <div data-expanel="d6" class="prose" style="max-width:none" hidden>
@@ -359,18 +451,22 @@
         <div class="sechead"><p class="eyebrow">Summary</p><h2 id="h-eqs">Key equations</h2></div>
         <div class="cols2">
           <div class="prose">
-            <h3>Potential flow and superposition</h3>
-            <div class="eq">\[ p+\tfrac12\rho V^2=\text{const} \]</div>
+            <h3>Bernoulli’s equation and airspeed</h3>
+            <div class="eq">\[ p+\tfrac12\rho V^2=p_0=\text{const} \]</div>
+            <div class="eq">\[ A_1V_1=A_2V_2 \]</div>
+            <div class="eq">\[ \text{tunnel: }V_2=\sqrt{\frac{2(p_1-p_2)}{\rho\left[1-(A_2/A_1)^2\right]}} \]</div>
+            <div class="eq">\[ \text{Pitot: }V=\sqrt{\frac{2(p_0-p)}{\rho}} \]</div>
             <div class="eq">\[ C_p=1-\left(\frac{V}{V_\infty}\right)^2 \]</div>
+            <h3>Potential flow</h3>
             <div class="eq">\[ \nabla^2\phi=0,\qquad \nabla^2\psi=0 \]</div>
             <div class="eq">\[ \vec V\cdot\vec n=0\ \text{on the body} \]</div>
             <div class="eq">\[ \text{source: }V_r=\frac{\Lambda}{2\pi r} \]</div>
             <div class="eq">\[ \text{vortex: }V_\theta=-\frac{\Gamma}{2\pi r} \]</div>
-            <div class="eq">\[ \text{half-body: }r_{\text{nose}}=\frac{\Lambda}{2\pi V_\infty} \]</div>
-            <div class="eq">\[ \text{half-body: width}=\frac{\Lambda}{V_\infty} \]</div>
           </div>
           <div class="prose">
-            <h3>Circular cylinder and lift</h3>
+            <h3>Half-body, circular cylinder and lift</h3>
+            <div class="eq">\[ \text{half-body: }r_{\text{nose}}=\frac{\Lambda}{2\pi V_\infty} \]</div>
+            <div class="eq">\[ \text{half-body: width}=\frac{\Lambda}{V_\infty} \]</div>
             <div class="eq">\[ R^2=\frac{\kappa}{2\pi V_\infty},\qquad \Gamma=0:\ C_p=1-4\sin^2\theta \]</div>
             <div class="eq">\[ V_\theta=-2V_\infty\sin\theta-\frac{\Gamma}{2\pi R}\quad\text{on }r=R \]</div>
             <div class="eq">\[ \sin\theta_{\text{stag}}=-\frac{\Gamma}{4\pi V_\infty R}\qquad(\Gamma\le4\pi V_\infty R) \]</div>
