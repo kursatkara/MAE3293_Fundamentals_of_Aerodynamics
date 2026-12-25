@@ -25,7 +25,8 @@ Instructions for people and AI agents (Claude Code, Codex) editing this reposito
 ## Adding a chapter
 1. Add an entry to `src/course.json` in chapter order: `slug` (file name, words joined by hyphens, describing the
    topic, not the chapter number), `chapter`, `title` (Title Case), `scripts` (shared scripts it needs, in order),
-   `summary` (course home), `description` (search and link previews), and `image_alt`.
+   `summary` (course home), `description` (search and link previews), and `image_alt`. Add `"gamma": false` for incompressible
+   flow: the lesson then has no γ input.
 2. Create `src/lessons/<slug>/body.html` (lede, contents nav `#toc`, sections) and `modules.js` (interactives). Copy
    the structure of an existing lesson: sections are `<section class="sec" id=… aria-labelledby=…>` with a `.sechead`
    eyebrow naming the textbook section, and every interactive registers a draw function in `renderers` so the
@@ -37,7 +38,7 @@ Instructions for people and AI agents (Claude Code, Codex) editing this reposito
    `[quantity, relation used, result, hand value, highlight, differs]`; the hand value is the solution from the notes
    (Appendix tables, γ = 1.4). It stays hidden until the reader turns on the switch "Compare with the hand solution
    (Appendix tables)", which `src/shared/lesson.js` adds above every table with a hand column; pass `def` true only for
-   the original inputs. Set `differs` on rows where the notes and the result disagree, and explain why in the
+   the original inputs. If no row has a hand value (`null` or left out), the table has no such column and no switch. Set `differs` on rows where the notes and the result disagree, and explain why in the
    `.exnote` under the table (the row then carries a †).
 5. Add a card to `CARDS` in `tools/preview-images.js` (the link-preview image), and draw the course-home thumbnail
    `src/thumbs/<slug>.svg`: one simple sketch of the chapter's central idea, `viewBox="0 0 400 210"`, no title text,

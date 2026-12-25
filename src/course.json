@@ -4,6 +4,16 @@
   "doi": "10.5281/zenodo.23858924",
   "lessons": [
     {
+      "slug": "potential-flow-lifting-cylinder",
+      "chapter": 3,
+      "title": "Potential Flow and the Lifting Cylinder",
+      "gamma": false,
+      "scripts": ["potential.js", "helpers.js", "kit.js"],
+      "summary": "Inviscid, incompressible flow: Bernoulli’s equation and the pressure coefficient, Laplace’s equation, the four elementary flows and their superposition, the half-body and the Rankine oval, the circular cylinder without and with circulation, and the Kutta–Joukowski theorem.",
+      "description": "Interactive lesson on incompressible potential flow: the pressure coefficient, Laplace's equation, uniform, source, doublet and vortex flow, superposition into half-bodies and Rankine ovals, flow over a circular cylinder without and with circulation, d'Alembert's paradox and the Kutta-Joukowski theorem. MAE 3293, Oklahoma State University.",
+      "image_alt": "Streamlines over a circular cylinder with circulation, its two stagnation points and the surface pressure arrows, with the pressure coefficient around the surface"
+    },
+    {
       "slug": "compressible-flow-preliminaries",
       "chapter": 7,
       "title": "Compressible Flow: Preliminary Aspects",
@@ -157,7 +167,11 @@
       "summary": "Place sources, sinks, vortices and doublets in a stream and drag them. Watch the streamlines, the stagnation points and the body they make.",
       "description": "Interactive potential flow by superposition: drag sources, sinks, vortices and doublets in a uniform stream and see streamlines, stagnation points, dividing streamlines, half-bodies, Rankine ovals, cylinders, and walls by images. MAE 3293, Oklahoma State University.",
       "image_alt": "Streamlines of a source in a uniform stream, with its stagnation point and the half-body it makes, the pressure coefficient along the body and a table of strengths",
-      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (elementary flows, the half-body, the Rankine oval, the cylinder with and without lift, the theorem of Kutta and Joukowski)."
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (elementary flows, the half-body, the Rankine oval, the cylinder with and without lift, the theorem of Kutta and Joukowski).",
+      "lessons": [
+        ["potential-flow-lifting-cylinder", "elementary", "Chapter 3, the four elementary flows"],
+        ["potential-flow-lifting-cylinder", "superposition", "Chapter 3, half-body and Rankine oval"]
+      ]
     },
     {
       "slug": "lifting-cylinder",
@@ -167,7 +181,11 @@
       "summary": "Give a cylinder circulation and drag its stagnation points. See the pressure on the surface change and the lift grow, while the drag stays zero.",
       "description": "Interactive lifting flow over a circular cylinder: streamlines, stagnation points on and off the surface, the pressure coefficient around the cylinder and the lift from the Kutta-Joukowski theorem for any circulation, free stream and radius. MAE 3293, Oklahoma State University.",
       "image_alt": "Circular cylinder with circulation, its streamlines, stagnation points and pressure arrows, the pressure coefficient around the surface, the height of the stagnation point against circulation and a table of values",
-      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (lifting flow over a cylinder, and the theorem of Kutta and Joukowski)."
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (lifting flow over a cylinder, and the theorem of Kutta and Joukowski).",
+      "lessons": [
+        ["potential-flow-lifting-cylinder", "lifting", "Chapter 3, lifting flow over a cylinder"],
+        ["potential-flow-lifting-cylinder", "kutta-joukowski", "Chapter 3, the Kutta–Joukowski theorem"]
+      ]
     },
     {
       "slug": "joukowski-airfoil",
@@ -177,7 +195,11 @@
       "summary": "Turn a lifting cylinder into an airfoil. Move the circle to change thickness and camber, and use the Kutta condition to find the circulation.",
       "description": "Interactive Joukowski transformation: a lifting cylinder mapped to an airfoil with matching streamlines, the Kutta condition at the trailing edge, the exact pressure coefficient, lift and moment, and the lift curve against thin airfoil theory. MAE 3293, Oklahoma State University.",
       "image_alt": "Circle with streamlines beside the Joukowski airfoil it maps to, the pressure coefficient along the chord, the lift coefficient against angle of attack and a table of values",
-      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (lifting flow over a cylinder) and Chapter 4 (the Kutta condition). The transformation itself is treated in Milne-Thomson, <i>Theoretical Aerodynamics</i>."
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (lifting flow over a cylinder) and Chapter 4 (the Kutta condition). The transformation itself is treated in Milne-Thomson, <i>Theoretical Aerodynamics</i>.",
+      "lessons": [
+        ["potential-flow-lifting-cylinder", "lifting", "Chapter 3, lifting flow over a cylinder"],
+        ["potential-flow-lifting-cylinder", "kutta-joukowski", "Chapter 3, the Kutta–Joukowski theorem"]
+      ]
     },
     {
       "slug": "thin-airfoil-theory",

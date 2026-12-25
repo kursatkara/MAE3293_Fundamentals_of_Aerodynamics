@@ -12,6 +12,12 @@ const ROOT = path.resolve(__dirname, '..');
 const course = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/course.json'), 'utf8'));
 
 const CARDS = {
+  'potential-flow-lifting-cylinder': {
+    blurb: 'Elementary flows, half-bodies, the cylinder with circulation, and the Kutta–Joukowski theorem, computed live.',
+    cols: '400px 1fr',
+    setup: async p => {},
+    figure: () => { const s = document.getElementById('lc_fig').cloneNode(true); s.setAttribute('viewBox', '0 0 760 600'); return s.outerHTML; }
+  },
   'compressible-flow-preliminaries': {
     blurb: 'Perfect-gas thermodynamics, entropy, compressibility, and total conditions, computed live.',
     cols: '420px 1fr',
