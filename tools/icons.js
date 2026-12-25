@@ -2,7 +2,7 @@
 /*
   PNG copies of the site icon, rendered with Playwright:
   assets/favicon-48.png from src/shared/favicon.svg (browser tabs that cannot show an SVG icon) and
-  assets/apple-touch-icon.png from src/shared/icon-large.svg (180 x 180, iPad and iPhone Home Screen; adds the expansion fan).
+  assets/apple-touch-icon.png from src/shared/icon-large.svg (180 x 180, iPad and iPhone Home Screen; thinner lines).
   Run after changing either SVG:  npm run icons
 */
 const fs = require('fs'), path = require('path');
