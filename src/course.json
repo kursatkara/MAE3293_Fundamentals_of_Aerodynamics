@@ -110,5 +110,108 @@
         ["oblique-shock-expansion-waves", "prandtl-meyer", "Chapter 9, Prandtl–Meyer expansion waves"]
       ]
     }
+  ],
+  "playgrounds": [
+    {
+      "slug": "low-speed-wind-tunnel",
+      "group": "low",
+      "eyebrow": "Chapter 3 · Bernoulli and continuity",
+      "title": "Low-Speed Wind Tunnel",
+      "summary": "Set the test-section speed with the contraction and the pressure drop, read the water manometer, and turn an airfoil in the flow.",
+      "description": "Interactive low-speed wind tunnel: the test-section speed from Bernoulli’s equation and continuity, a water manometer, and the pressure distribution and lift of a NACA airfoil from a panel method. MAE 3293, Oklahoma State University.",
+      "image_alt": "Low-speed wind tunnel with a contraction, a water manometer and an airfoil in the test section, the pressure coefficient along the airfoil, and a table of speeds and lift",
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (Bernoulli’s equation, flow in a duct, the low-speed wind tunnel) and Chapter 4 (airfoils)."
+    },
+    {
+      "slug": "panel-method",
+      "group": "low",
+      "eyebrow": "Chapter 4 · Airfoils",
+      "title": "Panel Method",
+      "scripts": ["layers.js"],
+      "summary": "Drag an airfoil into shape and watch its pressure distribution, lift, pitching moment and critical Mach number follow.",
+      "description": "Interactive vortex panel method: shape an airfoil by dragging points on its surface and read the pressure coefficient, lift, pitching moment, critical Mach number, and estimates of transition and separation. MAE 3293, Oklahoma State University.",
+      "image_alt": "Airfoil with streamlines and points to drag, its pressure coefficient along the chord from a vortex panel method, and a table with lift, moment and critical Mach number",
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 4 (the vortex sheet, the Kutta condition, the vortex panel method) and Chapter 11 (critical Mach number)."
+    },
+    {
+      "slug": "finite-wing",
+      "group": "low",
+      "eyebrow": "Chapter 5 · Lifting-line theory",
+      "title": "Finite Wing",
+      "summary": "Change the aspect ratio, taper and twist, and watch the lift along the span, the downwash and the induced drag.",
+      "description": "Interactive finite wing by Prandtl’s lifting-line theory: circulation, section lift and induced angle along the span, the flow in the wake, and induced drag for tapered, twisted and elliptic wings. MAE 3293, Oklahoma State University.",
+      "image_alt": "Finite wing planform with its lift distribution along the span, the flow in the wake behind it, and a table with induced drag and span efficiency",
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 5 (downwash and induced drag, Prandtl’s classical lifting-line theory)."
+    },
+    {
+      "slug": "boundary-layer",
+      "group": "low",
+      "eyebrow": "Chapters 17–19 · Viscous flow",
+      "title": "Boundary Layer",
+      "scripts": ["layers.js"],
+      "summary": "Follow the layer along a plate, an airfoil or a cylinder, from laminar flow through transition to separation. Trip it, or change the Reynolds number.",
+      "description": "Interactive boundary layer on a flat plate, an airfoil and a circular cylinder: laminar growth, transition, trips, turbulent flow and separation by the methods of Thwaites, Michel and Head. MAE 3293, Oklahoma State University.",
+      "image_alt": "Boundary layer on an airfoil, laminar and then turbulent, with its velocity profile, the skin friction along the surface and a table of transition and separation points",
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapters 17–19 (introduction to boundary layers, laminar and turbulent boundary layers). The integral methods of Thwaites and Head are in White, <i>Viscous Fluid Flow</i>."
+    },
+    {
+      "slug": "oblique-shocks-expansion-fans",
+      "group": "high",
+      "eyebrow": "Chapter 9 · Waves at a corner",
+      "title": "Oblique Shocks and Expansion Fans",
+      "summary": "Bend a wall at two corners in supersonic flow. Each turn makes an oblique shock or an expansion fan; compare pressure, Mach number and total pressure.",
+      "description": "Interactive supersonic flow over a wall with two corners: oblique shocks from the theta-beta-M relation and Prandtl-Meyer expansion fans, with pressure, Mach number and total pressure along the wall. MAE 3293, Oklahoma State University.",
+      "image_alt": "Supersonic flow over a wall with two corners: an oblique shock at the first, streamlines, the pressure along the wall, the theta-beta curve and a table of Mach numbers and pressure ratios",
+      "lessons": [
+        ["oblique-shock-expansion-waves", "corner", "Chapter 9, supersonic flow over a corner"],
+        ["oblique-shock-expansion-waves", "theta-beta-m", "Chapter 9, the θ–β–M relation"],
+        ["oblique-shock-expansion-waves", "prandtl-meyer", "Chapter 9, Prandtl–Meyer expansion waves"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 9. For numbers alone, use the <a href=\"{base}calculators/oblique-shock.html\">oblique shock</a> and <a href=\"{base}calculators/prandtl-meyer-expansion.html\">Prandtl–Meyer</a> calculators."
+    },
+    {
+      "slug": "converging-diverging-nozzle",
+      "group": "high",
+      "eyebrow": "Chapter 10 · Nozzle flow",
+      "title": "Converging-Diverging Nozzle",
+      "summary": "Lower the back pressure and follow the flow from subsonic through choking and a normal shock to overexpanded and underexpanded jets.",
+      "description": "Interactive converging-diverging nozzle: lower the back pressure and see choking, a normal shock in the diverging section, overexpanded and underexpanded jets, mass flow and thrust. MAE 3293, Oklahoma State University.",
+      "image_alt": "Converging-diverging nozzle with a normal shock in the diverging section, the pressure along it, the mass flow against back pressure, and a table with exit Mach number and thrust",
+      "lessons": [
+        ["nozzles-diffusers-wind-tunnels", "nozzle", "Chapter 10, a converging-diverging nozzle and its back pressure"],
+        ["nozzles-diffusers-wind-tunnels", "area-mach", "Chapter 10, the area–Mach number relation"],
+        ["nozzles-diffusers-wind-tunnels", "rocket", "Chapter 10, rocket engine thrust"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 10 (nozzle flows)."
+    },
+    {
+      "slug": "supersonic-wind-tunnel",
+      "group": "high",
+      "eyebrow": "Chapter 10 · Diffusers and starting",
+      "title": "Supersonic Wind Tunnel",
+      "summary": "Start a tunnel with two throats: raise the pressure, watch the shock pass the test section, then lower the pressure until it comes back.",
+      "description": "Interactive supersonic wind tunnel with a second throat: starting, the swallowed shock, the pressure ratio to start and to keep running, and the waves on a diamond model in the test section. MAE 3293, Oklahoma State University.",
+      "image_alt": "Supersonic wind tunnel with two throats and a diamond model in the test section, the pressure along the tunnel, and the test-section Mach number against pressure ratio as a loop",
+      "lessons": [
+        ["nozzles-diffusers-wind-tunnels", "tunnel-start", "Chapter 10, starting a wind tunnel: swallowing the shock"],
+        ["nozzles-diffusers-wind-tunnels", "wind-tunnel", "Chapter 10, diffusers and supersonic wind tunnels"],
+        ["normal-shock-waves", "entropy", "Chapter 8, entropy and total pressure across the shock"]
+      ],
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 10 (diffusers, supersonic wind tunnels)."
+    },
+    {
+      "slug": "shock-tube",
+      "group": "high",
+      "eyebrow": "Moving shock waves",
+      "title": "Shock Tube",
+      "summary": "Burst a diaphragm between high and low pressure. A shock runs one way and an expansion the other, side by side with the x–t diagram.",
+      "description": "Interactive shock tube: the moving shock, contact surface and expansion wave after a diaphragm bursts, the reflected shock, and the x-t diagram, for air or helium as driver gas. MAE 3293, Oklahoma State University.",
+      "image_alt": "Shock tube with the shock, contact surface and expansion wave after the diaphragm bursts, its x-t diagram, the pressure along the tube and a table of the states",
+      "lessons": [
+        ["normal-shock-waves", "shock-relations", "Chapter 8, calculation of normal-shock properties"],
+        ["normal-shock-waves", "speed-of-sound", "Chapter 8, speed of sound"]
+      ],
+      "reading": "Moving waves go beyond the lessons: see Anderson, <i>Modern Compressible Flow</i>, Chapter 7 (unsteady wave motion)."
+    }
   ]
 }

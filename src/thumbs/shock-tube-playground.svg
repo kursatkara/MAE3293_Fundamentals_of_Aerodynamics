@@ -1,0 +1,17 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <polygon points="20.0,24.0 150.0,24.0 150.0,70.0 20.0,70.0" style="fill:var(--flow-fast)"/>
+  <polygon points="150.0,24.0 290.0,24.0 290.0,70.0 150.0,70.0" style="fill:var(--flow-super)"/>
+  <polygon points="290.0,24.0 380.0,24.0 380.0,70.0 290.0,70.0" style="fill:var(--flow-sub)"/>
+  <polyline points="232.0,24.0 232.0,70.0" style="fill:none;stroke:var(--stream);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:5 4"/>
+  <polyline points="290.0,24.0 290.0,70.0" style="fill:none;stroke:var(--comp);stroke-width:4;stroke-linejoin:round;stroke-linecap:round"/>
+  <rect x="20" y="24" width="360" height="46" style="fill:none;stroke:var(--body);stroke-width:2.6"/>
+  <polyline points="200.0,196.0 380.0,100.0" style="fill:none;stroke:var(--comp);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="380.0,100.0 338.0,88.0" style="fill:none;stroke:var(--comp);stroke-width:2.8;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="200.0,196.0 280.0,88.0" style="fill:none;stroke:var(--stream);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:5 4"/>
+  <polyline points="200.0,196.0 56.0,88.0" style="fill:none;stroke:var(--exp);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="200.0,196.0 90.0,88.0" style="fill:none;stroke:var(--exp);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="200.0,196.0 124.0,88.0" style="fill:none;stroke:var(--exp);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="200.0,196.0 158.0,88.0" style="fill:none;stroke:var(--exp);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="200.0,196.0 192.0,88.0" style="fill:none;stroke:var(--exp);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="20.0,88.0 20.0,196.0 384.0,196.0" style="fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round"/>
+</svg>

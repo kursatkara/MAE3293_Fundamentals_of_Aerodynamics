@@ -1,0 +1,14 @@
+<svg viewBox="0 0 400 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs><marker id="pl4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5L0 9Z" style="fill:var(--ink)"/></marker></defs>
+  <polygon points="24.0,170.0 24.0,170.0 31.0,164.2 38.0,161.8 45.0,159.9 52.0,158.4 59.0,157.0 66.0,155.8 73.0,154.6 80.0,153.6 87.0,152.6 94.0,151.6 101.0,150.7 108.0,149.9 115.0,149.0 122.0,148.2 129.0,147.5 136.0,146.7 143.0,146.0 150.0,145.3 157.0,144.7 164.0,144.0 164.0,170.0" style="fill:var(--laminar)"/>
+  <polygon points="164.0,170.0 164.0,144.0 175.0,139.8 186.0,136.7 197.0,133.9 208.0,131.3 219.0,128.8 230.0,126.4 241.0,124.1 252.0,121.9 263.0,119.7 274.0,117.6 285.0,115.5 296.0,113.4 307.0,111.4 318.0,109.4 329.0,107.5 340.0,105.5 351.0,103.6 362.0,101.7 373.0,99.8 384.0,98.0 384.0,170.0" style="fill:var(--turbulent)"/>
+  <polyline points="24.0,170.0 31.0,164.2 38.0,161.8 45.0,159.9 52.0,158.4 59.0,157.0 66.0,155.8 73.0,154.6 80.0,153.6 87.0,152.6 94.0,151.6 101.0,150.7 108.0,149.9 115.0,149.0 122.0,148.2 129.0,147.5 136.0,146.7 143.0,146.0 150.0,145.3 157.0,144.7 164.0,144.0" style="fill:none;stroke:var(--exp);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="164.0,144.0 175.0,139.8 186.0,136.7 197.0,133.9 208.0,131.3 219.0,128.8 230.0,126.4 241.0,124.1 252.0,121.9 263.0,119.7 274.0,117.6 285.0,115.5 296.0,113.4 307.0,111.4 318.0,109.4 329.0,107.5 340.0,105.5 351.0,103.6 362.0,101.7 373.0,99.8 384.0,98.0" style="fill:none;stroke:var(--turbulent-ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="24.0,170.0 384.0,170.0" style="fill:none;stroke:var(--body);stroke-width:4;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="120.0,170.0 120.0,110.0" style="fill:none;stroke:var(--mach);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="120.0,170.0 125.1,167.9 130.1,165.8 134.8,163.7 139.3,161.6 143.4,159.5 146.9,157.4 149.9,155.3 152.1,153.2 153.5,151.1 154.0,149.0 154.0,110.0" style="fill:none;stroke:var(--exp);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="320.0,170.0 320.0,74.0" style="fill:none;stroke:var(--mach);stroke-width:1.2;stroke-linejoin:round;stroke-linecap:round"/>
+  <polyline points="320.0,170.0 342.2,166.9 344.5,163.9 345.9,160.8 347.0,157.8 347.9,154.8 348.6,151.7 349.3,148.7 349.8,145.6 350.3,142.6 350.8,139.5 351.2,136.4 351.6,133.4 352.0,130.3 352.3,127.3 352.6,124.3 352.9,121.2 353.2,118.2 353.5,115.1 353.8,112.0 354.0,109.0 354.0,74.0" style="fill:none;stroke:var(--turbulent-ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>
+  <line x1="24" y1="50" x2="66" y2="50" style="stroke:var(--ink);stroke-width:2.2" marker-end="url(#pl4)"/>
+  <line x1="24" y1="80" x2="66" y2="80" style="stroke:var(--ink);stroke-width:2.2" marker-end="url(#pl4)"/>
+</svg>

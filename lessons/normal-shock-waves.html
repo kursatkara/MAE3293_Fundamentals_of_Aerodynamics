@@ -38,6 +38,9 @@ try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.docu
   --body:#24313d;            /* walls, airfoils */
   --stream:#3f6f5a;          /* streamlines */
   --ok:#2f7d4f; --warn:#a15c00; --bad:#b3261e;
+  /* playgrounds: flow by Mach number (0, 1 from below, 1 from above, 4), manometer water, boundary layers */
+  --flow-slow:#bcd5fa; --flow-sub:#f4f8ff; --flow-super:#fff0d6; --flow-fast:#f7966e; --water:#8db9f0;
+  --laminar:#cfe1fb; --turbulent:#ffdcbc; --turbulent-ink:#b85500;
   --f-display:"Source Serif 4",Georgia,"Times New Roman",serif;
   --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-num:"Source Serif 4",Georgia,"Times New Roman",serif;
@@ -45,11 +48,15 @@ try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.docu
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#12171d; --panel:#12171d; --ink:#e4e9ef; --muted:#9aa6b3; --line:#2a3441; --soft:#1b232d;
   --accent:#ff7d3b; --comp:#ff6a60; --exp:#6aa9ff; --mach:#7f8b98; --body:#c9d3dd; --stream:#7cc4a1;
-  --ok:#5cc28a; --warn:#e5a54a; --bad:#ff7b72; color-scheme:dark}}
+  --ok:#5cc28a; --warn:#e5a54a; --bad:#ff7b72;
+  --flow-slow:#274a7d; --flow-sub:#1a2430; --flow-super:#33281c; --flow-fast:#a3482a; --water:#3b6fae;
+  --laminar:#24446f; --turbulent:#643c1d; --turbulent-ink:#ffa05c; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#12171d; --panel:#12171d; --ink:#e4e9ef; --muted:#9aa6b3; --line:#2a3441; --soft:#1b232d;
   --accent:#ff7d3b; --comp:#ff6a60; --exp:#6aa9ff; --mach:#7f8b98; --body:#c9d3dd; --stream:#7cc4a1;
-  --ok:#5cc28a; --warn:#e5a54a; --bad:#ff7b72; color-scheme:dark}
+  --ok:#5cc28a; --warn:#e5a54a; --bad:#ff7b72;
+  --flow-slow:#274a7d; --flow-sub:#1a2430; --flow-super:#33281c; --flow-fast:#a3482a; --water:#3b6fae;
+  --laminar:#24446f; --turbulent:#643c1d; --turbulent-ink:#ffa05c; color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -276,9 +283,21 @@ footer.site a{color:var(--accent)}
 .chapter .go{font-size:15px;font-weight:600}
 @media (max-width:700px){.chapter{grid-template-columns:minmax(0,1fr);gap:14px}}
 
+.chapter h4{font-size:21px}
+.chapter h4 a{color:var(--ink);text-decoration:none}
+.chapter h4 a:hover{color:var(--accent)}
+h3.group{font-size:22px;padding-top:6px}
+.plays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.plays .chapter{grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:18px}
+.plays .chapter:first-child{padding-top:22px}
+@media (max-width:900px){.plays{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.plays .chapter{grid-template-columns:minmax(0,1fr)}}
+
 /* calculator pages */
 .calcnav{display:flex;flex-wrap:wrap;gap:6px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
 .calcnav a{color:var(--muted);text-decoration:none;font-size:15.5px;font-weight:600}
+.calcnav .navgroup{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;width:100%}
+.calcnav .navgroup .eyebrow{min-width:44px}
 .calcnav a:hover{color:var(--ink)}
 .calcnav a[aria-current="page"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
 .ctl input.solved{background:var(--soft);border-style:dashed;color:var(--accent);font-weight:600}
@@ -445,6 +464,7 @@ mjx-container[display="true"]{margin:.4em 0!important}
     <div class="controls-group">
       <div class="gamma-box"><label for="gamma">γ</label><input type="number" id="gamma" value="1.4" min="1.05" max="1.67" step="0.01" aria-describedby="gammaHelp"><span id="gammaHelp" class="note">all figures</span></div>
       <a class="lab-link" href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/">Course home</a>
+      <a class="lab-link" href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/#playgrounds">Playgrounds</a>
       <a class="lab-link" href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/#calculators">Calculators</a>
       <a class="lab-link" href="https://www.kursatkara.com" target="_blank" rel="noopener" title="KARA Lab at Oklahoma State University">KARA Lab website</a>
       <div class="font-size-control">
@@ -924,6 +944,14 @@ mjx-container[display="true"]{margin:.4em 0!important}
     </div>
   </div>
 
+
+      <section class="sec" id="playgrounds" aria-labelledby="h-playgrounds">
+        <div class="sechead"><p class="eyebrow">Experiment</p><h2 id="h-playgrounds">Playgrounds for this chapter</h2></div>
+        <ul class="related">
+          <li><a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/supersonic-wind-tunnel.html">Supersonic Wind Tunnel</a><span>Start a tunnel with two throats: raise the pressure, watch the shock pass the test section, then lower the pressure until it comes back.</span></li>
+          <li><a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/shock-tube.html">Shock Tube</a><span>Burst a diaphragm between high and low pressure. A shock runs one way and an expansion the other, side by side with the x–t diagram.</span></li>
+        </ul>
+      </section>
   <nav class="pager" aria-label="Lessons">
     <a class="prev" href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/compressible-flow-preliminaries.html"><span class="k">← Chapter 7</span><span class="t">Compressible Flow: Preliminary Aspects</span></a>
     <a class="home" href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/">All lessons</a>

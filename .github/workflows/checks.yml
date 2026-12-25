@@ -2,7 +2,7 @@ name: Build and check
 
 # Runs the repository's checks on every pull request and on master:
 # the build, a test that the committed pages match the sources, the
-# numerical checks (tools/check-tables.js) and the browser audit
+# numerical checks (tools/check-tables.js and tools/check-playgrounds.js) and the browser audit
 # (tools/audit-pages.js).
 on:
   pull_request:
@@ -25,5 +25,5 @@ jobs:
           npx playwright install --with-deps chromium
       - run: npm run build
       - name: Committed pages match the sources
-        run: git diff --exit-code -- index.html lessons calculators
+        run: git diff --exit-code -- index.html lessons calculators playgrounds
       - run: npm run check

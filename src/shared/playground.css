@@ -1,0 +1,43 @@
+/* playground pages: the figure starts high on the page, so that it fits on a projector together with its controls */
+body{padding-top:18px}
+.wrap{gap:14px}
+.playlab{border-top:2px solid var(--ink)!important}
+#lessons{margin-top:28px}
+#more{margin-top:28px}
+.playlab{grid-template-columns:minmax(0,1fr)}
+.playbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.playbar .seg button{white-space:nowrap;padding:7px 12px}
+.playrun{display:flex;flex-wrap:wrap;gap:6px}
+.playsay{border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);padding:8px 14px;font-size:16px;display:flex;flex-direction:column;gap:8px;min-height:58px;justify-content:center}
+.playsay .acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.playsay .acts .nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.playsay .acts .mini{background:var(--bg)}
+.playsay .mini.go{border-color:var(--ink);background:var(--ink);color:var(--panel);font-weight:600}
+.playsay .mini.go:hover{border-color:var(--accent);background:var(--accent)}
+.playsay .mini.yes{border-color:var(--ok);color:var(--ok);font-weight:600;opacity:1}
+.playsay .mini.no{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:1}
+.playsay .mini:disabled{cursor:default}
+.playsay .mini[aria-current=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
+.stage{position:relative;min-width:860px;cursor:crosshair}
+.fig .stage svg{min-width:0}
+.stage svg text{white-space:pre;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .grip{fill:var(--panel);stroke:var(--accent);stroke-width:4;cursor:grab;touch-action:none}
+.stage .grip.on{fill:var(--accent);cursor:grabbing}
+.playtip{position:absolute;z-index:2;width:max-content;max-width:min(560px,92vw);background:var(--panel);border:1px solid var(--ink);border-top:3px solid var(--accent);padding:10px 14px;display:flex;flex-direction:column;gap:6px;cursor:default;box-shadow:0 4px 18px rgb(0 0 0/.18)}
+.playtip b{font-family:var(--f-display);font-size:16.5px;padding-right:26px}
+.playtip p{font-size:14.5px}
+.playtip .eq{font-size:17px}
+.playtip math{width:fit-content;margin:0;font-family:"STIX Two Math","Cambria Math","Latin Modern Math",math}
+.playtip .shut{position:absolute;right:6px;top:6px;border:0;background:transparent;color:var(--muted);font:600 18px/1 var(--f-body);padding:4px 7px;cursor:pointer}
+.playtip .shut:hover{color:var(--accent)}
+.playctl{display:flex;flex-direction:column;gap:14px}
+.playctl .ctl input[type=text]{width:100%;font-family:var(--f-num);font-size:15px;padding:5px 6px;border:1px solid var(--line);border-radius:0;background:var(--soft);color:var(--ink)}
+.playbad{color:var(--bad)}
+@media (max-width:860px){.playctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}}
+@media (min-width:861px){
+  .playlab{grid-template-columns:250px minmax(0,1fr)}
+  .playlab .labmain{order:2}
+  .playlab .rail{order:1}
+}
+@media (min-width:1300px){.wrap{max-width:1440px}}
