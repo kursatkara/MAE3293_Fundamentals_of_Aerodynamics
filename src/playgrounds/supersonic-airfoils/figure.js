@@ -83,7 +83,7 @@
         const top = HALF, foot = S.P[0][1];
         range(5, i => foot + (top - foot) * (i + 0.5) / 5).forEach(h => { const l = stream(S.vel, [LEFT - CX, h], q => q[0] > FAR - CX, 6, (x, h) => h > HALF || h > roof(S, x + CX) + 1); f.line(cut(l, 2).map(q => put(S.k, q)), { w: 2, c: GREEN }); });
         S.lids.forEach(l => { const p = cut(l.filter(q => q[1] <= roof(S, q[0] + CX) + 0.5), 3); f.line([[l[0][0], HALF], ...p].map(q => put(S.k, q)), { c: GRAY, w: 2.5, dash: 'dash' }); });
-        const ray = (o, q, i) => { let l = 0; while (l < 1200) { const x = o[0] + l * cos(q), h = o[1] + l * sin(q); if (x + CX > FAR || x + CX < LEFT || h > roof(S, x + CX) || (l > 9 && S.state(x, h).zone > i + 1)) break; l += 3; } return [o, [o[0] + l * cos(q), o[1] + l * sin(q)]].map(q => put(S.k, q)); };
+        const ray = (o, q, i) => { let l = 0; while (l < 1200) { const x = o[0] + l * cos(q), h = o[1] + l * sin(q); if (x + CX > FAR || x + CX < LEFT || h > roof(S, x + CX) || (l > 9 && S.w.some((w, j) => j > i && w.kind !== 'none' && S.state(x, h).zone > j))) break; l += 3; } return [o, [o[0] + l * cos(q), o[1] + l * sin(q)]].map(q => put(S.k, q)); };
         S.w.forEach((w, i) => { if (w.kind === 'shock') f.line(ray(S.P[i], S.dir[i] + w.b, i), { c: RED, w: 5 }); else if (w.kind === 'fan') w.rays.filter((r, j) => j % 4 === 0).forEach(r => f.line(ray(S.P[i], S.dir[i] + r.a, i), { c: BLUE, w: 2.2 })); else if (i === 0) f.line(ray(S.P[0], w.first, 3), { c: GRAY, w: 2.5, dash: 'dash' }); });
       }
       f.line([tail, [FAR, tail[1] - tan(s.d) * (FAR - tail[0])]], { c: GRAY, w: 2.5, dash: 'dash' });
