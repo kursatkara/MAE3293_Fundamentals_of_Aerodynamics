@@ -447,11 +447,13 @@ body{padding-top:18px}
   <nav class="calcnav" aria-label="Playgrounds">
     <span class="navgroup"><span class="eyebrow">Low-speed</span>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/low-speed-wind-tunnel.html">Low-Speed Wind Tunnel</a>
+      <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/potential-flow-builder.html">Potential Flow Builder</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/panel-method.html" aria-current="page">Panel Method</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/finite-wing.html">Finite Wing</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/boundary-layer.html">Boundary Layer</a></span>
     <span class="navgroup"><span class="eyebrow">High-speed</span>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/oblique-shocks-expansion-fans.html">Oblique Shocks and Expansion Fans</a>
+      <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/shock-reflection-interaction.html">Shock Reflection and Interaction</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/converging-diverging-nozzle.html">Converging-Diverging Nozzle</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/supersonic-wind-tunnel.html">Supersonic Wind Tunnel</a>
       <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/shock-tube.html">Shock Tube</a></span>
@@ -622,7 +624,8 @@ function nozzle(Ae,pb,g){
    and make() may set
      f.flow = { at(x, y), inlet: [x, top, bottom], out }   the velocity in units per second, for the moving tracers; null outside the
               flow. With box: [x0, y0, x1, y1] instead of inlet and out they start anywhere in it and live a few seconds
-     f.handles = [{ name, x, y, to(x, y) }]      points to drag: to() gives the new value of the parameter
+     f.handles = [{ name, x, y, to(x, y) }]      points to drag: to() gives the new value of the parameter,
+              or an object with the new values of several
      f.tip = (x, y) => ({ title, tex, say, at })  the equation behind a point of the figure, with its numbers; null for nothing.
               shared/texmath.js sets tex, and knows the commands listed there
      v.ref = the values of a second case, drawn in gray behind the one of v, with v.tag = 'A' or 'B' for the one of v */
@@ -768,11 +771,11 @@ const Play = (function () {
     arrow(a, b, o) { if (hypot(b[0] - a[0], b[1] - a[1]) > 3) this.m.push({ arrow: [a, b], c: K, w: 4.5, ...o }); return this; }
     double(a, b, o) { const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; return this.arrow(c, a, o).arrow(c, b, o); }
     dot(p, o) { return this.line(range(13, i => [p[0] + 3.5 * cos(i * PI / 6), p[1] + 3.5 * sin(i * PI / 6)]), { w: 8, ...o }); }
-    // text centered on y; at = 0 left, 0.5 centered, 1 right. "C_p" and "p_{0,1}" have subscripts.
+    // text centered on y; at = 0 left, 0.5 centered, 1 right; halo: true keeps it readable over lines. "C_p" and "p_{0,1}" have subscripts.
     text(x, y, t, o = {}) {
       const size = o.size || 30, c = o.c || K, parts = t.split(/(_\{[^}]*\}|_.)/).filter(Boolean).map(s => (s[0] === '_' && s.length > 1 ? { s: s[1] === '{' ? s.slice(2, -1) : s[1], z: size * 0.7, d: size * 0.32 } : { s, z: size, d: 0 }));
       const w = parts.map(p => measure(p.s, p.z)); let at = x - (o.at == null ? 0.5 : o.at) * w.reduce((a, b) => a + b, 0);
-      parts.forEach((p, i) => { this.m.push({ x: at, y: y - size * 0.62 + p.d + (size - p.z) * 0.6, text: p.s, size: p.z, c }); at += w[i]; });
+      parts.forEach((p, i) => { this.m.push({ x: at, y: y - size * 0.62 + p.d + (size - p.z) * 0.6, text: p.s, size: p.z, c, halo: o.halo }); at += w[i]; });
       return this;
     }
     arc(c, r, a, b, o) { const n = max(8, Math.ceil(abs(b - a) * 18)); return this.line(range(n + 1, i => { const t = a + (b - a) * i / n; return [c[0] + r * cos(t), c[1] - r * sin(t)]; }), { w: 2.5, ...o }); }   // angles counterclockwise
@@ -1008,7 +1011,7 @@ const Play = (function () {
    here, in the browser, as MathML. Only the commands below are known; any other throws, and tools/check-playgrounds.js reads
    the equations of every playground at many points. A line break \\ starts a new row. */
 const texToMathML = (function () {
-  const SYMBOL = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', omega: 'ω', Gamma: 'Γ', Delta: 'Δ', Sigma: 'Σ', infty: '∞' };
+  const SYMBOL = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', varepsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', psi: 'ψ', kappa: 'κ', omega: 'ω', Gamma: 'Γ', Lambda: 'Λ', Delta: 'Δ', Sigma: 'Σ', infty: '∞' };
   const OPERATOR = { times: '×', cdot: '⋅', Rightarrow: '⇒', rightarrow: '→', ge: '≥', le: '≤', ne: '≠', approx: '≈', propto: '∝', circ: '∘', dots: '…', '%': '%', '{': '{', '}': '}' };
   const SPACE = { ',': 0.167, ':': 0.222, ';': 0.278, '!': -0.167, ' ': 0.25, quad: 1, qquad: 2 };
   const BIG = { sum: '∑', int: '∫', oint: '∮' }, WORD = ['sin', 'cos', 'tan', 'cot', 'ln', 'max', 'min'];
@@ -1100,7 +1103,7 @@ const texToMathML = (function () {
   const color = c => (/^[a-z-]+$/.test(c) ? `var(--${c})` : c), r1 = x => +x.toFixed(1), points = l => l.map(q => r1(q[0]) + ',' + r1(q[1])).join(' ');
   function mark(m) {
     const c = color(m.c);
-    if (m.text != null) return `<text x="${r1(m.x)}" y="${r1(m.y + 0.97 * m.size)}" style="fill:${c};font-size:${r1(m.size)}px">${esc(m.text)}</text>`;
+    if (m.text != null) return `<text x="${r1(m.x)}" y="${r1(m.y + 0.97 * m.size)}" style="fill:${c};font-size:${r1(m.size)}px${m.halo ? ';paint-order:stroke;stroke:var(--bg);stroke-width:7px;stroke-linejoin:round' : ''}">${esc(m.text)}</text>`;
     const dash = m.dash === 'dash' ? ` stroke-dasharray="${r1(1.6 * m.w + 8)} ${r1(2.4 * m.w + 8)}"` : m.dash ? ` stroke-dasharray="0.01 ${r1(1.6 * m.w + 7)}"` : '';
     if (m.arrow) {
       const [a, b] = m.arrow, l = hypot(b[0] - a[0], b[1] - a[1]), h = min(0.5 * l, 8 + 2.8 * m.w), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], e = [b[0] - 0.9 * h * u[0], b[1] - 0.9 * h * u[1]], s = 0.38 * h;
@@ -1127,7 +1130,8 @@ const texToMathML = (function () {
     $('pg_note').innerHTML = rich(note); $('pg_note').classList.toggle('playbad', now.bad); sync(); if (tipAt) explain(tipAt); stir(); return true;
   }
   const plain = v => { const o = { ...v }; delete o.ref; delete o.tag; return o; };
-  function set(name, x) { stop(); if (!next) requestAnimationFrame(() => { const v = next; next = null; if (v) show(v); }); next = { ...(next || now.v), [name]: x }; }
+  function set(name, x) {             // one value, or an object of several
+     stop(); if (!next) requestAnimationFrame(() => { const v = next; next = null; if (v) show(v); }); next = { ...(next || now.v), ...(typeof name === 'object' ? name : { [name]: x }) }; }
   function jump(v) { next = null; show(v, true); }      // to values that are right as they are
 
   /* ---------- controls ---------- */
@@ -1228,7 +1232,7 @@ const texToMathML = (function () {
 
   /* ---------- points to drag ---------- */
   svg.addEventListener('pointerdown', e => { const n = e.target.dataset && e.target.dataset.name; if (!n) return; dragged = n; stop(); noTip(); svg.setPointerCapture(e.pointerId); e.preventDefault(); });
-  svg.addEventListener('pointermove', e => { const h = dragged && now.handles.find(q => q.name === dragged); if (h) set(h.name, h.to(...place(e))); });
+  svg.addEventListener('pointermove', e => { const h = dragged && now.handles.find(q => q.name === dragged); if (!h) return; const q = h.to(...place(e)); set(...(typeof q === 'object' ? [q] : [h.name, q])); });
   ['pointerup', 'pointercancel'].forEach(k => svg.addEventListener(k, () => { if (dragged) { dragged = null; svg.querySelectorAll('.grip.on').forEach(c => c.classList.remove('on')); } }));
   // A finger on a handle moves it, not the page
   svg.addEventListener('touchstart', e => { if (e.target.classList.contains('grip')) e.preventDefault(); }, { passive: false });

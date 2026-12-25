@@ -4,8 +4,8 @@
   1. every state that the tutorial and the questions show, and sweeps of every slider at three settings of the others, can be drawn,
      with finite coordinates and no NaN or undefined in a text;
   2. every explanation found on a grid of points over the figure has an equation that shared/texmath.js can set;
-  3. numbers quoted in the texts of the nozzle and oblique-wave playgrounds, and reference values from Anderson's tables and
-     examples, against the values the figures use.
+  3. numbers quoted in the texts of the nozzle, oblique-wave and shock-reflection playgrounds, and closed forms of potential flow,
+     against the values the figures use.
   Run: npm run check  (exit code 1 on any failure)
 */
 const fs = require('fs'), path = require('path');
@@ -29,7 +29,7 @@ for (const P of course.playgrounds) {
       if (m.text != null && /NaN|undefined|Infinity|null/.test(m.text)) { fail(`${name}: text "${m.text}"`); break; }
     }
     if (/NaN|undefined|Infinity/.test(b.note)) fail(`${name}: note "${b.note}"`);
-    for (const h of b.handles || []) if (![h.x, h.y, h.to(h.x, h.y)].every(Number.isFinite)) fail(`${name}: handle ${h.name}`);
+    for (const h of b.handles || []) { const q = h.to(h.x, h.y); if (![h.x, h.y, ...(typeof q === 'object' ? Object.values(q).filter(x => typeof x !== 'string') : [q])].every(Number.isFinite)) fail(`${name}: handle ${h.name}`); }
     if (deep) for (let x = 15; x < 1600; x += 30) for (let y = 15; y < 900; y += 20) {
       const at = `${name}, at ${x}, ${y}`;
       try { const q = b.tip(x, y); if (q) { tips++; if (!known.has(q.tex)) { tex(q.tex); known.add(q.tex); } if (/NaN|undefined|Infinity/.test(q.tex + q.title + q.say)) fail(`${at}: ${q.title}: ${q.tex} ${q.say}`); }
@@ -59,4 +59,30 @@ const w = (M, t) => oblique(M, t * D, g, false), a = w(2.5, 10), b = w(a.M2, 10)
 chk('waves: beta at M = 2, 10 deg', w(2, 10).beta / D, 39.3, 0.05); chk('waves: beta at M = 4, 10 deg', w(4, 10).beta / D, 22.2, 0.05); chk('waves: normal Mach number at M = 2', w(2, 10).Mn1, 1.27, 0.005); chk('waves: normal Mach number at M = 4', w(4, 10).Mn1, 1.51, 0.005);
 chk('waves: M2 at M = 2.5, 10 deg', a.M2, 2.09, 0.005); chk('waves: p2/p1 at M = 2.5, 10 deg', a.p21, 1.86, 0.005); chk('waves: loss of two corners, %', 100 * (1 - a.p0r * b.p0r), 4.0, 0.05); chk('waves: loss of one corner, %', 100 * (1 - w(2.5, 20).p0r), 14.5, 0.05);
 chk('waves: up and down, M3', c.M2, 2.48, 0.005); chk('waves: up and down, p3/p1', a.p21 * c.p21, 1, 0.003); chk('waves: up and down, loss, %', 100 * (1 - a.p0r), 2.4, 0.05); const e = pm(2, 15 * D, g); chk('waves: 15 deg down at M = 2, M2', e.M2, 2.60, 0.005); chk('waves: 15 deg down at M = 2, p2/p1', e.p21, 0.39, 0.005);
+/* shock reflection: the limits of regular and Mach reflection, the triple point, two streams that meet, and the quoted numbers */
+const S = load(course.playgrounds.find(P => P.slug === 'shock-reflection-interaction')), T = S.game.theory, core = require('../src/shared/core.js');
+// the shock angles at M = 4.96 are the limits given in the literature for the experiments at that Mach number
+chk('reflection: detachment at M = 4.96, beta', w(4.96, T.detach(4.96) / D).beta / D, 39.3, 0.05); chk('reflection: von Neumann at M = 4.96, beta', w(4.96, T.neumann(4.96) / D).beta / D, 30.9, 0.05);
+chk('reflection: one limit only at M = 2.2', T.neumann(2.2) == null ? 0 : 1, 0, 0); chk('reflection: two limits at M = 2.3', T.neumann(2.3) == null ? 0 : 1, 1, 0);
+chk('reflection: detachment at M = 2.5', T.detach(2.5) / D, 17.9, 0.06); chk('reflection: detachment at M = 4', T.detach(4) / D, 25.6, 0.05); chk('reflection: von Neumann at M = 4', T.neumann(4) / D, 20.9, 0.06); chk('reflection: M2 at M = 2.5, 19 deg', w(2.5, 19).M2, 1.69, 0.005);
+for (const [M, th, Phi, m2] of [[3, 10, 21.8, 2.51], [2, 10, 39.4, 1.64]]) { const i = w(M, th); chk(`reflection: angle to the wall, M = ${M}`, w(i.M2, th).beta / D - th, Phi, 0.05); chk(`reflection: M2, M = ${M}`, i.M2, m2, 0.006); }
+{ const i = w(4, 23), r = w(i.M2, 23), t = T.triple(4, 23 * D); chk('reflection: regular p3/p1 at M = 4, 23 deg', i.p21 * r.p21, 22.5, 0.05); chk('reflection: Mach p3/p1 at M = 4, 23 deg', t.w.p * t.r.p, 18.5, 0.05); }
+for (const [M, th, h] of [[3, 23, 0.212], [2.5, 19, 0.112], [3.5, 23, 0.087], [4.5, 26, 0.159]]) chk(`stem height at M = ${M}, ${th} deg, separate solution`, T.stemHeight(M, th * D), h, 0.03);
+let worst = 0; for (const [M, th] of [[2, 15], [2.5, 19], [3, 22], [4, 24], [4.5, 26]]) { const t = T.triple(M, th * D), i = w(M, th), r = core.shockFromBeta(i.M2, t.r.b, g), s = core.shockFromBeta(M, t.s.b, g); worst = Math.max(worst, Math.abs(i.p21 * r.p21 / s.p21 - 1), Math.abs(th * D - r.theta - s.theta)); } chk('triple point: pressures and directions agree', worst, 0, 1e-8);
+worst = 0; for (const [M, u, l] of [[3, 10, 20], [3, 5, 15], [2, 6, 4], [4.5, 15, 10]]) { const A = w(M, u), B = w(M, l), x = core.slip(A.M2, A.p21, -u * D, B.M2, B.p21, l * D, g), y = T.meet(A.M2, A.p21, -u * D, B.M2, B.p21, l * D); worst = Math.max(worst, Math.abs(x.phi - y.d), Math.abs(x.p / (A.p21 * y.u.p) - 1)); } chk('crossing shocks: against slip() of core.js', worst, 0, 1e-8);
+const speed = M => M / Math.sqrt(1 + 0.2 * M * M);
+{ const A = w(3, 10), B = w(3, 20), y = T.meet(A.M2, A.p21, -10 * D, B.M2, B.p21, 20 * D); chk('crossing at M = 3, 20 and 10 deg: p/p1', A.p21 * y.u.p, 6.52, 0.005); chk('crossing: direction, deg', y.d / D, 9.7, 0.05); chk('crossing: speeds, %', 100 * (speed(y.u.M) / speed(y.l.M) - 1), 1.5, 0.05); }
+{ const A = w(3, 10), B = w(A.M2, 10), y = T.meet(3, 1, 0, B.M2, A.p21 * B.p21, 20 * D); chk('merging at M = 3: total pressure above, %', 100 * y.u.p0, 79.3, 0.05); chk('merging: total pressure below, %', 100 * A.p0r * B.p0r * y.l.p0, 94.0, 0.05); chk('merging: speeds, %', 100 * (speed(y.l.M) / speed(y.u.M) - 1), 3.0, 0.05); }
+
+/* potential flow: against closed forms */
+const F0 = load(course.playgrounds.find(P => P.slug === 'potential-flow-builder')).game, { field, setup } = F0.theory, base = name => ({ ...setup(name) }), TAU = 2 * Math.PI;
+{ const f = field(base('Source in a stream')); chk('half-body: nose ahead of the source', -1.5 - f.stag[0][0], 4 / TAU, 1e-6); worst = 0; for (const l of f.body.sides) for (const q of l.pts) { const th = Math.atan2(Math.abs(q[1]), q[0] + 1.5); if (th > 0.3 && th < 3) worst = Math.max(worst, Math.abs(Math.abs(q[1]) - 4 * (1 - th / Math.PI) / 2)); } chk('half-body: the shape y = Λ(π − θ)/(2πV)', worst, 0, 2e-3); chk('half-body: lowest Cp', f.body.least, -0.587, 1e-3); }
+{ const f = field(base('Rankine oval')), a = 1.5, m = 4 / TAU; let h = 1; for (let i = 0; i < 200; i++) h = 2 * m * Math.atan2(a, h) ; chk('Rankine oval: half length', f.body.long / 2, Math.sqrt(a * a + 2 * a * m), 1e-3); chk('Rankine oval: half height', f.body.high / 2, h, 2e-3); }
+{ const f = field(base('Cylinder')); chk('cylinder: radius', f.body.high / 2, 1, 1e-3); chk('cylinder: lowest Cp', f.body.least, -3, 2e-3); const d = field({ ...base('Cylinder'), V: 2 }); chk('cylinder: radius at twice the stream', d.body.high / 2, Math.SQRT1_2, 1e-3); }
+{ const f = field(base('Lifting cylinder')); chk('lifting cylinder: stagnation points, y', f.stag[0][1], -6 / (2 * TAU), 1e-4); chk('lifting cylinder: their radius', Math.hypot(...f.stag[0]), 1, 1e-4); chk('lifting cylinder: lowest Cp', f.body.least, 1 - (2 + 6 / TAU) ** 2, 5e-3);
+  const p = f.body.pts; let L = 0, Dr = 0; for (let i = 1; i < p.length; i++) { const x = (p[i][0] + p[i - 1][0]) / 2, y = (p[i][1] + p[i - 1][1]) / 2, u = f.vel(x, y), P = -(u[0] ** 2 + u[1] ** 2) / 2; L -= P * (p[i][0] - p[i - 1][0]); Dr += P * (p[i][1] - p[i - 1][1]); } chk('lifting cylinder: ∮p dx against V Γ', Math.abs(L), 6, 0.02); chk('lifting cylinder: drag', Dr, 0, 0.02);
+  const big = field({ ...base('Lifting cylinder'), s2: 15 }); chk('lifting cylinder, Γ > 4πVR: points outside', big.stag.filter(q => Math.hypot(...q) > 1).length, 1, 0); }
+for (const name of ['Source near a wall', 'Vortex near a wall']) { const f = field(base(name)); worst = 0; for (let x = -5; x <= 5; x += 0.25) worst = Math.max(worst, Math.abs(f.vel(x, -2.5)[1])); chk(`${name}: flow through the wall`, worst, 0, 1e-12); }
+{ let n = 0, off = 0; const kinds = ['Source or sink', 'Vortex', 'Doublet']; let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647; for (let c = 0; c < 60; c++) { const v = { ...base('Stream only'), V: 0.5 + 1.5 * rnd() }; let deg = 0; for (let i = 1; i <= 6; i++) { v['k' + i] = kinds[Math.floor(3 * rnd())]; deg += v['k' + i] === 'Doublet' ? 2 : 1; v['x' + i] = -3 + 6 * rnd(); v['y' + i] = -2.5 + 5 * rnd(); v['s' + i] = -8 + 16 * rnd(); } const f = field(v); n += f.stag.length < deg - 1 ? 1 : 0; for (const q of f.stag) off = Math.max(off, Math.hypot(...f.vel(...q))); } chk('six random elements: speed at the points found', off, 0, 2e-3); chk('six random elements: cases with points missing', n, 0, 6); }
+{ const c = F0.play.carry, a = setup('Cylinder'), b = c({ ...a, pick: 'Element 2' }, a), d = c({ ...b, kind: 'Vortex' }, b), e = c({ ...d, s: 6 }, d); chk('builder: a new vortex goes to element 2', e.k2 === 'Vortex' && e.s2 === 6 && e.s1 === 6.283 && e.start === 'Your own' ? 1 : 0, 1, 0); const f = c({ ...e, x1: 1, y1: 0.5, pick: 'Element 1' }, e); chk('builder: a dragged element is the one to change', f.kind === 'Doublet' && f.s === 6.283 && f.x1 === 1 ? 1 : 0, 1, 0); }
 console.log(bad ? bad + ' playground checks FAILED' : 'all playground checks pass'); process.exit(bad ? 1 : 0);
