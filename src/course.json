@@ -58,6 +58,16 @@
       "summary": "Quasi-one-dimensional flow: the area–velocity and area–Mach relations, choked flow, converging-diverging nozzles with normal shocks inside or at the exit, rocket thrust, diffusers, and supersonic wind-tunnel start-up.",
       "description": "Interactive lesson on quasi-one-dimensional compressible flow: the area–velocity and area–Mach relations, choked flow, converging-diverging nozzles with normal shocks inside or at the exit, overexpanded and underexpanded jets, rocket thrust, diffusers, and supersonic wind tunnels. MAE 3293, Oklahoma State University.",
       "image_alt": "Converging-diverging nozzle with a normal shock in the diverging section, with the pressure and Mach number distributions along the nozzle"
+    },
+    {
+      "slug": "boundary-layers",
+      "chapter": "17–19",
+      "title": "Boundary Layers",
+      "gamma": false,
+      "scripts": ["airfoil.js", "boundary.js", "helpers.js", "kit.js", "flowkit.js"],
+      "summary": "Skin friction and the boundary-layer equations, displacement and momentum thickness, the Blasius solution, the momentum integral, transition and the turbulent flat plate, the law of the wall, pressure gradients and separation, and the drag of an airfoil compared with wind-tunnel data.",
+      "description": "Interactive lesson on incompressible boundary layers: skin friction, displacement and momentum thickness, the boundary-layer equations, the Blasius solution by the shooting method, the momentum integral equation, transition, turbulent flat-plate friction, the law of the wall, Falkner-Skan flows, Thwaites' method, separation, and airfoil drag against wind-tunnel data for the NACA 0012. MAE 3293, Oklahoma State University.",
+      "image_alt": "Boundary layer along a flat plate, laminar and then turbulent, with the friction coefficient against the Reynolds number and the laminar and turbulent velocity profiles"
     }
   ],
   "calculators": [
@@ -233,7 +243,7 @@
       "group": "low",
       "eyebrow": "Chapter 4 · Airfoils",
       "title": "Panel Method",
-      "scripts": ["layers.js"],
+      "scripts": ["boundary.js", "layers.js"],
       "summary": "Drag an airfoil into shape and watch its pressure distribution, lift, pitching moment and critical Mach number follow.",
       "description": "Interactive vortex panel method: shape an airfoil by dragging points on its surface and read the pressure coefficient, lift, pitching moment, critical Mach number, and estimates of transition and separation. MAE 3293, Oklahoma State University.",
       "image_alt": "Airfoil with streamlines and points to drag, its pressure coefficient along the chord from a vortex panel method, and a table with lift, moment and critical Mach number",
@@ -258,12 +268,16 @@
       "group": "low",
       "eyebrow": "Chapters 17–19 · Viscous flow",
       "title": "Boundary Layer",
-      "scripts": ["layers.js"],
+      "scripts": ["boundary.js", "layers.js"],
       "summary": "Follow the layer along a plate, an airfoil or a cylinder, from laminar flow through transition to separation. Trip it, or change the Reynolds number.",
       "description": "Interactive boundary layer on a flat plate, an airfoil and a circular cylinder: laminar growth, transition, trips, turbulent flow and separation by the methods of Thwaites, Michel and Head. MAE 3293, Oklahoma State University.",
       "image_alt": "Boundary layer on an airfoil, laminar and then turbulent, with its velocity profile, the skin friction along the surface and a table of transition and separation points",
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapters 17–19 (introduction to boundary layers, laminar and turbulent boundary layers). The integral methods of Thwaites and Head are in White, <i>Viscous Fluid Flow</i>.",
       "lessons": [
+        ["boundary-layers", "blasius", "Chapter 18, the laminar flat plate"],
+        ["boundary-layers", "turbulent", "Chapter 19, transition and the turbulent flat plate"],
+        ["boundary-layers", "separation", "Pressure gradient and separation"],
+        ["boundary-layers", "airfoil-drag", "Section 4.12, the drag of an airfoil"],
         ["incompressible-flow-over-airfoils", "real", "Chapter 4, the real airfoil"]
       ]
     },

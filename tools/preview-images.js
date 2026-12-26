@@ -24,6 +24,12 @@ const CARDS = {
     setup: async p => {},
     figure: () => document.getElementById('pm_fig').outerHTML
   },
+  'boundary-layers': {
+    blurb: 'Laminar and turbulent boundary layers, transition, separation, and the drag of an airfoil, computed live.',
+    cols: '400px 1fr',
+    setup: async p => {},
+    figure: () => document.getElementById('fp_fig').outerHTML
+  },
   'compressible-flow-preliminaries': {
     blurb: 'Perfect-gas thermodynamics, entropy, compressibility, and total conditions, computed live.',
     cols: '420px 1fr',

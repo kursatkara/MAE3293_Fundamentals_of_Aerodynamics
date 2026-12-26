@@ -6,7 +6,7 @@ Interactive lessons for MAE 3293 Fundamentals of Aerodynamics at Oklahoma State 
 
 **Live site:** https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/
 
-Each lesson pairs the derivations with figures computed live from the exact relations of the model it uses (potential flow in Chapters 3 and 4, a calorically perfect gas in Chapters 7–10), and follows Kursat Kara’s lecture notes and J. D. Anderson, *Fundamentals of Aerodynamics*. Every lesson is a single self-contained page (fonts and equations embedded, no network requests), so it also works offline, for example when downloaded from Canvas.
+Each lesson pairs the derivations with figures computed live from the exact relations of the model it uses (potential flow in Chapters 3 and 4, a calorically perfect gas in Chapters 7–10, incompressible boundary layers in Chapters 17–19), and follows Kursat Kara’s lecture notes and J. D. Anderson, *Fundamentals of Aerodynamics*. Every lesson is a single self-contained page (fonts and equations embedded, no network requests), so it also works offline, for example when downloaded from Canvas.
 
 | Chapter | Lesson |
 |---|---|
@@ -16,6 +16,7 @@ Each lesson pairs the derivations with figures computed live from the exact rela
 | 8 | [Normal Shock Waves](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/normal-shock-waves.html): the speed of sound, total and sonic conditions, the characteristic Mach number, the normal-shock relations, entropy and total-pressure loss across a shock, and the Pitot tube in subsonic and supersonic flow |
 | 9 | [Oblique Shock and Expansion Waves](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/oblique-shock-expansion-waves.html): Mach waves, the θ–β–M relation, shock reflection and intersection, Prandtl–Meyer expansion and isentropic compression, and shock-expansion theory for flat-plate, wedge, and diamond airfoils |
 | 10 | [Nozzles, Diffusers, and Wind Tunnels](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/nozzles-diffusers-wind-tunnels.html): quasi-one-dimensional flow, the area–velocity and area–Mach relations, choked flow, converging-diverging nozzles with normal shocks inside or at the exit, rocket thrust, diffusers, and supersonic wind-tunnel start-up |
+| 17–19 | [Boundary Layers](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/boundary-layers.html): skin friction, the boundary-layer equations, displacement and momentum thickness, the Blasius solution, the momentum integral, transition and the turbulent flat plate, the law of the wall, pressure gradients and separation, and the drag of an airfoil against wind-tunnel data (Section 4.12) |
 
 The [calculators](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/#calculators) on the same site evaluate the isentropic, normal-shock and Prandtl–Meyer relations that Anderson tabulates in Appendices A–C, solve the oblique-shock θ–β–M relation that the textbook gives as a chart, solve the Taylor–Maccoll equation for the shock on a cone, and apply shock-expansion theory to supersonic airfoils: [isentropic flow](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/isentropic-flow.html), [normal shock](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/normal-shock.html), [oblique shock](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/oblique-shock.html), [conical shock](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/conical-shock.html), [Prandtl–Meyer expansion](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/prandtl-meyer-expansion.html), and [supersonic airfoils](https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/calculators/supersonic-airfoils.html). They replace the earlier Compressible Aerodynamics Calculator site, whose pages now forward here.
 
@@ -32,7 +33,7 @@ Students need only a web browser: no programming, installation, or account.
 - **Download** any page (in the browser, *Save Page As…*, or from `lessons/`, `calculators/` and `playgrounds/` in this repository). Each page is one HTML file with its fonts and equations embedded, so it works offline and can be uploaded as a file to a learning management system such as Canvas.
 - **Cite or archive a fixed version** by its Zenodo DOI (see *How to cite*).
 
-The lessons follow J. D. Anderson, *Fundamentals of Aerodynamics*, Chapters 3, 4 and 7–10, and keep its section numbering, so they can be used alongside that textbook. Chapters 7–10 also keep its example and equation numbers; Chapters 3 and 4 have their own examples and equation numbers. Each page states the models it uses (potential flow, calorically perfect gas, inviscid two-dimensional waves, conical flow, quasi-one-dimensional duct flow) and labels features that are drawn schematically.
+The lessons follow J. D. Anderson, *Fundamentals of Aerodynamics*, Chapters 3, 4, 7–10 and 17–19, and keep its section numbering, so they can be used alongside that textbook. Chapters 7–10 also keep its example and equation numbers; the lessons on Chapters 3, 4 and 17–19 have their own examples and equation numbers. Each page states the models it uses (potential flow, calorically perfect gas, inviscid two-dimensional waves, conical flow, quasi-one-dimensional duct flow, boundary-layer theory) and labels features that are drawn schematically.
 
 To change the content or add a chapter, fork the repository and follow *Building* below and [AGENTS.md](AGENTS.md).
 
@@ -52,7 +53,9 @@ src/shared/                    style.css, theme.js, lesson.js, helpers.js (contr
                                Rankine oval, cylinder with circulation), atmosphere.js (standard atmosphere, App. D),
                                kit.js (plot frames, known-quantity inversion, example tabs)
                                figures.js (playground figures, airfoils, panel method),
-                               layers.js (boundary layers), playground.js and .css (their
+                               boundary.js (boundary layers: similar solutions, flat plate,
+                               integral methods), layers.js (the bodies of the boundary-layer
+                               playgrounds), playground.js and .css (their
                                page), texmath.js (TeX to MathML in the browser)
 src/playgrounds/<slug>/        figure.js: one experiment
 src/lessons/<slug>/            body.html (the lesson text) and modules.js (its interactives)
@@ -86,6 +89,7 @@ Edit the files in `src/`, never the built pages, then run the build and commit b
   - the conical-shock solver against the tables of NASA SP-3004 (Sims, 1964) for a cone of 2.5° at M₁ = 2, 3 and 5, against eight cases solved separately with a different integrator (γ = 1.3 and 1.4), and by a mass balance between the shock and the surface for 432 solutions on both branches (γ = 1.1–1.67, M₁ = 1.05–50; residual below 3 × 10⁻⁴, relative);
   - the potential-flow functions of Chapter 3: velocities against the derivatives of φ and ψ, the half-body and the Rankine oval against closed forms, the lift and drag of the cylinder and the circulation around a curve by numerical integration, and the numbers quoted in the lesson;
   - the airfoil functions of Chapter 4: thin airfoil theory by numerical integration, the vortex panel method against the exact Joukowski solution and against the separate panel method of the playgrounds, and the numbers quoted in the lesson;
+  - the boundary-layer functions of Chapters 17–19: the Blasius and Falkner–Skan solutions against published values and the momentum integral, Thwaites’ method against closed forms, the airfoil drag against the wind-tunnel data shown in the lesson, and the numbers quoted in the lesson;
   - mass and momentum (Anderson Eq. 10.5) balances on the Chapter 10 nozzle solutions for four exit-area ratios and seven back pressures: mass-flow spread below 10⁻⁶ and momentum residual below 10⁻⁴, relative.
 - **`tools/check-playgrounds.js`**: draws every state that the tutorials and questions of the playgrounds show, and sweeps every slider, and fails on a coordinate that is not finite, a `NaN` in a text, or an explanation whose equation cannot be set; checks the numbers quoted in the nozzle, oblique-wave, shock-reflection, cone, airfoil and cylinder playgrounds against the values computed, and the potential flow builder against closed-form solutions.
 - **`tools/mach-stem.c`** and `tools/mach-stem-table.js`: not run by `npm run check`; they solve the Euler equations for the height of the Mach stem that the shock-reflection playground tabulates.

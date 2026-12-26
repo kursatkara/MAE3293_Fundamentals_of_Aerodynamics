@@ -1,0 +1,442 @@
+  <p class="lede">Potential flow gives the lift of an airfoil and no drag at all. What it leaves out is friction, and at high Reynolds number friction acts only in a thin layer next to the surface: the boundary layer. This lesson derives the equations of that layer, solves them exactly for the laminar flat plate, gives the results for a turbulent plate, and explains why the flow separates from a surface when the pressure rises. It ends with the drag of an airfoil, computed and compared with a wind-tunnel test. The flow is incompressible throughout, and every figure is computed live.</p>
+
+  <div class="lesson">
+    <nav class="toc" id="toc" aria-label="Lesson contents">
+      <span class="eyebrow">Contents</span>
+      <a href="#friction"><span class="n">15.2</span><span>Friction in a thin layer</span></a>
+      <a href="#properties"><span class="n">17.2</span><span>Boundary-layer properties</span></a>
+      <a href="#layer-equations"><span class="n">17.3</span><span>The boundary-layer equations</span></a>
+      <a href="#blasius"><span class="n">18.2</span><span>The Blasius solution</span></a>
+      <a href="#momentum"><span class="n">+</span><span>The momentum integral</span></a>
+      <a href="#turbulent"><span class="n">19.2</span><span>Transition and the turbulent plate</span></a>
+      <a href="#wall-law"><span class="n">+</span><span>The law of the wall</span></a>
+      <a href="#separation"><span class="n">4.12</span><span>Pressure gradient and separation</span></a>
+      <a href="#airfoil-drag"><span class="n">4.12</span><span>The drag of an airfoil</span></a>
+      <a href="#check"><span class="n">?</span><span>Check your understanding</span></a>
+      <a href="#equations"><span class="n">Σ</span><span>Key equations</span></a>
+    </nav>
+
+    <div class="content">
+
+<!-- ================= 15.2 FRICTION ================= -->
+      <section class="sec" id="friction" aria-labelledby="h-fr">
+        <div class="sechead"><p class="eyebrow">Sections 15.2 and 17.1</p><h2 id="h-fr">Friction in a thin layer</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>A fluid in contact with a wall moves with the wall. This is the <b>no-slip condition</b>. On a body at rest the velocity therefore rises from zero at the surface to the value of the outer flow. The slope of the velocity profile at the wall sets the <b>wall shear stress</b>:</p>
+            <div class="eq">\[ \tau_w=\mu\left(\frac{\partial u}{\partial y}\right)_{y=0} \tag{1} \]</div>
+            <p>Here x runs along the surface, y normal to it, u is the velocity along x, and μ is the viscosity. With u<sub>e</sub> the velocity at the edge of the layer, the local <b>skin-friction coefficient</b> and its average over a length L are</p>
+            <div class="eq">\[ c_f=\frac{\tau_w}{\frac12\rho u_e^2},\qquad C_f=\frac1L\int_0^Lc_f\,dx \tag{2} \]</div>
+          </div>
+          <div class="prose">
+            <div class="fig narrow"><svg id="bl_fig" viewBox="0 0 420 214" role="img" aria-label="Uniform flow reaches a flat plate. The velocity is zero at the wall and rises to the outer value across a layer that grows along the plate. Three velocity profiles are shown, computed from the Blasius solution."></svg></div>
+            <p>In 1904 Ludwig Prandtl divided the flow into two parts. In the thin <b>boundary layer</b> friction matters. Outside it the flow is inviscid, and Chapters 3 and 4 apply.</p>
+          </div>
+        </div>
+        <div class="cols2">
+          <div class="prose">
+            <p><b>How thin?</b> Friction spreads from the wall by diffusion. In a time t it reaches a distance of about √(νt), with the kinematic viscosity ν = μ/ρ. The fluid needs the time t = L/V<sub>∞</sub> to pass the body. Hence</p>
+            <div class="eq">\[ \frac\delta L\sim\frac1{\sqrt{Re_L}},\qquad Re_L=\frac{\rho_\infty V_\infty L}{\mu_\infty} \tag{3} \]</div>
+            <p>At Re<sub>L</sub> = 10<sup>6</sup> the layer is about a thousandth of the body length, times a factor of order one (5, as Section 18.2 will show).</p>
+          </div>
+          <div class="prose">
+            <p>Friction causes drag in two ways:</p>
+            <ul>
+              <li><b>Skin-friction drag</b>: the sum of τ<sub>w</sub> over the surface.</li>
+              <li><b>Pressure drag due to separation</b> (form drag): the layer changes the outer flow, so the pressures on the front and the rear no longer balance.</li>
+            </ul>
+            <div class="key"><b>Slender or blunt.</b> A streamlined body has mostly skin friction. A blunt body, such as a cylinder, has mostly pressure drag. The boundary layer decides both.</div>
+          </div>
+        </div>
+      </section>
+
+<!-- ================= 17.2 PROPERTIES ================= -->
+      <section class="sec" id="properties" aria-labelledby="h-pr">
+        <div class="sechead"><p class="eyebrow">Section 17.2</p><h2 id="h-pr">Boundary-layer properties</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>The velocity approaches u<sub>e</sub> gradually, so the edge of the layer is a convention: the <b>thickness</b> δ is the distance from the wall where u = 0.99u<sub>e</sub>. Two other thicknesses are defined by integrals and have a physical meaning.</p>
+            <p>The slow fluid near the wall carries less mass than the outer flow would. The missing mass flow equals that of a layer of outer flow of the <b>displacement thickness</b></p>
+            <div class="eq">\[ \delta^*=\int_0^\infty\left(1-\frac u{u_e}\right)dy \tag{4} \]</div>
+            <p>The streamlines outside are pushed away from the wall by δ*. For the outer flow the body looks thicker by this amount.</p>
+          </div>
+          <div class="prose">
+            <p>The fluid in the layer has also lost momentum. The lost momentum flow is ρu<sub>e</sub>²θ, with the <b>momentum thickness</b> θ. The ratio of the two is the <b>shape factor</b> H:</p>
+            <div class="eq">\[ \theta=\int_0^\infty\frac u{u_e}\left(1-\frac u{u_e}\right)dy,\qquad H=\frac{\delta^*}\theta \tag{5} \]</div>
+            <div class="key"><b>What they tell.</b> δ* is what the outer flow feels. θ is the drag that has accumulated so far. H describes the profile: about 2.6 for a laminar layer on a flat plate, about 1.3 to 1.4 for a turbulent one, and more when the layer is close to separation.</div>
+          </div>
+        </div>
+        <div class="lab" id="tk">
+          <div class="labhead"><span class="eyebrow">Interactive 1 · Two areas under one profile</span><span class="note" id="tk_short"></span></div>
+          <aside class="rail" aria-label="Velocity profile inputs">
+            <span class="lbl">Velocity profile</span>
+            <div class="presets" id="tk_kind" role="group" aria-label="Velocity profile" style="flex-direction:column"></div>
+            <div class="sep"></div>
+            <div id="tk_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+          </aside>
+          <div class="labmain">
+            <div class="fig"><svg id="tk_fig" viewBox="0 0 760 390" role="img" aria-label="Left: a velocity profile with its missing mass flow shaded, and a block of outer flow with the same area whose height is the displacement thickness. Right: the momentum integrand across the layer, whose area is the momentum thickness."></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--exp)"></i>Velocity profile</span><span><i class="sw" style="border-color:var(--comp)"></i>Missing mass flow, and δ* of the same area</span><span><i class="sw" style="border-color:var(--accent)"></i>Momentum integrand, area θ</span></div>
+            <div class="tiles" id="tk_tiles"></div>
+            <p class="note">Air at sea level, ρ = 1.225 kg/m³. For the parabola and the straight line, δ is the point where u = u<sub>e</sub>. For the others it is the 99% point.</p>
+          </div>
+        </div>
+
+        <h3>Worked example 1</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">The profile of a turbulent boundary layer is often approximated by a power law, u/u<sub>e</sub> = (y/δ)<sup>1/n</sup>. For n = <input type="number" id="e1_n" value="7" min="1" step="1" aria-label="Exponent n of the power law">, δ = <input type="number" id="e1_d" value="20" min="0.01" step="1" aria-label="Thickness in millimeters"> mm and u<sub>e</sub> = <input type="number" id="e1_V" value="20" min="0.1" step="5" aria-label="Edge velocity in m/s"> m/s in air at sea level (ρ = 1.225 kg/m³), find δ*, θ and H, and the mass flow and momentum flow that are missing per unit span.</p>
+          <div class="tblwrap"><table id="e1_tab"></table></div>
+          <p class="exnote">With s = y/δ the integrals are elementary: ∫s<sup>1/n</sup>ds = n/(n + 1) and ∫s<sup>2/n</sup>ds = n/(n + 2) from 0 to 1. The case n = 1 is a straight line, with H = 3.</p>
+        </div>
+      </section>
+
+<!-- ================= 17.3 EQUATIONS ================= -->
+      <section class="sec" id="layer-equations" aria-labelledby="h-le">
+        <div class="sechead"><p class="eyebrow">Sections 17.3 and 17.4</p><h2 id="h-le">The boundary-layer equations</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>Because the layer is thin, most terms of the Navier–Stokes equations are negligible inside it. For steady, two-dimensional, incompressible laminar flow, with v the velocity along y, what remains is</p>
+            <div class="eq">\[ \begin{aligned}\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}&=0\\u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}&=-\frac1\rho\frac{dp}{dx}+\nu\frac{\partial^2u}{\partial y^2}\end{aligned} \tag{6} \]</div>
+            <p>with u = v = 0 at the wall and u → u<sub>e</sub>(x) far from it. The momentum equation along y shrinks to</p>
+            <div class="eq">\[ \frac{\partial p}{\partial y}=0,\qquad-\frac{dp}{dx}=\rho u_e\frac{du_e}{dx} \tag{7} \]</div>
+          </div>
+          <div class="prose">
+            <div class="key"><b>The pressure passes through.</b> The pressure does not change across the layer. The outer, inviscid flow imposes it on the wall. This is why potential flow can predict the pressure on an airfoil although it ignores the layer.</div>
+            <p>The procedure follows from this. First compute the inviscid flow over the body, which gives u<sub>e</sub>(x). Then solve (6) from the leading edge or the stagnation point downstream. The equations are parabolic: the solution at x depends only on what lies upstream.</p>
+            <p>The approximation fails very close to a leading edge, where Re<sub>x</sub> is small, and behind a point of separation, where the layer is no longer thin.</p>
+          </div>
+        </div>
+        <div class="prose" style="max-width:none">
+          <details class="deriv"><summary>Derivation of (6) and (7) <span>(order of magnitude, three steps)</span></summary><div class="inner">
+            <div class="dstep"><span class="k">1</span><div><p>Lengths along x are of order L and lengths along y of order δ, with δ ≪ L. The velocity u is of order V<sub>∞</sub>. Continuity then gives the size of v:</p><div class="eq">\[ \frac{\partial v}{\partial y}=-\frac{\partial u}{\partial x}\quad\Rightarrow\quad\frac v\delta\sim\frac{V_\infty}L,\qquad v\sim V_\infty\frac\delta L \]</div></div></div>
+            <div class="dstep"><span class="k">2</span><div><p>In the x-momentum equation both inertia terms are of order V<sub>∞</sub>²/L. Of the two viscous terms, the one with ∂²u/∂x² is smaller by the factor (δ/L)² and drops out. The other must balance the inertia, which gives (3) again:</p><div class="eq">\[ \nu\frac{V_\infty}{\delta^2}\sim\frac{V_\infty^2}L\quad\Rightarrow\quad\frac\delta L\sim\frac1{\sqrt{Re_L}} \]</div></div></div>
+            <div class="dstep"><span class="k">3</span><div><p>In the y-momentum equation every term with v is smaller than its counterpart along x by the factor δ/L. So ∂p/∂y is of order ρV<sub>∞</sub>²δ/L², and the pressure changes across the layer by</p><div class="eq">\[ \Delta p\sim\rho V_\infty^2\left(\frac\delta L\right)^2 \]</div><p>This is negligible. At the edge of the layer the friction vanishes, and Bernoulli’s equation p + ½ρu<sub>e</sub>² = const gives dp/dx.</p></div></div>
+          </div></details>
+        </div>
+      </section>
+
+<!-- ================= 18.2 BLASIUS ================= -->
+      <section class="sec" id="blasius" aria-labelledby="h-bs">
+        <div class="sechead"><p class="eyebrow">Section 18.2</p><h2 id="h-bs">The laminar flat plate: the Blasius solution</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>On a flat plate at zero angle of attack u<sub>e</sub> = V<sub>∞</sub> and dp/dx = 0. The plate has no characteristic length, so the profiles at all x should be the same curve when y is measured in units of √(νx/V<sub>∞</sub>). H. Blasius (1908) used the <b>similarity variable</b></p>
+            <div class="eq">\[ \eta=y\sqrt{\frac{V_\infty}{\nu x}},\qquad\frac u{V_\infty}=f'(\eta) \tag{8} \]</div>
+            <p>The two partial differential equations (6) become one ordinary differential equation:</p>
+            <div class="eq">\[ \begin{gathered}2f'''+f\,f''=0\\f(0)=f'(0)=0,\qquad f'(\infty)=1\end{gathered} \tag{9} \]</div>
+            <p>It has no closed-form solution. The numerical one gives f″(0) = 0.332, and u = 0.99V<sub>∞</sub> at η = 4.9, usually rounded to 5.</p>
+          </div>
+          <div class="prose">
+            <p>With Re<sub>x</sub> = V<sub>∞</sub>x/ν, the results are</p>
+            <div class="eq">\[ \delta=\frac{5.0\,x}{\sqrt{Re_x}},\quad\delta^*=\frac{1.72\,x}{\sqrt{Re_x}},\quad\theta=\frac{0.664\,x}{\sqrt{Re_x}} \tag{10} \]</div>
+            <div class="eq">\[ c_f=\frac{0.664}{\sqrt{Re_x}},\qquad C_f=\frac{1.328}{\sqrt{Re_L}} \tag{11} \]</div>
+            <p>The thickness grows as √x, and the friction falls as 1/√x. The average C<sub>f</sub> is twice the local value at the end of the plate. The shape factor is H = 2.59 everywhere.</p>
+            <div class="key"><b>Drag and speed.</b> The friction drag of a laminar plate grows as V<sub>∞</sub><sup>3/2</sup>, not as V<sub>∞</sub>², because C<sub>f</sub> falls as the speed rises.</div>
+          </div>
+        </div>
+        <div class="prose" style="max-width:none">
+          <details class="deriv"><summary>Derivation of (9) and (11) <span>(four steps)</span></summary><div class="inner">
+            <div class="dstep"><span class="k">1</span><div><p>A stream function satisfies continuity. Choose</p><div class="eq">\[ \psi=\sqrt{\nu xV_\infty}\,f(\eta) \]</div><div class="eq">\[ u=\frac{\partial\psi}{\partial y}=V_\infty f',\qquad v=-\frac{\partial\psi}{\partial x}=\frac12\sqrt{\frac{\nu V_\infty}x}\,(\eta f'-f) \]</div></div></div>
+            <div class="dstep"><span class="k">2</span><div><p>The derivatives of u, with ∂η/∂x = −η/(2x):</p><div class="eq">\[ \frac{\partial u}{\partial x}=-\frac{V_\infty\eta}{2x}f'',\qquad\frac{\partial u}{\partial y}=V_\infty\sqrt{\frac{V_\infty}{\nu x}}f'',\qquad\frac{\partial^2u}{\partial y^2}=\frac{V_\infty^2}{\nu x}f''' \]</div></div></div>
+            <div class="dstep"><span class="k">3</span><div><p>Insert these in (6) with dp/dx = 0. The terms with ηf′f″ cancel, x drops out, and (9) remains:</p><div class="eq">\[ -\frac{V_\infty^2}{2x}\eta f'f''+\frac{V_\infty^2}{2x}(\eta f'-f)f''=\frac{V_\infty^2}xf'''\quad\Rightarrow\quad2f'''+ff''=0 \]</div></div></div>
+            <div class="dstep"><span class="k">4</span><div><p>The wall shear stress and its average:</p><div class="eq">\[ \tau_w=\mu V_\infty\sqrt{\frac{V_\infty}{\nu x}}f''(0)\quad\Rightarrow\quad c_f=\frac{2f''(0)}{\sqrt{Re_x}}=\frac{0.664}{\sqrt{Re_x}} \]</div><div class="eq">\[ C_f=\frac1L\int_0^L0.664\sqrt{\frac\nu{V_\infty x}}\,dx=\frac{2(0.664)}{\sqrt{Re_L}}=\frac{1.328}{\sqrt{Re_L}} \]</div></div></div>
+          </div></details>
+        </div>
+
+        <div class="lab" id="sh">
+          <div class="labhead"><span class="eyebrow">Interactive 2 · Solve the Blasius equation by shooting</span><span class="note" id="sh_short"></span></div>
+          <aside class="rail" aria-label="Shooting method inputs">
+            <div id="sh_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+            <p class="note">Two conditions are given at the wall and one far away. Guess the missing wall value f″(0), integrate outward, and see where f′ ends. It has to end at 1.</p>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="sh_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div class="fig"><svg id="sh_fig" viewBox="0 0 760 400" role="img" aria-label="Left: the velocity profile obtained from the guess, beside the correct Blasius profile. Right: the value that f prime reaches far from the wall against the guess, with the correct guess of 0.332 where it equals one."></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--accent)"></i>Your guess</span><span><i class="sw" style="border-color:var(--mach);border-top-style:dashed"></i>Blasius profile, f″(0) = 0.332</span></div>
+            <div class="tiles" id="sh_tiles"></div>
+            <details class="deriv"><summary>One wrong guess is enough <span>(a property of this equation)</span></summary><div class="inner"><p>If f(η) satisfies (9) at the wall and in the flow, so does F(η) = a f(aη) for any constant a. Then F′(∞) = a² f′(∞) and F″(0) = a³ f″(0). A run with the guess s that ends at f′(∞) = U gives the correct value with a² = 1/U:</p><div class="eq">\[ f''(0)=s\,U^{-3/2} \]</div><p>The guess s = 0.2 ends at U = 0.7132, and 0.2/0.7132<sup>3/2</sup> = 0.332. For flows with a pressure gradient this shortcut does not exist, and the guess must be improved step by step.</p></div></details>
+          </div>
+        </div>
+
+        <h3>Worked example 2</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">A thin flat plate, <input type="number" id="e2_L" value="0.4" min="0.001" step="0.1" aria-label="Length of the plate in meters"> m long in the flow direction and <input type="number" id="e2_b" value="1" min="0.01" step="0.1" aria-label="Span of the plate in meters"> m wide, is held parallel to an air stream of <input type="number" id="e2_V" value="12" min="0.1" step="1" aria-label="Freestream velocity in m/s"> m/s at sea level (ρ<sub>∞</sub> = 1.225 kg/m³, μ<sub>∞</sub> = 1.789 × 10<sup>−5</sup> kg/(m·s)). Assume laminar flow. Find the thickness of the layer and the wall shear stress at the trailing edge, and the drag of the plate, both sides included.</p>
+          <div class="tblwrap"><table id="e2_tab"></table></div>
+          <p class="exnote" id="e2_note"></p>
+        </div>
+      </section>
+
+<!-- ================= MOMENTUM INTEGRAL ================= -->
+      <section class="sec" id="momentum" aria-labelledby="h-mo">
+        <div class="sechead"><p class="eyebrow">Supplement · T. von Kármán, 1921</p><h2 id="h-mo">The momentum integral equation</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>Integrate the momentum equation (6) across the layer. The details of the profile disappear, and a balance for θ remains. This is the <b>momentum integral equation</b>:</p>
+            <div class="eq">\[ \frac{d\theta}{dx}+(2+H)\frac\theta{u_e}\frac{du_e}{dx}=\frac{c_f}2 \tag{12} \]</div>
+            <p>No assumption about the shear stress inside the layer was needed, so it holds for laminar <b>and</b> for turbulent layers.</p>
+            <p>On a flat plate du<sub>e</sub>/dx = 0. The friction is then the growth of θ, and the friction drag per unit span of one side up to the point L is the momentum missing there:</p>
+            <div class="eq">\[ c_f=2\frac{d\theta}{dx},\qquad D'_f=\rho_\infty V_\infty^2\,\theta(L),\qquad C_f=\frac{2\theta(L)}L \tag{13} \]</div>
+          </div>
+          <div class="prose">
+            <p><b>An approximate solution without a differential equation for u.</b> Assume a plausible profile u/u<sub>e</sub> = g(y/δ). It fixes the ratio θ/δ = β and the slope at the wall, τ<sub>w</sub> = μ u<sub>e</sub> g′(0)/δ. On a flat plate (13) becomes</p>
+            <div class="eq">\[ \beta\frac{d\delta}{dx}=\frac{\nu\,g'(0)}{V_\infty\delta}\quad\Rightarrow\quad\frac\delta x=\sqrt{\frac{2g'(0)}{\beta\,Re_x}} \]</div>
+            <div class="key"><b>Why it works.</b> θ and δ* are integrals, and an integral forgives small errors of the profile. Even a parabola gives the friction within 10%. Practical boundary-layer methods for airfoils are built on (12).</div>
+          </div>
+        </div>
+        <div class="prose" style="max-width:none">
+          <details class="deriv"><summary>Derivation of (12) <span>(three steps)</span></summary><div class="inner">
+            <div class="dstep"><span class="k">1</span><div><p>Write the pressure term with (7), and use continuity, multiplied by u<sub>e</sub> − u, to rearrange (6):</p><div class="eq">\[ -\nu\frac{\partial^2u}{\partial y^2}=\frac\partial{\partial x}\bigl[u(u_e-u)\bigr]+\frac\partial{\partial y}\bigl[v(u_e-u)\bigr]+(u_e-u)\frac{du_e}{dx} \]</div></div></div>
+            <div class="dstep"><span class="k">2</span><div><p>Integrate over y from the wall to the outer flow. The term with v is zero at both ends, and the left side is ν(∂u/∂y)<sub>w</sub> = τ<sub>w</sub>/ρ:</p><div class="eq">\[ \frac{\tau_w}\rho=\frac d{dx}\int_0^\infty u(u_e-u)\,dy+\frac{du_e}{dx}\int_0^\infty(u_e-u)\,dy \]</div></div></div>
+            <div class="dstep"><span class="k">3</span><div><p>By (4) and (5) the integrals are u<sub>e</sub>²θ and u<sub>e</sub>δ*. Divide by u<sub>e</sub>² and set δ* = Hθ:</p><div class="eq">\[ \frac{c_f}2=\frac1{u_e^2}\frac{d(u_e^2\theta)}{dx}+\frac{H\theta}{u_e}\frac{du_e}{dx}=\frac{d\theta}{dx}+(2+H)\frac\theta{u_e}\frac{du_e}{dx} \]</div></div></div>
+          </div></details>
+        </div>
+
+        <h3>Worked example 3</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">Assume the parabolic profile u/V<sub>∞</sub> = 2s − s², with s = y/δ, for the laminar layer on a flat plate. Find δ, δ*, θ and c<sub>f</sub>, and compare them with the Blasius solution. How do other simple profiles do?</p>
+          <p>The wall slope is g′(0) = 2, and θ/δ and δ*/δ follow from (4) and (5):</p>
+          <div class="eq">\[ \begin{gathered}\beta=\int_0^1(2s-s^2)(1-2s+s^2)\,ds=\frac2{15},\qquad\frac{\delta^*}\delta=\int_0^1(1-2s+s^2)\,ds=\frac13\\\frac\delta x\sqrt{Re_x}=\sqrt{\frac{2(2)}{2/15}}=\sqrt{30}=5.48,\qquad c_f\sqrt{Re_x}=\frac{2g'(0)}{5.48}=0.730\end{gathered} \]</div>
+          <div class="tblwrap"><table id="e3_tab"></table></div>
+          <p class="exnote">Each row is computed from the profile. The error is that of c<sub>f</sub> against Blasius. All the assumed profiles have the right form, with a friction that falls as 1/√Re<sub>x</sub>; only the constant differs.</p>
+        </div>
+      </section>
+
+<!-- ================= 19.2 TURBULENT ================= -->
+      <section class="sec" id="turbulent" aria-labelledby="h-tu">
+        <div class="sechead"><p class="eyebrow">Sections 4.12 and 19.2</p><h2 id="h-tu">Transition and the turbulent flat plate</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>A laminar layer does not stay laminar. Beyond a certain Reynolds number small disturbances grow in it, first as regular waves, then as irregular motion in three dimensions. This is <b>transition</b>. It takes place over a certain length, and for estimates it is placed at one point with the <b>critical Reynolds number</b></p>
+            <div class="eq">\[ Re_{x,cr}=\frac{\rho_\infty V_\infty x_{cr}}{\mu_\infty}\approx5\times10^5 \]</div>
+            <p>This number is not a constant of nature. Roughness, noise, turbulence in the stream and a rising pressure bring transition forward. A smooth surface, a quiet stream and a falling pressure delay it. On a flat plate in a wind tunnel of very low turbulence Schubauer and Skramstad (1947) kept the layer laminar to almost 3 × 10<sup>6</sup>.</p>
+          </div>
+          <div class="prose">
+            <p>In a <b>turbulent boundary layer</b> eddies carry fast fluid toward the wall and slow fluid away from it. The profile is therefore fuller, the slope at the wall steeper and the friction higher. The layer also grows faster. There is no exact solution. For a smooth plate, turbulent from its leading edge, experiments give</p>
+            <div class="eq">\[ \delta=\frac{0.37\,x}{Re_x^{1/5}},\qquad C_f=\frac{0.074}{Re_L^{1/5}},\qquad c_f=\frac{0.0592}{Re_x^{1/5}} \tag{14} \]</div>
+            <p>for Reynolds numbers between about 5 × 10<sup>5</sup> and 10<sup>7</sup>. A simple approximation of the profile is</p>
+            <div class="eq">\[ \frac u{u_e}=\left(\frac y\delta\right)^{1/7} \tag{15} \]</div>
+          </div>
+        </div>
+        <div class="cols2">
+          <div class="prose">
+            <p><b>A plate with transition.</b> The front part, up to x<sub>cr</sub>, is laminar. Take the turbulent friction of the whole plate, remove that of the front part and add the laminar friction there:</p>
+            <div class="eq">\[ C_f=\frac{0.074}{Re_L^{1/5}}-\frac{Re_{x,cr}}{Re_L}\left(\frac{0.074}{Re_{x,cr}^{1/5}}-\frac{1.328}{Re_{x,cr}^{1/2}}\right) \tag{16} \]</div>
+            <p>With Re<sub>x,cr</sub> = 5 × 10<sup>5</sup> the second term is 1743/Re<sub>L</sub>.</p>
+          </div>
+          <div class="prose">
+            <div class="key"><b>Laminar means low drag.</b> At Re = 5 × 10<sup>5</sup> the turbulent C<sub>f</sub> is 2.9 times the laminar one, and at Re = 10<sup>7</sup> it would be 7 times. This is the reason for airfoils shaped to keep the layer laminar as long as possible.</div>
+            <p>At higher Reynolds numbers the fifth-root formula falls below the measurements. A formula of H. Schlichting is good to about 10<sup>9</sup>: C<sub>f</sub> = 0.455/(log<sub>10</sub> Re<sub>L</sub>)<sup>2.58</sup>.</p>
+          </div>
+        </div>
+        <div class="prose" style="max-width:none">
+          <details class="deriv"><summary>Where the fifth root comes from <span>(two steps, with the momentum integral)</span></summary><div class="inner">
+            <div class="dstep"><span class="k">1</span><div><p>The slope of (15) at the wall is infinite, so τ<sub>w</sub> has to come from elsewhere. Measurements in smooth pipes, carried over to the plate, give</p><div class="eq">\[ \tau_w=0.0225\,\rho V_\infty^2\left(\frac\nu{V_\infty\delta}\right)^{1/4} \]</div></div></div>
+            <div class="dstep"><span class="k">2</span><div><p>For (15), θ = 7δ/72 (Example 1). Insert both in (13), separate the variables, and integrate from δ = 0 at x = 0:</p><div class="eq">\[ \frac7{72}\frac{d\delta}{dx}=0.0225\left(\frac\nu{V_\infty\delta}\right)^{1/4}\quad\Rightarrow\quad\delta=\frac{0.37\,x}{Re_x^{1/5}} \]</div><p>The average friction is C<sub>f</sub> = 2θ(L)/L = 0.072/Re<sub>L</sub><sup>1/5</sup>. The constant 0.074 in (14) is adjusted to measured drag.</p></div></div>
+          </div></details>
+        </div>
+
+        <div class="lab" id="fp">
+          <div class="labhead"><span class="eyebrow">Interactive 3 · Flat plate with transition</span><span class="note" id="fp_short"></span></div>
+          <aside class="rail" aria-label="Flat plate inputs">
+            <div id="fp_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="fp_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div class="fig"><svg id="fp_fig" viewBox="0 0 760 548" role="img" aria-label="Boundary layer along a flat plate, laminar and then turbulent, with its height enlarged; the average friction coefficient against the Reynolds number for a laminar, a turbulent and a mixed plate; and the laminar and turbulent velocity profiles at the chosen station"></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--exp)"></i>Laminar (Blasius)</span><span><i class="sw" style="border-color:var(--turbulent-ink)"></i>Turbulent, (14) and (15)</span><span><i class="sw" style="border-color:var(--ink)"></i>This plate, (16), and the station</span></div>
+            <div class="tiles" id="fp_tiles"></div>
+            <p class="note">Air at sea level. Like (16), the figure treats the turbulent part as if it had been turbulent from the leading edge, so δ jumps at x<sub>cr</sub>. In a real flow θ is continuous there, and transition takes a certain length. Drag the station along the plate.</p>
+          </div>
+        </div>
+        <p class="note">More to try: in the <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/boundary-layer.html">Boundary Layer playground</a> a trip wire can be moved along a plate, an airfoil or a cylinder.</p>
+
+        <h3>Worked example 4</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">A wing panel with a chord of <input type="number" id="e4_c" value="1.5" min="0.01" step="0.1" aria-label="Chord in meters"> m is treated as a flat plate at zero angle of attack, in air at sea level at <input type="number" id="e4_V" value="50" min="0.1" step="5" aria-label="Freestream velocity in m/s"> m/s. Find the friction drag per unit span, both sides included, if the flow is (a) laminar, (b) turbulent all along the chord, (c) laminar up to Re<sub>x,cr</sub> = <input type="number" id="e4_r" value="500000" min="10000" step="100000" style="width:104px" aria-label="Critical Reynolds number"> and turbulent behind it.</p>
+          <div class="tblwrap"><table id="e4_tab"></table></div>
+          <p class="exnote">The last row avoids the assumption behind (16). It continues the turbulent layer from the θ that the laminar layer has at x<sub>cr</sub>. For the original values it is about 5% higher, which is typical of the uncertainty of such an estimate.</p>
+        </div>
+      </section>
+
+<!-- ================= LAW OF THE WALL ================= -->
+      <section class="sec" id="wall-law" aria-labelledby="h-wl">
+        <div class="sechead"><p class="eyebrow">Supplement</p><h2 id="h-wl">The law of the wall</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>Close to the wall a turbulent layer does not know how thick it is or how the outer flow behaves. Only τ<sub>w</sub>, ρ and ν count. They form a velocity, the <b>friction velocity</b> u<sub>τ</sub>, and a length, ν/u<sub>τ</sub>:</p>
+            <div class="eq">\[ u_\tau=\sqrt{\frac{\tau_w}\rho},\qquad u^+=\frac u{u_\tau},\qquad y^+=\frac{u_\tau y}\nu \tag{17} \]</div>
+            <p>In these units the profiles of all smooth-wall layers collapse near the wall:</p>
+            <div class="eq">\[ \begin{aligned}u^+&=y^+&&y^+\lesssim5\\u^+&=\frac1\kappa\ln y^++B&&y^+\gtrsim30\end{aligned} \tag{18} \]</div>
+            <p>with κ ≈ 0.41 and B ≈ 5.0. The first is the <b>viscous sublayer</b>, where eddies are damped by the wall and friction acts as in laminar flow. The second is the <b>logarithmic layer</b>. It ends at about 0.1 to 0.2 of the thickness δ.</p>
+          </div>
+          <div class="prose">
+            <div class="fig narrow"><svg id="lw_fig" viewBox="0 0 420 300" role="img" aria-label="Velocity in wall units against distance from the wall in wall units on a logarithmic axis. The curve follows u plus equals y plus below about 5 and a straight line, the logarithmic law, above about 30."></svg></div>
+            <p class="note">Solid: Spalding’s formula, one curve for the sublayer, the logarithmic layer and the region between. Dashed: the two laws (18).</p>
+            <div class="key"><b>Why it matters for simulation.</b> A computation that resolves the wall needs its first cell at y⁺ ≈ 1. On an airplane this is of the order of ten micrometers or less. The alternative is to start in the logarithmic layer and use (18) as a wall model.</div>
+          </div>
+        </div>
+        <h3>Worked example 5</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">On the turbulent plate of Example 4(b), at <input type="number" id="e5_V" value="50" min="0.1" step="5" aria-label="Freestream velocity in m/s"> m/s, find the friction velocity at x = <input type="number" id="e5_x" value="1" min="0.01" step="0.1" aria-label="Distance from the leading edge in meters"> m, the thickness of the viscous sublayer (y⁺ = 5), and the height above the wall where y⁺ = <input type="number" id="e5_y" value="1" min="0.01" step="1" aria-label="Target value of y plus">. Compare them with δ.</p>
+          <div class="tblwrap"><table id="e5_tab"></table></div>
+          <p class="exnote" id="e5_note"></p>
+        </div>
+      </section>
+
+<!-- ================= SEPARATION ================= -->
+      <section class="sec" id="separation" aria-labelledby="h-se">
+        <div class="sechead"><p class="eyebrow">Sections 4.12, 15.2 and 18.6</p><h2 id="h-se">Pressure gradient and separation</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>On a curved body u<sub>e</sub> varies. Where the outer flow speeds up, the pressure falls along the surface: a <b>favorable pressure gradient</b>. Where it slows down, the pressure rises: an <b>adverse pressure gradient</b>. At the wall u = v = 0, and (6) becomes</p>
+            <div class="eq">\[ \mu\left(\frac{\partial^2u}{\partial y^2}\right)_w=\frac{dp}{dx} \tag{19} \]</div>
+            <p>The pressure gradient sets the curvature of the profile at the wall. If the pressure rises, the profile starts with positive curvature and must have an inflection point farther out. The slope at the wall gets smaller along the way. Where it reaches zero,</p>
+            <div class="eq">\[ \tau_w=0:\quad\textbf{separation} \]</div>
+            <p>Behind that point the fluid near the wall flows backward, and the layer leaves the surface.</p>
+          </div>
+          <div class="prose">
+            <div class="fig narrow"><svg id="sp_fig" viewBox="0 0 420 236" role="img" aria-label="Four velocity profiles along a surface with rising pressure: a full profile, a profile with an inflection point, the separation profile with zero slope at the wall, and a profile with reversed flow at the wall under a separated layer."></svg></div>
+            <div class="key"><b>Why the wall gives up first.</b> The same pressure rise acts on all fluid in the layer. In the outer flow Bernoulli’s equation converts speed into pressure. The fluid near the wall has too little speed to convert, and it stops.</div>
+            <p>A turbulent layer brings new momentum to the wall all the time. It can bear a much larger pressure rise than a laminar one before it separates.</p>
+          </div>
+        </div>
+        <div class="cols2">
+          <div class="prose">
+            <p><b>Exact solutions with a pressure gradient.</b> For an outer flow u<sub>e</sub> = Cx<sup>m</sup> the profiles are again similar. With η = y√(u<sub>e</sub>/(νx)), equations (6) become the equation of V. M. Falkner and S. W. Skan (1931):</p>
+            <div class="eq">\[ \begin{gathered}f'''+\frac{m+1}2ff''+m\left(1-f'^2\right)=0\\f(0)=f'(0)=0,\qquad f'(\infty)=1\end{gathered} \tag{20} \]</div>
+          </div>
+          <div class="prose">
+            <p>For m &gt; 0 this is the flow over a wedge of half-angle πm/(m + 1). m = 0 is the flat plate, and m = 1 the flow toward a wall at right angles: the stagnation point of any blunt nose. For m &lt; 0 the outer flow slows down. At m = −0.0904 the friction is zero for every x. A laminar layer survives only a very weak deceleration.</p>
+          </div>
+        </div>
+
+        <div class="lab" id="fs">
+          <div class="labhead"><span class="eyebrow">Interactive 4 · Laminar layers with a pressure gradient</span><span class="note" id="fs_short"></span></div>
+          <aside class="rail" aria-label="Falkner-Skan inputs">
+            <div id="fs_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="fs_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div class="fig"><svg id="fs_fig" viewBox="0 0 760 424" role="img" aria-label="Velocity profile of the Falkner-Skan solution for the chosen exponent beside the flat-plate profile, the shape of the body, and the wall friction and shape factor against the exponent, with zero friction at m equal to minus 0.0904"></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--accent)"></i>Profile and values for this m</span><span><i class="sw" style="border-color:var(--mach);border-top-style:dashed"></i>Flat plate</span><span><i class="sw" style="border-color:var(--exp)"></i>c<sub>f</sub>√Re<sub>x</sub></span><span><i class="sw" style="border-color:var(--comp)"></i>H</span></div>
+            <div class="tiles" id="fs_tiles"></div>
+          </div>
+        </div>
+
+        <div class="cols2">
+          <div class="prose">
+            <p><b>Any outer flow: Thwaites’ method.</b> B. Thwaites (1949) found that for laminar layers of all kinds the momentum integral (12) can be reduced to a single integral of u<sub>e</sub>(x):</p>
+            <div class="eq">\[ \theta^2=\frac{0.45\,\nu}{u_e^6}\int_0^xu_e^5\,dx \tag{21} \]</div>
+            <div class="eq">\[ \lambda=\frac{\theta^2}\nu\frac{du_e}{dx},\qquad\text{separation at }\lambda\approx-0.09 \tag{22} \]</div>
+            <p>If the layer starts at a stagnation point, x is measured from there along the surface. On a flat plate (21) gives θ = 0.671x/√Re<sub>x</sub>, 1% above Blasius.</p>
+          </div>
+          <div class="prose">
+            <p><b>The circular cylinder.</b> With the potential flow of Chapter 3, u<sub>e</sub> = 2V<sub>∞</sub> sin φ, where φ is the angle from the front, Thwaites’ method puts laminar separation at φ = 103°. A numerical solution of (6) gives 104.5°. In experiments the laminar layer separates near 80°.</p>
+            <p>The method is not at fault, but its input is. The wide wake behind the cylinder changes the outer flow, and the real pressure starts to rise already before the top. With separation, the layer and the outer flow have to be computed together.</p>
+            <p>When the layer becomes turbulent before it separates, it stays attached longer, the wake becomes narrower, and c<sub>d</sub> drops from about 1.2 to 0.3: the <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/potential-flow-lifting-cylinder.html#real">drag crisis</a>. The dimples of a golf ball make the layer turbulent for this purpose. The friction rises, but the pressure drag falls by much more.</p>
+          </div>
+        </div>
+
+        <h3>Worked example 6</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">Outside the laminar boundary layer on a wall the air slows down linearly, u<sub>e</sub> = U(1 − x/L), with U = <input type="number" id="e6_U" value="15" min="0.1" step="1" aria-label="Initial velocity in m/s"> m/s and L = <input type="number" id="e6_L" value="2" min="0.01" step="0.1" aria-label="Length L in meters"> m. Where does the layer separate, how much has the outer flow slowed down there, and what is θ at that point? Use ν = 1.46 × 10<sup>−5</sup> m²/s.</p>
+          <p>The integral in (21) is elementary, and with du<sub>e</sub>/dx = −U/L:</p>
+          <div class="eq">\[ \theta^2=\frac{0.075\,\nu L}U\left[\left(1-\frac xL\right)^{-6}-1\right],\qquad\lambda=-0.075\left[\left(1-\frac xL\right)^{-6}-1\right] \]</div>
+          <div class="tblwrap"><table id="e6_tab"></table></div>
+          <p class="exnote">U and ν have dropped out of λ: the place of laminar separation does not depend on the Reynolds number, only on the shape of u<sub>e</sub>(x). A numerical solution of (6) gives x/L = 0.120 for this flow, first treated by L. Howarth (1938). Thwaites’ simple formula is within 3%. A loss of about 12% of the speed is all that a laminar layer bears here.</p>
+        </div>
+      </section>
+
+<!-- ================= AIRFOIL DRAG ================= -->
+      <section class="sec" id="airfoil-drag" aria-labelledby="h-ad">
+        <div class="sechead"><p class="eyebrow">Section 4.12</p><h2 id="h-ad">Viscous flow: the drag of an airfoil</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>In two-dimensional, low-speed flow the drag of an airfoil is entirely due to the boundary layer. It is called <b>profile drag</b>, and it has the two parts of Section 15.2:</p>
+            <div class="eq">\[ c_d=c_{d,f}+c_{d,p} \]</div>
+            <p><b>First estimate.</b> A thin airfoil at a small angle of attack is almost a flat plate. Its friction drag is that of the two sides, c<sub>d,f</sub> ≈ 2C<sub>f</sub>. This estimate leaves out that the air moves faster than V<sub>∞</sub> over most of the surface, and it leaves out the pressure drag.</p>
+          </div>
+          <div class="prose">
+            <p><b>Better.</b> Compute u<sub>e</sub> along both sides with the <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/incompressible-flow-over-airfoils.html#panel">panel method</a> and follow each layer from the stagnation point to the trailing edge with an integral method. The momentum missing in the wake is the drag. H. B. Squire and A. D. Young (1937) related it to the values at the trailing edge (te):</p>
+            <div class="eq">\[ c_d=\sum_{\text{upper, lower}}\frac{2\,\theta_{te}}c\left(\frac{u_{e,te}}{V_\infty}\right)^{(H_{te}+5)/2} \tag{23} \]</div>
+            <div class="key"><b>Stall.</b> When the turbulent layer on the upper side separates far ahead of the trailing edge, the lift drops and the pressure drag rises steeply. A calculation in one pass, from the inviscid flow to the layer, can warn of this but not predict the forces.</div>
+          </div>
+        </div>
+
+        <div class="lab" id="ad">
+          <div class="labhead"><span class="eyebrow">Interactive 5 · Boundary layer and drag of an airfoil</span><span class="note" id="ad_short"></span></div>
+          <aside class="rail" aria-label="Airfoil drag inputs">
+            <div id="ad_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="ad_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div class="fig"><svg id="ad_fig" viewBox="0 0 760 556" role="img" aria-label="Symmetric airfoil with the boundary layers on both sides, laminar and then turbulent, drawn thicker than they are; the wall shear stress along the chord on both sides; and the drag coefficient against the Reynolds number between the flat-plate values for laminar and turbulent flow"></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--exp)"></i>Laminar</span><span><i class="sw" style="border-color:var(--turbulent-ink)"></i>Turbulent</span><span><i class="sw" style="border-color:var(--ink)"></i>c<sub>d</sub> of this airfoil</span><span>Shear stress: thick, upper side; thin, lower side</span></div>
+            <div class="tiles" id="ad_tiles"></div>
+            <p class="note">Outer flow from the vortex panel method of Chapter 4 with 140 panels. Laminar part: Thwaites. Transition: at the trip, by Michel’s criterion, or right behind a laminar separation if the Reynolds number is high enough for the layer to reattach. Turbulent part: Head’s entrainment method, with separation at H = 2.4. The layer does not act back on the outer flow. The calculation ends at x/c = 0.975, where (23) is applied. Circle: C. L. Ladson, NASA TM 4074 (1988), NACA 0012 at Re = 6 × 10<sup>6</sup> with transition fixed near the nose (120 grit), the measurement closest to this α.</p>
+          </div>
+        </div>
+        <div class="cols2">
+          <div class="prose">
+            <p><b>How good is it?</b> For the NACA 0012 at Re = 6 × 10<sup>6</sup>, with the layer made turbulent at 5% of the chord, the calculation can be compared with the test of Chapter 4:</p>
+            <div class="tblwrap"><table id="cmp_tab"></table></div>
+          </div>
+          <div class="prose">
+            <p>The agreement is within a few percent as long as the flow is attached. At α = 0 about five sixths of the drag is skin friction. As α rises, the friction hardly changes and the pressure drag grows.</p>
+            <p>Without the trip a good part of the surface stays laminar, and at α = 0 the computed drag is about a quarter lower. On a real wing dirt, insects and joints often act as a trip.</p>
+          </div>
+        </div>
+
+        <h3>Worked example 7</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">The airfoil of Example 1 in the <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/incompressible-flow-over-airfoils.html#characteristics">Chapter 4 lesson</a> has a chord of <input type="number" id="e7_c" value="1.5" min="0.01" step="0.1" aria-label="Chord in meters"> m, flies at <input type="number" id="e7_V" value="60" min="0.1" step="5" aria-label="Freestream velocity in m/s"> m/s at sea level and has c<sub>l</sub> = <input type="number" id="e7_l" value="0.65" step="0.05" aria-label="Lift coefficient">. Estimate its drag per unit span from the flat plate, turbulent from the leading edge, and compare the estimate with c<sub>d</sub> = <input type="number" id="e7_d" value="0.0084" min="0.0001" step="0.0001" aria-label="Measured drag coefficient">, measured for the NACA 0012 at this lift and nearly this Reynolds number. What are the lift-to-drag ratio and the power needed per meter of span?</p>
+          <div class="tblwrap"><table id="e7_tab"></table></div>
+          <p class="exnote">The flat plate accounts for about three quarters of the measured drag. The lift-to-drag ratio is that of the airfoil alone. A finite wing also has induced drag, the subject of Chapter 5.</p>
+        </div>
+      </section>
+
+<!-- ================= QUIZ ================= -->
+      <section class="sec" id="check" aria-labelledby="h-q">
+        <div class="sechead"><p class="eyebrow">Self-check</p><h2 id="h-q">Check your understanding</h2></div>
+        <p class="lede" style="font-size:15.5px">Pick an answer to see whether it is right and why. <span class="score" id="q_score"></span></p>
+        <div class="quiz" id="quiz"></div>
+      </section>
+
+<!-- ================= KEY EQUATIONS ================= -->
+      <section class="sec" id="equations" aria-labelledby="h-eqs">
+        <div class="sechead"><p class="eyebrow">Summary</p><h2 id="h-eqs">Key equations</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <h3>Definitions</h3>
+            <div class="eq">\[ \tau_w=\mu\left(\frac{\partial u}{\partial y}\right)_w,\qquad c_f=\frac{\tau_w}{\frac12\rho u_e^2} \]</div>
+            <div class="eq">\[ \delta^*=\int_0^\infty\left(1-\frac u{u_e}\right)dy \]</div>
+            <div class="eq">\[ \theta=\int_0^\infty\frac u{u_e}\left(1-\frac u{u_e}\right)dy,\qquad H=\frac{\delta^*}\theta \]</div>
+            <h3>Laminar flat plate</h3>
+            <div class="eq">\[ \delta=\frac{5.0\,x}{\sqrt{Re_x}},\qquad c_f=\frac{0.664}{\sqrt{Re_x}},\qquad C_f=\frac{1.328}{\sqrt{Re_L}} \]</div>
+            <h3>Turbulent flat plate</h3>
+            <div class="eq">\[ \delta=\frac{0.37\,x}{Re_x^{1/5}},\qquad c_f=\frac{0.0592}{Re_x^{1/5}},\qquad C_f=\frac{0.074}{Re_L^{1/5}} \]</div>
+          </div>
+          <div class="prose">
+            <h3>Momentum integral</h3>
+            <div class="eq">\[ \frac{d\theta}{dx}+(2+H)\frac\theta{u_e}\frac{du_e}{dx}=\frac{c_f}2 \]</div>
+            <h3>Pressure gradient</h3>
+            <div class="eq">\[ \frac{\partial p}{\partial y}=0,\qquad\frac{dp}{dx}=-\rho u_e\frac{du_e}{dx}=\mu\left(\frac{\partial^2u}{\partial y^2}\right)_w \]</div>
+            <div class="eq">\[ \theta^2=\frac{0.45\,\nu}{u_e^6}\int_0^xu_e^5\,dx,\qquad\lambda=\frac{\theta^2}\nu\frac{du_e}{dx}\approx-0.09\ \text{at separation} \]</div>
+            <h3>Law of the wall</h3>
+            <div class="eq">\[ u_\tau=\sqrt{\frac{\tau_w}\rho},\qquad u^+=y^+,\qquad u^+=\frac1\kappa\ln y^++B \]</div>
+            <h3>Airfoil drag</h3>
+            <div class="eq">\[ c_d=\sum\frac{2\,\theta_{te}}c\left(\frac{u_{e,te}}{V_\infty}\right)^{(H_{te}+5)/2} \]</div>
+          </div>
+        </div>
+        <p class="note">Equations are numbered within this lesson.</p>
+      </section>
+    </div>
+  </div>

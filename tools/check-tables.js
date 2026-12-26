@@ -77,6 +77,28 @@ chk('App D 5 km p/1e4',At.atm(5000).p/1e4,5.4048,0.003);chk('App D 25 km p/1e3',
   const Q=[[-4.01,-0.4466],[-2.12,-0.2425],[-0.01,-0.0120],[2.15,0.2236],[4.11,0.4397],[6.01,0.6487],[8.08,0.8701]],m=Q.length,x=Q.reduce((s,q)=>s+q[0],0)/m,y=Q.reduce((s,q)=>s+q[1],0)/m;
   chk('0012: measured slope per deg',Q.reduce((s,q)=>s+(q[0]-x)*(q[1]-y),0)/Q.reduce((s,q)=>s+(q[0]-x)**2,0),0.109,5e-4);
   let c=1e9;for(const n of [20,60,200]){const d=Math.abs(A.panels(F.outline(n)).at(4*D).cd);if(!(d<c)){bad++;console.log('BAD panel drag does not fall');}c=d;}chk('pressure drag with 200 panels',c,0,0.002);}}
+// Boundary layers (Chapters 17-19): published values of the similar solutions, the momentum integral, closed forms of Thwaites' method,
+// the airfoil drag against the test shown in the lesson, and the numbers in its text and examples
+{const B=require('../src/shared/boundary.js'),A=require('../src/shared/airfoil.js'),D=Math.PI/180,z=B.similar(0),nu=1.789e-5/1.225;
+ chk('Blasius: f\'\'(0)',z.fw,0.332057,2e-6);chk('Blasius: delta*',z.ds,1.72079,2e-4);chk('Blasius: theta',z.th,0.664115,2e-4);chk('Blasius: 99% point',z.d99,4.91,0.005);chk('Blasius: H',z.H,2.59,0.005);
+ // Hartree's values of f''(0) in his variable, which is sqrt(2/(m+1)) times ours: beta = 1, 0.5, 0.2; and the separation profile
+ for(const [b,w] of [[1,1.23259],[0.5,0.92768],[0.2,0.68671]]){const m=b/(2-b),q=B.similar(m);chk('Falkner-Skan beta='+b,q.fw*Math.sqrt(2/(m+1)),w,2e-5);}
+ chk('Falkner-Skan: friction at m = -0.0904',B.similar(B.SEP).fw,0,0.006);
+ {let w=0;for(const m of [B.SEP,-0.08,-0.05,-0.02,0,0.05,0.2,0.42,0.56,0.7,1]){const q=B.similar(m);w=Math.max(w,Math.abs((1-m)/2*q.th+(2+q.H)*m*q.th-q.fw));}chk('Falkner-Skan: momentum integral (12), worst residual',w,0,1e-3);}
+ {const y=B.integrate(0,0.2,10),U=y[y.length-1][2];chk('shooting: guess 0.2 ends at',U,0.7132,5e-5);chk('  corrected guess',0.2*U**-1.5,0.332,5e-4);const v=B.integrate(0,0.4,10);chk('quiz: guess 0.4 ends at',v[v.length-1][2],1.13,0.005);}
+ // assumed profiles of Example 3, by quadrature: [g, g'(0), c_f sqrt(Re) in the table]
+ for(const [n,g,s,c] of [['line',e=>e,1,0.577],['parabola',e=>2*e-e*e,2,0.730],['cubic',e=>(3*e-e**3)/2,1.5,0.646],['sine',e=>Math.sin(Math.PI*e/2),Math.PI/2,0.655],['quartic',e=>2*e-2*e**3+e**4,2,0.685]]){let t=0;const N=4000;for(let i=0;i<N;i++){const u=g((i+0.5)/N);t+=u*(1-u)/N;}chk('Example 3, '+n,2*s/Math.sqrt(2*s/t),c,5e-4);}
+ chk('fifth root: delta from the momentum integral',(1.25*72/7*0.0225)**0.8,0.37,0.001);chk('  C_f',2*7/72*(1.25*72/7*0.0225)**0.8,0.072,2e-4);
+ chk('C_f: turbulent over laminar at 5e5',B.tur.CF(5e5)/B.lam.CF(5e5),2.9,0.05);chk('  at 1e7',B.tur.CF(1e7)/B.lam.CF(1e7),7,0.05);chk('(16): constant for 5e5',5e5*(B.tur.CF(5e5)-B.lam.CF(5e5)),1743,0.5);chk('fifth root against Schlichting at 5e6',B.tur.CF(5e6)/B.schlichting(5e6),1,0.01);
+ const Re=50*1.5/nu,q=0.5*1.225*2500;chk('Example 4: laminar',2*q*1.5*B.lam.CF(Re),2.69,0.005);chk('Example 4: turbulent',2*q*1.5*B.tur.CF(Re),15.46,0.005);chk('Example 4: mixed',2*q*1.5*B.mixed(Re,5e5),13.90,0.005);chk('Example 4: theta continuous, ratio',B.joined(Re,5e5)/B.mixed(Re,5e5),1.05,0.005);
+ chk('Example 2: drag',2*88.2*0.4*B.lam.CF(12*0.4/nu),0.1634,5e-5);{const ut=50*Math.sqrt(B.tur.cf(50/nu)/2);chk('Example 5: friction velocity',ut,1.911,5e-4);chk('Example 5: y+ = 1 (micrometers)',1e6*nu/ut,7.6,0.05);}
+ {const n=2000,L=Array.from({length:n+1},(_,i)=>({s:0.2*i/n,x:i/n,y:0,u:1-0.2*i/n})),r=B.march(L,1e4,1);chk('Thwaites, linear deceleration: closed form',B.howarth.sep,0.1231,5e-5);chk('  marching',0.2*(r.off??r.bubble),B.howarth.sep,2e-4);
+  let I=0;const x=0.1;for(let i=0;i<n;i++)I+=(1-x*(i+0.5)/n)**5*x/n;chk('  theta squared by quadrature',0.45*I/(1-x)**6,B.howarth.theta2(x),1e-7);chk('Thwaites on a flat plate',Math.sqrt(0.45),0.671,5e-4);
+  const c=B.march(Array.from({length:720},(_,i)=>({s:i*Math.PI/1440,x:i/720,y:0,u:2*Math.sin(i*Math.PI/720)})),1e4,1);chk('Thwaites, cylinder: separation (deg)',180*(c.off??c.bubble),103,0.5);}
+ {const S=A.panels(A.naca(0,0.4,0.12).outline(140)),cd=(a,t)=>B.drag(...B.around({pts:S.at(a*D).mid},6e6,t));
+  for(const [a,m] of [[-0.01,0.00811],[2.15,0.00823],[4.11,0.00879],[6.01,0.00842],[8.08,0.00995],[10.10,0.01175]])chk('0012 drag over the test at '+a+' deg',cd(a,0.05)/m,1,0.06);
+  chk('0012: drag without a trip',cd(0,1)/cd(0,0.05),0.76,0.01);chk('Example 7: plate over measured',2*B.tur.CF(60*1.5/nu)/0.0084,0.77,0.005);}
+ {let w=0;for(const u of [1,3,5])w=Math.max(w,Math.abs(B.spalding(u)/u-1));chk('Spalding: u+ = y+ to y+ of 5, largest difference',w,0,0.04);const y=B.spalding(20);chk('Spalding: logarithmic law at u+ = 20',Math.log(y)/B.KAPPA+B.B,20,0.1);}}
 // Oblique shocks (Section 9.2): classical values for air, limits, and two independent solution methods
 const OD=Math.PI/180;
 chk('M=2 theta_max deg',C.thetaMax(2,g)/OD,22.97,0.005);chk('M=2 beta at theta_max deg',C.betaMax(2,g)/OD,64.67,0.005);
