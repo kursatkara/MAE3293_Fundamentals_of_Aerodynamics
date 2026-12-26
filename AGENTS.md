@@ -24,7 +24,7 @@ Instructions for people and AI agents (Claude Code, Codex) editing this reposito
 
 ## Adding a chapter
 1. Add an entry to `src/course.json` in chapter order: `slug` (file name, words joined by hyphens, describing the
-   topic, not the chapter number), `chapter`, `title` (Title Case), `scripts` (shared scripts it needs, in order),
+   topic, not the chapter number), `chapter` (a number, or a range such as `"17–19"`), `title` (Title Case), `scripts` (shared scripts it needs, in order),
    `summary` (course home), `description` (search and link previews), and `image_alt`. Add `"gamma": false` for incompressible
    flow: the lesson then has no γ input.
 2. Create `src/lessons/<slug>/body.html` (lede, contents nav `#toc`, sections) and `modules.js` (interactives). Copy

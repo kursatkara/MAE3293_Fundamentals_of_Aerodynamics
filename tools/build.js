@@ -52,20 +52,22 @@ const pageScript = js => {
 };
 
 /* ---------- lessons ---------- */
+// a lesson may cover several chapters: "chapter": "17–19"
+const chapterName = L => `Chapter${/^\d+$/.test(L.chapter) ? '' : 's'} ${L.chapter}`;
 function lessonPage(L, i) {
   const url = course.base + 'lessons/' + L.slug + '.html';
   const prev = course.lessons[i - 1], next = course.lessons[i + 1];
-  const link = (M, cls, k) => M ? `<a class="${cls}" href="${course.base}lessons/${M.slug}.html"><span class="k">${k.replace('#', M.chapter)}</span><span class="t">${M.title}</span></a>` : '<span></span>';
+  const link = (M, cls, k) => M ? `<a class="${cls}" href="${course.base}lessons/${M.slug}.html"><span class="k">${k.replace('#', chapterName(M))}</span><span class="t">${M.title}</span></a>` : '<span></span>';
   const pager = `  <nav class="pager" aria-label="Lessons">
-    ${link(prev, 'prev', '← Chapter #')}
+    ${link(prev, 'prev', '← #')}
     <a class="home" href="${course.base}">All lessons</a>
-    ${next ? link(next, 'next', 'Chapter # →') : ''}
+    ${next ? link(next, 'next', '# →') : ''}
   </nav>
 `;
   const dir = 'src/lessons/' + L.slug + '/';
   let html = head({ title: `${L.title} · MAE 3293`, description: L.description, url,
                     image: course.base + 'assets/' + L.slug + '-preview.png', image_alt: L.image_alt });
-  html += header({ eyebrow: `MAE 3293 · Fundamentals of Aerodynamics · Chapter ${L.chapter}`, h1: L.title,
+  html += header({ eyebrow: `MAE 3293 · Fundamentals of Aerodynamics · ${chapterName(L)}`, h1: L.title,
                    gamma: L.gamma === false ? '' : GAMMA, home: course.base });
   // playgrounds that use this lesson, from the manifest
   const plays = course.playgrounds.filter(P => (P.lessons || []).some(x => x[0] === L.slug));
@@ -146,9 +148,9 @@ function homePage() {
   // Course-home thumbnails: one simple sketch per chapter (src/thumbs/<slug>.svg), inlined so it follows the theme.
   // The link-preview cards (assets/<slug>-preview.png) are only for Open Graph and link sharing.
   const chapters = course.lessons.map(L => fill(rd('src/templates/chapter.html'),
-    { ...L, thumb: rd('src/thumbs/' + L.slug + '.svg').trim() }).trimEnd()).join('\n');
+    { ...L, chapter: chapterName(L), thumb: rd('src/thumbs/' + L.slug + '.svg').trim() }).trimEnd()).join('\n');
   let html = head({ title: 'MAE 3293 Fundamentals of Aerodynamics · Interactive Lessons',
-    description: 'Interactive lessons for MAE 3293, Fundamentals of Aerodynamics, at Oklahoma State University: potential flow and the lifting cylinder, flow over airfoils, oblique shock and expansion waves, supersonic airfoils, and quasi-one-dimensional nozzle, diffuser, and wind-tunnel flows, with every figure computed live. By Kursat Kara.',
+    description: 'Interactive lessons for MAE 3293, Fundamentals of Aerodynamics, at Oklahoma State University: potential flow and the lifting cylinder, flow over airfoils, oblique shock and expansion waves, supersonic airfoils, quasi-one-dimensional nozzle, diffuser, and wind-tunnel flows, and boundary layers, with every figure computed live. By Kursat Kara.',
     url: course.base, image: course.base + 'assets/course-preview.png',
     image_alt: 'Course home for MAE 3293 Fundamentals of Aerodynamics with previews of the interactive lessons' });
   html += header({ eyebrow: 'MAE 3293 · Oklahoma State University', h1: 'Fundamentals of Aerodynamics',
