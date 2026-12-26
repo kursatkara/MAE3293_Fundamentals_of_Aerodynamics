@@ -24,6 +24,12 @@ const CARDS = {
     setup: async p => {},
     figure: () => document.getElementById('pm_fig').outerHTML
   },
+  'finite-wings': {
+    blurb: 'Downwash, induced drag, Prandtl’s lifting-line theory, taper and aspect ratio, computed live.',
+    cols: '400px 1fr',
+    setup: async p => { await p.click('#wg_pre button:nth-child(4)'); },
+    figure: () => document.getElementById('wg_fig').outerHTML
+  },
   'boundary-layers': {
     blurb: 'Laminar and turbulent boundary layers, transition, separation, and the drag of an airfoil, computed live.',
     cols: '400px 1fr',

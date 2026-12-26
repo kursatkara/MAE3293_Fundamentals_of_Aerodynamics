@@ -24,6 +24,16 @@
       "image_alt": "Airfoil divided into vortex panels with control points and normals, its pressure coefficient along the chord and the lift coefficient against the number of panels"
     },
     {
+      "slug": "finite-wings",
+      "chapter": 5,
+      "title": "Incompressible Flow over Finite Wings",
+      "gamma": false,
+      "scripts": ["wing.js", "airfoil.js", "atmosphere.js", "helpers.js", "kit.js", "flowkit.js"],
+      "summary": "Downwash and induced drag, the vortex filament and the Biot–Savart law, Prandtl’s lifting-line theory, the elliptical lift distribution, taper and twist, the effect of aspect ratio on lift and drag, induced drag in level flight, and the limits of the theory.",
+      "description": "Interactive lesson on incompressible flow over finite wings: downwash and induced drag, the Biot-Savart law and Helmholtz's theorems, horseshoe vortices, Prandtl's lifting-line theory, elliptical and general lift distributions, taper, twist, span efficiency, the effect of aspect ratio, induced drag in level flight, and the vortex lattice method. MAE 3293, Oklahoma State University.",
+      "image_alt": "Planform of a tapered wing, its drag factor against the taper ratio, and the circulation, section lift coefficient and induced angle along the span beside those of an elliptical wing"
+    },
+    {
       "slug": "compressible-flow-preliminaries",
       "chapter": 7,
       "title": "Compressible Flow: Preliminary Aspects",
@@ -261,7 +271,13 @@
       "summary": "Change the aspect ratio, taper and twist, and watch the lift along the span, the downwash and the induced drag.",
       "description": "Interactive finite wing by Prandtl’s lifting-line theory: circulation, section lift and induced angle along the span, the flow in the wake, and induced drag for tapered, twisted and elliptic wings. MAE 3293, Oklahoma State University.",
       "image_alt": "Finite wing planform with its lift distribution along the span, the flow in the wake behind it, and a table with induced drag and span efficiency",
-      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 5 (downwash and induced drag, Prandtl’s classical lifting-line theory)."
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 5 (downwash and induced drag, Prandtl’s classical lifting-line theory).",
+      "lessons": [
+        ["finite-wings", "downwash", "Section 5.1, downwash and induced drag"],
+        ["finite-wings", "elliptic", "Section 5.3.1, the elliptical lift distribution"],
+        ["finite-wings", "general", "Section 5.3.2, taper and twist"],
+        ["finite-wings", "aspect-ratio", "Section 5.3.3, the effect of aspect ratio"]
+      ]
     },
     {
       "slug": "boundary-layer",
