@@ -1,0 +1,406 @@
+  <p class="lede">An airfoil is the section of a wing without ends. A real wing has tips, and at the tips the high pressure below meets the low pressure above. The air flows around them, two vortices trail downstream, and the whole wing flies in air that these vortices push down. The wing then makes less lift than its airfoil at the same angle of attack, and it has a drag that exists even without friction: induced drag. This chapter computes both with Prandtl’s lifting-line theory and shows what the aspect ratio and the taper of a wing do. Every figure is computed live.</p>
+
+  <div class="lesson">
+    <nav class="toc" id="toc" aria-label="Lesson contents">
+      <span class="eyebrow">Contents</span>
+      <a href="#downwash"><span class="n">5.1</span><span>Downwash and induced drag</span></a>
+      <a href="#filament"><span class="n">5.2</span><span>The vortex filament and the Biot–Savart law</span></a>
+      <a href="#lifting-line"><span class="n">5.3</span><span>Prandtl’s lifting-line theory</span></a>
+      <a href="#elliptic"><span class="n">5.3.1</span><span>Elliptical lift distribution</span></a>
+      <a href="#general"><span class="n">5.3.2</span><span>General lift distribution and taper</span></a>
+      <a href="#aspect-ratio"><span class="n">5.3.3</span><span>Effect of aspect ratio</span></a>
+      <a href="#level-flight"><span class="n">+</span><span>Induced drag in level flight</span></a>
+      <a href="#beyond"><span class="n">5.5</span><span>Beyond the lifting line</span></a>
+      <a href="#check"><span class="n">?</span><span>Check your understanding</span></a>
+      <a href="#equations"><span class="n">Σ</span><span>Key equations</span></a>
+    </nav>
+
+    <div class="content">
+
+<!-- ================= 5.1 DOWNWASH ================= -->
+      <section class="sec" id="downwash" aria-labelledby="h-dw">
+        <div class="sechead"><p class="eyebrow">Section 5.1</p><h2 id="h-dw">Downwash and induced drag</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>A wing has a <b>span</b> b, from tip to tip, and a <b>planform area</b> S. Their combination</p>
+            <div class="eq">\[ A\!R=\frac{b^2}S \tag{1} \]</div>
+            <p>is the <b>aspect ratio</b>. For a rectangular wing it is b/c. Coefficients of the whole wing have capital subscripts, C<sub>L</sub> = L/(q<sub>∞</sub>S), and those of a section keep the small ones, c<sub>l</sub> = L′/(q<sub>∞</sub>c).</p>
+            <p>The pressure below a lifting wing is higher than above it. At the tips nothing separates the two, and air flows around them from the bottom to the top. Combined with the freestream, this motion becomes a <b>trailing vortex</b> behind each tip. The two turn in opposite directions, and between them the air moves down. The vertical velocity at the wing is called w, positive upward. When it is negative, as here, it is the <b>downwash</b>.</p>
+          </div>
+          <div class="prose">
+            <div class="fig narrow"><svg id="tp_fig" viewBox="0 0 420 220" role="img" aria-label="A wing seen from behind. High pressure below and low pressure above drive air around both tips. The left vortex turns clockwise and the right one counterclockwise, and between them the air moves down."></svg></div>
+            <p>Each section of the wing sees the sum of V<sub>∞</sub> and w. This <b>local relative wind</b> is inclined downward by the <b>induced angle of attack</b> α<sub>i</sub>. The section works like an airfoil at the smaller <b>effective angle of attack</b></p>
+            <div class="eq">\[ \alpha_{\mathrm{eff}}=\alpha-\alpha_i,\qquad\alpha_i\approx-\frac w{V_\infty} \tag{2} \]</div>
+          </div>
+        </div>
+        <div class="cols2">
+          <div class="prose">
+            <p>The lift of the section is perpendicular to the local relative wind, not to V<sub>∞</sub>. It is therefore tilted backward by α<sub>i</sub>, and has a component in the direction of the freestream:</p>
+            <div class="eq">\[ D_i'=L'\sin\alpha_i\approx L'\alpha_i \tag{3} \]</div>
+            <p>This is <b>induced drag</b>. It is a pressure drag, and it exists in an inviscid flow.</p>
+          </div>
+          <div class="prose">
+            <div class="key"><b>Is this a contradiction of d’Alembert’s paradox?</b> No. The paradox holds for a body that leaves the fluid behind it undisturbed. A finite wing with lift leaves two vortices, which get longer every second. The work done against the induced drag becomes their kinetic energy.</div>
+            <p>The total drag of a wing in subsonic flow is the <b>profile drag</b> of its sections, from friction and separation, plus the induced drag: C<sub>D</sub> = c<sub>d</sub> + C<sub>D,i</sub>.</p>
+          </div>
+        </div>
+
+        <div class="lab" id="dw">
+          <div class="labhead"><span class="eyebrow">Interactive 1 · The tilted lift</span><span class="note" id="dw_short"></span></div>
+          <aside class="rail" aria-label="Downwash inputs">
+            <div id="dw_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="dw_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div class="fig"><svg id="dw_fig" viewBox="0 0 760 350" role="img" aria-label="A wing section with the freestream, the downwash and the inclined local relative wind. The lift is perpendicular to the local wind and has a rearward component, the induced drag. Two bars split the geometric angle of attack into the induced and the effective angle for this wing and for an airfoil."></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--stream)"></i>Freestream</span><span><i class="sw" style="border-color:var(--exp)"></i>Downwash, local wind, α<sub>i</sub></span><span><i class="sw" style="border-color:var(--comp)"></i>Lift and induced drag</span><span><i class="sw" style="border-color:var(--accent)"></i>α<sub>eff</sub></span></div>
+            <div class="tiles" id="dw_tiles"></div>
+            <p class="note">All angles in the drawing of the section are three times as large as they are. The wing has the elliptical lift distribution of Section 5.3.1, for which every section has the same α<sub>i</sub>. Its airfoil is thin and symmetric.</p>
+          </div>
+        </div>
+
+        <h3>Worked example 1</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">A wing flies at V<sub>∞</sub> = <input type="number" id="e1_V" value="50" min="0.1" step="5" aria-label="Freestream velocity in m/s"> m/s at sea level (ρ<sub>∞</sub> = 1.225 kg/m³). One of its sections, with a chord of <input type="number" id="e1_c" value="1.5" min="0.01" step="0.1" aria-label="Chord in meters"> m, is at the geometric angle of attack α = <input type="number" id="e1_a" value="6" step="1" aria-label="Geometric angle of attack in degrees">°. The downwash there is <input type="number" id="e1_w" value="1.2" min="0" step="0.1" aria-label="Downwash speed in m/s"> m/s. The airfoil has a<sub>0</sub> = 2π per radian and α<sub>L=0</sub> = <input type="number" id="e1_z" value="-2" step="0.5" aria-label="Zero-lift angle of attack in degrees">°. Find the lift and the induced drag of the section per unit span, and compare its c<sub>l</sub> with that of the airfoil alone.</p>
+          <div class="tblwrap"><table id="e1_tab"></table></div>
+          <p class="exnote">A downwash of only 2.4% of the flight speed takes away 17% of the lift, because it has to be compared with the angle from zero lift, 8°, and not with 90°.</p>
+        </div>
+      </section>
+
+<!-- ================= 5.2 FILAMENT ================= -->
+      <section class="sec" id="filament" aria-labelledby="h-fi">
+        <div class="sechead"><p class="eyebrow">Section 5.2</p><h2 id="h-fi">The vortex filament, the Biot–Savart law, and Helmholtz’s theorems</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>The point vortex of Chapter 3 is a straight line seen from its end. In three dimensions a vortex is a line that may be curved: a <b>vortex filament</b> of strength Γ. A piece \(d\vec l\) of it induces at a point P, at the position \(\vec r\) from the piece, the velocity</p>
+            <div class="eq">\[ d\vec V=\frac\Gamma{4\pi}\,\frac{d\vec l\times\vec r}{|\vec r|^3} \tag{4} \]</div>
+            <p>This is the <b>Biot–Savart law</b>, known from the magnetic field of an electric current. For a straight filament at the distance h from P the integral gives</p>
+            <div class="eq">\[ V=\frac\Gamma{4\pi h}\left(\cos A-\cos B\right) \tag{5} \]</div>
+            <p>A and B are the angles between the direction of the filament and the lines from its two ends to P.</p>
+          </div>
+          <div class="prose">
+            <div class="fig narrow"><svg id="bs_fig" viewBox="0 0 420 232" role="img" aria-label="A straight vortex filament of strength gamma with a point P at the distance h. An element dl at the position r from P, and the angles A and B from the filament to the lines that connect its two ends with P."></svg></div>
+            <p>Two cases are used all the time:</p>
+            <div class="eq">\[ \begin{aligned}\text{infinite: }&A=0,\;B=\pi:&V&=\frac\Gamma{2\pi h}\\\text{semi-infinite: }&A=\tfrac\pi2,\;B=\pi:&V&=\frac\Gamma{4\pi h}\end{aligned} \tag{6} \]</div>
+            <p>In the second case P is level with the end of the filament. The result is half that of the infinite one, by symmetry.</p>
+          </div>
+        </div>
+        <div class="prose" style="max-width:none">
+          <div class="key"><b>Helmholtz’s vortex theorems</b> for an inviscid, incompressible flow. (1) The strength of a vortex filament is the same along its whole length. (2) A filament cannot end in the fluid. It extends to the boundaries of the fluid or to infinity, or it forms a closed path.</div>
+          <details class="deriv"><summary>Derivation of (5) <span>(two steps)</span></summary><div class="inner">
+            <div class="dstep"><span class="k">1</span><div><p>All pieces of a straight filament induce velocities in the same direction, normal to the plane of the filament and P. With θ the angle between \(d\vec l\) and \(\vec r\):</p><div class="eq">\[ V=\frac\Gamma{4\pi}\int\frac{\sin\theta}{r^2}\,dl \]</div></div></div>
+            <div class="dstep"><span class="k">2</span><div><p>From the geometry r = h/sin θ, and the position along the filament is l = −h/tan θ, so dl = h dθ/sin²θ. Then</p><div class="eq">\[ V=\frac\Gamma{4\pi h}\int_A^B\sin\theta\,d\theta=\frac\Gamma{4\pi h}(\cos A-\cos B) \]</div></div></div>
+          </div></details>
+        </div>
+
+        <h3>Worked example 2</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">An airliner with a weight of <input type="number" id="e2_W" value="2500" min="1" step="100" aria-label="Weight in kilonewtons"> kN and a span of <input type="number" id="e2_b" value="60" min="1" step="5" aria-label="Span in meters"> m approaches a runway at <input type="number" id="e2_V" value="75" min="1" step="5" aria-label="Speed in m/s"> m/s (ρ<sub>∞</sub> = 1.225 kg/m³). Its wake has rolled up into two vortices at the distance b₀ = πb/4 from each other. Find their strength, the speed at which they sink, and the downwash halfway between them, far behind the airplane.</p>
+          <p>By the Kutta–Joukowski theorem, a vortex of span b₀ has the lift L = ρ<sub>∞</sub>V<sub>∞</sub>Γb₀. Section 5.3.1 shows where the factor π/4 comes from.</p>
+          <div class="tblwrap"><table id="e2_tab"></table></div>
+          <p class="exnote">Far behind the airplane each vortex is infinite in both directions, so the first line of (6) applies. The vortices carry each other down at about 2 m/s and stay strong for minutes. A small airplane that follows must keep a distance of several kilometers. A slow, heavy airplane leaves the strongest wake, since Γ ∝ L/(V<sub>∞</sub>b).</p>
+        </div>
+      </section>
+
+<!-- ================= 5.3 LIFTING LINE ================= -->
+      <section class="sec" id="lifting-line" aria-labelledby="h-ll">
+        <div class="sechead"><p class="eyebrow">Section 5.3</p><h2 id="h-ll">Prandtl’s classical lifting-line theory</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>By the Kutta–Joukowski theorem, a vortex fixed in a stream has lift. Ludwig Prandtl replaced the wing by such a <b>bound vortex</b>. It cannot end at the tips, by Helmholtz’s second theorem, so it continues downstream as two <b>free trailing vortices</b>. The three together form a <b>horseshoe vortex</b>.</p>
+            <p>One horseshoe is too simple: its downwash is infinite at the tips. The remedy is to superpose many horseshoes of different spans, with their bound parts on one line, the <b>lifting line</b>. The circulation Γ(y) is then largest where the most of them overlap. In the limit it varies continuously, and a sheet of trailing vortices leaves the whole span.</p>
+          </div>
+          <div class="prose">
+            <p>Where Γ changes along the span by dΓ, a trailing vortex of the strength dΓ leaves the line. It is semi-infinite, so (6) gives its velocity at another point y<sub>0</sub> of the line. The sum over the span is the downwash:</p>
+            <div class="eq">\[ w(y_0)=-\frac1{4\pi}\int_{-b/2}^{b/2}\frac{(d\Gamma/dy)\,dy}{y_0-y} \tag{7} \]</div>
+            <div class="key"><b>A wing that makes lift at all must have trailing vortices.</b> Γ is zero at the tips, where the pressures above and below are equal, and not zero in between. So dΓ/dy cannot vanish everywhere.</div>
+          </div>
+        </div>
+
+        <div class="lab" id="hs">
+          <div class="labhead"><span class="eyebrow">Interactive 2 · From one horseshoe to the lifting line</span><span class="note" id="hs_short"></span></div>
+          <aside class="rail" aria-label="Horseshoe vortex inputs">
+            <div id="hs_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="hs_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div class="fig"><svg id="hs_fig" viewBox="0 0 760 610" role="img" aria-label="Horseshoe vortices with their bound parts on a line across the span and their legs trailing downstream, the circulation along the span as a staircase beside an ellipse, and the vertical velocity along the line, which is infinite at each trailing vortex and approaches a constant downwash as their number grows"></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--accent)"></i>This number of vortices</span><span><i class="sw" style="border-color:var(--mach);border-top-style:dashed"></i>Continuous elliptical distribution</span><span><i class="sw" style="border-color:var(--exp)"></i>Trailing vortices, stronger = thicker</span></div>
+            <div class="tiles" id="hs_tiles"></div>
+            <p class="note">The dots are the downwash halfway between the trailing vortices, measured by the angle θ of equation (11). The small arrows show the motion just above the wake: inward from both tips. Outside the tips the air moves up. Birds and airplanes in formation fly in this upwash.</p>
+          </div>
+        </div>
+
+        <div class="cols2">
+          <div class="prose">
+            <p><b>The equation for Γ.</b> With (2) and (7) the induced angle at y<sub>0</sub> is</p>
+            <div class="eq">\[ \alpha_i(y_0)=\frac1{4\pi V_\infty}\int_{-b/2}^{b/2}\frac{(d\Gamma/dy)\,dy}{y_0-y} \tag{8} \]</div>
+            <p>The section at y<sub>0</sub> works like an airfoil at α<sub>eff</sub>, with the lift slope a<sub>0</sub> of its airfoil: c<sub>l</sub> = a<sub>0</sub>(α<sub>eff</sub> − α<sub>L=0</sub>). It also obeys c<sub>l</sub> = 2Γ/(V<sub>∞</sub>c). For a thin airfoil, a<sub>0</sub> = 2π, the two give α<sub>eff</sub> = Γ/(πV<sub>∞</sub>c) + α<sub>L=0</sub>.</p>
+          </div>
+          <div class="prose">
+            <p>Since α = α<sub>eff</sub> + α<sub>i</sub>, the <b>fundamental equation of lifting-line theory</b> follows:</p>
+            <div class="eq">\[ \begin{aligned}\alpha(y_0)={}&\frac{\Gamma(y_0)}{\pi V_\infty c(y_0)}+\alpha_{L=0}(y_0)\\&+\frac1{4\pi V_\infty}\int_{-b/2}^{b/2}\frac{(d\Gamma/dy)\,dy}{y_0-y}\end{aligned} \tag{9} \]</div>
+            <p>The shape of the wing gives α, c and α<sub>L=0</sub>. The only unknown is Γ(y). Once it is known, integration over the span gives</p>
+            <div class="eq">\[ \begin{gathered}C_L=\frac2{V_\infty S}\int_{-b/2}^{b/2}\Gamma\,dy\\C_{D,i}=\frac2{V_\infty S}\int_{-b/2}^{b/2}\Gamma\,\alpha_i\,dy\end{gathered} \tag{10} \]</div>
+          </div>
+        </div>
+      </section>
+
+<!-- ================= 5.3.1 ELLIPTIC ================= -->
+      <section class="sec" id="elliptic" aria-labelledby="h-el">
+        <div class="sechead"><p class="eyebrow">Section 5.3.1</p><h2 id="h-el">Elliptical lift distribution</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>Start from a distribution that makes the integral simple. With Γ<sub>0</sub> the circulation at midspan and the variable θ from the left tip (0) to the right tip (π):</p>
+            <div class="eq">\[ \begin{gathered}y=-\frac b2\cos\theta\\\Gamma=\Gamma_0\sqrt{1-\left(\frac{2y}b\right)^2}=\Gamma_0\sin\theta\end{gathered} \tag{11} \]</div>
+            <p>The downwash (7) is then the same at every point of the span:</p>
+            <div class="eq">\[ w=-\frac{\Gamma_0}{2b},\qquad\alpha_i=\frac{\Gamma_0}{2bV_\infty} \tag{12} \]</div>
+            <p>From (10), L = ρ<sub>∞</sub>V<sub>∞</sub>Γ<sub>0</sub>πb/4, which turns Γ<sub>0</sub> into C<sub>L</sub>:</p>
+            <div class="eq">\[ \alpha_i=\frac{C_L}{\pi A\!R} \tag{13} \]</div>
+            <div class="eq">\[ C_{D,i}=\frac{C_L^2}{\pi A\!R} \tag{14} \]</div>
+          </div>
+          <div class="prose">
+            <div class="fig narrow"><svg id="el_fig" viewBox="0 0 420 232" role="img" aria-label="An elliptical distribution of lift along the span, the constant downwash below it, and the elliptical planform that produces both, with a straight quarter-chord line."></svg></div>
+            <p><b>Which wing has this lift distribution?</b> Without twist, and with one airfoil along the span, α and α<sub>i</sub> are constant, so α<sub>eff</sub> and c<sub>l</sub> are constant too. Then c = 2Γ/(V<sub>∞</sub>c<sub>l</sub>) follows Γ: the planform is an ellipse.</p>
+            <div class="key"><b>The two central results.</b> Induced drag grows with the square of the lift, so it matters most in slow flight and in tight turns. And it falls as 1/AR: a wing with twice the aspect ratio has half the induced drag coefficient at the same C<sub>L</sub>.</div>
+          </div>
+        </div>
+        <div class="prose" style="max-width:none">
+          <details class="deriv"><summary>Derivation of (12), (13) and (14) <span>(three steps)</span></summary><div class="inner">
+            <div class="dstep"><span class="k">1</span><div><p>With (11), (dΓ/dy)dy = Γ<sub>0</sub> cos θ dθ and y<sub>0</sub> − y = (b/2)(cos θ − cos θ<sub>0</sub>). Glauert’s integral from Chapter 4, with n = 1, is π:</p><div class="eq">\[ w(\theta_0)=-\frac{\Gamma_0}{2\pi b}\int_0^\pi\frac{\cos\theta\,d\theta}{\cos\theta-\cos\theta_0}=-\frac{\Gamma_0}{2b} \]</div></div></div>
+            <div class="dstep"><span class="k">2</span><div><p>Lift, with dy = (b/2) sin θ dθ:</p><div class="eq">\[ L=\rho_\infty V_\infty\Gamma_0\frac b2\int_0^\pi\sin^2\theta\,d\theta=\rho_\infty V_\infty\Gamma_0\frac{\pi b}4 \]</div><p>One horseshoe with the strength Γ<sub>0</sub> and the span πb/4 has the same lift. Set L = ½ρ<sub>∞</sub>V<sub>∞</sub>²SC<sub>L</sub> to find Γ<sub>0</sub> = 2V<sub>∞</sub>SC<sub>L</sub>/(πb), and insert it into (12):</p><div class="eq">\[ \alpha_i=\frac{SC_L}{\pi b^2}=\frac{C_L}{\pi A\!R} \]</div></div></div>
+            <div class="dstep"><span class="k">3</span><div><p>α<sub>i</sub> is constant and comes out of the integral for the drag in (10). What remains is C<sub>L</sub>:</p><div class="eq">\[ C_{D,i}=\alpha_i\,\frac2{V_\infty S}\int_{-b/2}^{b/2}\Gamma\,dy=\alpha_iC_L=\frac{C_L^2}{\pi A\!R} \]</div></div></div>
+          </div></details>
+        </div>
+
+        <h3>Worked example 3</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">An airplane with an elliptical wing without twist has a span of <input type="number" id="e3_b" value="11.2" min="0.1" step="0.1" aria-label="Span in meters"> m, a wing area of <input type="number" id="e3_S" value="22.5" min="0.1" step="0.5" aria-label="Wing area in square meters"> m² and a weight of <input type="number" id="e3_W" value="29" min="0.1" step="1" aria-label="Weight in kilonewtons"> kN. It flies level at <input type="number" id="e3_V" value="100" min="1" step="5" aria-label="Speed in m/s"> m/s at an altitude of 3 km, where ρ<sub>∞</sub> = 0.909 kg/m³. Find the circulation at midspan, the downwash, the induced drag, and the angle of attack measured from zero lift. The airfoil is thin.</p>
+          <div class="tblwrap"><table id="e3_tab"></table></div>
+          <p class="exnote">The induced drag is 1.6% of the lift. At half the speed C<sub>L</sub> would be four times as large, C<sub>D,i</sub> 16 times, and the force D<sub>i</sub> four times.</p>
+        </div>
+      </section>
+
+<!-- ================= 5.3.2 GENERAL ================= -->
+      <section class="sec" id="general" aria-labelledby="h-ge">
+        <div class="sechead"><p class="eyebrow">Section 5.3.2</p><h2 id="h-ge">General lift distribution and the effect of taper</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>The ellipse Γ<sub>0</sub> sin θ is the first term of a Fourier sine series. Any distribution that is zero at both tips can be written as the full series:</p>
+            <div class="eq">\[ \Gamma(\theta)=2bV_\infty\sum_{n=1}^NA_n\sin n\theta \tag{15} \]</div>
+            <p>Insert it into (9). The integral is again Glauert’s, and at each θ<sub>0</sub> a linear equation for the A<sub>n</sub> remains:</p>
+            <div class="eq">\[ \begin{aligned}\alpha(\theta_0)-\alpha_{L=0}(\theta_0)={}&\frac{4b}{a_0c(\theta_0)}\sum_{n=1}^NA_n\sin n\theta_0\\&+\sum_{n=1}^NnA_n\frac{\sin n\theta_0}{\sin\theta_0}\end{aligned} \tag{16} \]</div>
+            <p>The second sum is α<sub>i</sub>(θ<sub>0</sub>). For a<sub>0</sub> = 2π the factor in front of the first is 2b/(πc). Written at N points of the span, (16) is a system of N equations for N coefficients. If the wing is symmetric about midspan, only odd n occur, and half the span is enough.</p>
+          </div>
+          <div class="prose">
+            <p>Only the first coefficient carries lift. All of them carry induced drag:</p>
+            <div class="eq">\[ C_L=\pi A\!R\,A_1 \tag{17} \]</div>
+            <div class="eq">\[ C_{D,i}=\frac{C_L^2}{\pi A\!R}(1+\delta)=\frac{C_L^2}{\pi eA\!R} \tag{18} \]</div>
+            <div class="eq">\[ \delta=\sum_{n=2}^Nn\left(\frac{A_n}{A_1}\right)^2,\quad e=\frac1{1+\delta} \tag{19} \]</div>
+            <div class="key"><b>The elliptical distribution is the best one.</b> δ is a sum of squares. It is zero only if every A<sub>n</sub> beyond the first is zero, and that is the ellipse. For a given span and lift no other flat wing has less induced drag. The number e is the <b>span efficiency factor</b>.</div>
+          </div>
+        </div>
+        <div class="prose" style="max-width:none">
+          <details class="deriv"><summary>Derivation of (17), (18) and (19) <span>(two steps)</span></summary><div class="inner">
+            <div class="dstep"><span class="k">1</span><div><p>Lift. The integral of sin nθ sin θ from 0 to π is π/2 for n = 1 and zero for all other n:</p><div class="eq">\[ C_L=\frac2{V_\infty S}\int_{-b/2}^{b/2}\Gamma\,dy=\frac{2b^2}S\sum_{n=1}^NA_n\int_0^\pi\sin n\theta\sin\theta\,d\theta=\pi A\!R\,A_1 \]</div></div></div>
+            <div class="dstep"><span class="k">2</span><div><p>Drag. In Γα<sub>i</sub>dy the factor sin θ cancels. In the product of the two series only the terms with equal indices survive:</p><div class="eq">\[ C_{D,i}=\frac{2b^2}S\int_0^\pi\Bigl(\sum_{n=1}^NA_n\sin n\theta\Bigr)\Bigl(\sum_{m=1}^NmA_m\sin m\theta\Bigr)d\theta=\pi A\!R\sum_{n=1}^NnA_n^2 \]</div><p>Take A<sub>1</sub>² out of the sum and replace it by (C<sub>L</sub>/πAR)².</p></div></div>
+          </div></details>
+        </div>
+        <div class="cols2">
+          <div class="prose">
+            <p><b>Taper.</b> An elliptical wing is expensive to build. Straight edges are cheap, and the <b>taper ratio</b> c<sub>t</sub>/c<sub>r</sub>, tip chord over root chord, is free to choose. For AR = 8 a rectangular wing has δ = 0.068. With c<sub>t</sub>/c<sub>r</sub> = 0.4 only 0.013 is left: within about 1% of the ellipse. Taper also moves the load toward the root, which makes the structure lighter.</p>
+          </div>
+          <div class="prose">
+            <p><b>The price of taper.</b> The small chords near the tip must carry their load at a high c<sub>l</sub>. On a rectangular wing the largest c<sub>l</sub> is at the root, and the stall starts there. On a strongly tapered wing it is far outboard, near the ailerons. A twist that lowers the angle of the tips, <b>washout</b>, moves it inboard again.</p>
+          </div>
+        </div>
+
+        <div class="lab" id="wg">
+          <div class="labhead"><span class="eyebrow">Interactive 3 · Design a wing</span><span class="note" id="wg_short"></span></div>
+          <aside class="rail" aria-label="Wing inputs">
+            <div id="wg_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="wg_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div class="fig"><svg id="wg_fig" viewBox="0 0 760 560" role="img" aria-label="Planform of a tapered wing to scale, the drag factor delta against the taper ratio, and along the span the circulation, the section lift coefficient and the induced angle, each beside the values of an elliptical wing with the same lift"></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--accent)"></i>This wing</span><span><i class="sw" style="border-color:var(--mach);border-top-style:dashed"></i>Elliptical wing, same AR and C<sub>L</sub></span><span><i class="sw" style="border-color:var(--comp)"></i>Largest c<sub>l</sub>: where stall is likely to start</span></div>
+            <div class="tiles" id="wg_tiles"></div>
+            <p class="note">Solution of (16) with 24 odd terms for a thin airfoil. The curve of δ is for the chosen aspect ratio, C<sub>L</sub> and twist; without twist it does not depend on C<sub>L</sub>.</p>
+          </div>
+        </div>
+        <p class="note">More to try: the <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/playgrounds/finite-wing.html">Finite Wing playground</a> also shows the flow in the wake behind the wing.</p>
+
+        <h3>Worked examples 4–5</h3>
+        <div id="exW">
+          <div class="tabs" role="tablist" aria-label="Lifting-line example">
+            <button role="tab" aria-selected="true" data-ex="w4">Example 4 · Two terms by hand</button>
+            <button role="tab" aria-selected="false" data-ex="w5">Example 5 · A tapered wing</button>
+          </div>
+          <div data-expanel="w4" class="prose" style="max-width:none">
+            <p class="problem">A rectangular wing of aspect ratio <input type="number" id="e4_R" value="6" min="1" step="1" aria-label="Aspect ratio"> with a thin symmetric airfoil and no twist is at α = <input type="number" id="e4_a" value="5" step="1" aria-label="Angle of attack in degrees">°. Find C<sub>L</sub>, C<sub>D,i</sub> and δ from two terms of the series.</p>
+            <p>The load is symmetric, so the two terms are A<sub>1</sub> and A<sub>3</sub>. Write (16) at θ = π/2, midspan, and at θ = π/4. With c = b/AR the factor is k = 2b/(πc) = 2AR/π, and sin(3π/2) = −1:</p>
+            <div class="eq">\[ \begin{aligned}\theta=\tfrac\pi2:&\quad(k+1)A_1-(k+3)A_3=\alpha\\\theta=\tfrac\pi4:&\quad\Bigl(\tfrac k{\sqrt2}+1\Bigr)A_1+\Bigl(\tfrac k{\sqrt2}+3\Bigr)A_3=\alpha\end{aligned} \]</div>
+            <div class="tblwrap"><table id="e4_tab"></table></div>
+            <p class="exnote">Two terms give the lift to 1.2%, but only half of δ. The drag is less sensitive than that, since δ is a small correction: C<sub>D,i</sub> is 4.6% low, and half of this comes from the lift.</p>
+          </div>
+          <div data-expanel="w5" class="prose" style="max-width:none" hidden>
+            <p class="problem">A wing without twist has the aspect ratio <input type="number" id="e5_R" value="8" min="4" max="20" step="1" aria-label="Aspect ratio"> and the taper ratio <input type="number" id="e5_t" value="0.4" min="0.05" max="1" step="0.05" aria-label="Taper ratio">. Its airfoil has a<sub>0</sub> = 2π per radian and α<sub>L=0</sub> = <input type="number" id="e5_z" value="-1.5" step="0.5" aria-label="Zero-lift angle in degrees">°. Find C<sub>L</sub> and C<sub>D,i</sub> at α = <input type="number" id="e5_a" value="4" step="1" aria-label="Angle of attack in degrees">°, and C<sub>L</sub> of the airfoil at the same angle.</p>
+            <p>The lift slope of a wing that is not elliptical follows from the solution of (16) and is written in the form (21) of the next section, with a second small number τ. Here δ and τ come from the solution with 24 terms.</p>
+            <div class="tblwrap"><table id="e5_tab"></table></div>
+            <div class="row" style="flex-wrap:wrap;gap:6px"><button type="button" class="mini" id="e5_go">Show this wing in Interactive 3</button></div>
+            <p class="exnote">α<sub>L=0</sub> of a wing without twist is that of its airfoil: at zero lift there are no trailing vortices and no downwash.</p>
+          </div>
+        </div>
+      </section>
+
+<!-- ================= 5.3.3 ASPECT RATIO ================= -->
+      <section class="sec" id="aspect-ratio" aria-labelledby="h-ar">
+        <div class="sechead"><p class="eyebrow">Section 5.3.3</p><h2 id="h-ar">Effect of aspect ratio</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>For ordinary wings δ is below about 0.1. The aspect ratio, in contrast, varies from 6 for a light airplane to more than 30 for a sailplane. It is by far the stronger influence on C<sub>D,i</sub>.</p>
+            <p><b>Drag of two wings.</b> Let wings 1 and 2 have the same airfoil and the same C<sub>L</sub>, and nearly the same e. Their profile drag is equal, so</p>
+            <div class="eq">\[ C_{D,1}=C_{D,2}+\frac{C_L^2}{\pi e}\left(\frac1{A\!R_1}-\frac1{A\!R_2}\right) \tag{20} \]</div>
+            <p>A test of one wing gives the drag of all others. Prandtl confirmed this in Göttingen with rectangular wings of aspect ratios from 1 to 7.</p>
+          </div>
+          <div class="prose">
+            <p><b>Lift slope.</b> For an elliptical wing C<sub>L</sub> = a<sub>0</sub>(α − α<sub>L=0</sub> − C<sub>L</sub>/(πAR)). Solve for C<sub>L</sub> and differentiate. For other planforms a small number τ is added, as δ is for the drag:</p>
+            <div class="eq">\[ a=\frac{dC_L}{d\alpha}=\frac{a_0}{1+\dfrac{a_0}{\pi A\!R}(1+\tau)} \tag{21} \]</div>
+            <p>Here a<sub>0</sub> and a are per radian. A thin airfoil has 2π. An elliptical wing has 2π/(1 + 2/AR): 4.71 for AR = 6.</p>
+            <div class="key"><b>What a finite span does to the lift curve.</b> The slope is smaller, and α<sub>L=0</sub> stays the same. A wing of low aspect ratio needs a larger angle of attack for the same lift.</div>
+          </div>
+        </div>
+
+        <div class="lab" id="ar">
+          <div class="labhead"><span class="eyebrow">Interactive 4 · Lift slope and aspect ratio</span><span class="note" id="ar_short"></span></div>
+          <aside class="rail" aria-label="Aspect ratio inputs">
+            <div id="ar_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="ar_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div class="fig"><svg id="ar_fig" viewBox="0 0 760 420" role="img" aria-label="Lift coefficient against angle of attack for an airfoil and for a rectangular wing of the chosen aspect ratio, and the lift slope of rectangular wings against aspect ratio from the lifting line, from a vortex lattice and from Helmbold’s formula. The methods agree at large aspect ratios and differ strongly below 4."></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--accent)"></i>Lifting line</span><span><i class="sw" style="border-color:var(--ink)"></i>● Vortex lattice (Section 5.5)</span><span><i class="sw" style="border-color:var(--exp)"></i>Helmbold’s formula (24)</span><span><i class="sw" style="border-color:var(--mach);border-top-style:dashed"></i>Airfoil, 2π</span></div>
+            <div class="tiles" id="ar_tiles"></div>
+            <p class="note">Rectangular wings without twist, thin symmetric airfoil, inviscid flow. Real wings stall at the upper end of the angles shown.</p>
+          </div>
+        </div>
+
+        <h3>Worked example 6</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">A wing model with AR = <input type="number" id="e6_1" value="6" min="0.5" step="1" aria-label="Aspect ratio of the model">, in a wind tunnel at α = <input type="number" id="e6_a" value="7" step="0.5" aria-label="Angle of attack in degrees">°, has C<sub>L</sub> = <input type="number" id="e6_l" value="0.6" step="0.05" aria-label="Lift coefficient"> and C<sub>D</sub> = <input type="number" id="e6_d" value="0.029" step="0.001" aria-label="Drag coefficient">. What angle of attack and what drag coefficient does a wing with the same airfoil and AR = <input type="number" id="e6_2" value="10" min="0.5" step="1" aria-label="Aspect ratio of the second wing"> have at the same C<sub>L</sub>? Assume elliptical lift distributions.</p>
+          <div class="tblwrap"><table id="e6_tab"></table></div>
+          <p class="exnote">Both wings have the same α<sub>eff</sub> and the same c<sub>d</sub>. Only the induced parts change. The lift-to-drag ratio rises from 20.7 to 28.1. The numbers are made up for this exercise.</p>
+        </div>
+      </section>
+
+<!-- ================= LEVEL FLIGHT ================= -->
+      <section class="sec" id="level-flight" aria-labelledby="h-lf">
+        <div class="sechead"><p class="eyebrow">Application</p><h2 id="h-lf">Induced drag in level flight</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p>For a whole airplane the drag coefficient is written as</p>
+            <div class="eq">\[ C_D=C_{D,0}+\frac{C_L^2}{\pi eA\!R} \tag{22} \]</div>
+            <p>C<sub>D,0</sub> is the drag coefficient at zero lift, of all parts of the airplane. The factor e now also covers the part of the viscous drag that grows with the lift. It is called the <b>Oswald efficiency factor</b> and is typically 0.7 to 0.85, below the e of the wing alone.</p>
+            <p>In level flight L = W, so C<sub>L</sub> = W/(q<sub>∞</sub>S). The induced drag as a force becomes</p>
+            <div class="eq">\[ D_i=\frac{W^2}{\pi e\,q_\infty b^2} \tag{23} \]</div>
+          </div>
+          <div class="prose">
+            <p>The wing area has dropped out. What counts is the weight per span, W/b, and the speed. The drag at zero lift grows with V<sub>∞</sub>², the induced drag falls with 1/V<sub>∞</sub>².</p>
+            <p>The sum of the two is smallest where they are equal:</p>
+            <div class="eq">\[ C_{D,0}=\frac{C_L^2}{\pi eA\!R},\qquad\left(\frac LD\right)_{\max}=\frac12\sqrt{\frac{\pi eA\!R}{C_{D,0}}} \]</div>
+            <div class="key"><b>Below the speed of least drag, slower flight needs more thrust.</b> At takeoff and landing most of the drag is induced drag. In fast cruise it is a smaller part, but still a large one for an airliner.</div>
+          </div>
+        </div>
+
+        <div class="lab" id="lf">
+          <div class="labhead"><span class="eyebrow">Interactive 5 · Drag of an airplane in level flight</span><span class="note" id="lf_short"></span></div>
+          <aside class="rail" aria-label="Airplane inputs">
+            <div id="lf_ctl" style="display:flex;flex-direction:column;gap:14px"></div>
+            <div class="sep"></div>
+            <span class="lbl">Try</span>
+            <div class="presets" id="lf_pre" style="flex-direction:column"></div>
+          </aside>
+          <div class="labmain">
+            <div class="fig"><svg id="lf_fig" viewBox="0 0 760 420" role="img" aria-label="Drag against speed in level flight: the drag at zero lift rises, the induced drag falls, and their sum has a minimum where they are equal. Beside it, the drag polar of the airplane with the current point and the point of the largest lift-to-drag ratio."></svg></div>
+            <div class="legend"><span><i class="sw" style="border-color:var(--exp)"></i>Induced drag</span><span><i class="sw" style="border-color:var(--mach);border-top-style:dashed"></i>Drag at zero lift</span><span><i class="sw" style="border-color:var(--accent)"></i>Total</span><span>○ Least drag</span></div>
+            <div class="tiles" id="lf_tiles"></div>
+            <p class="note">A light airplane: W = 11 kN, S = 16 m², C<sub>D,0</sub> = 0.027, e = 0.8. The curves start at the stall, C<sub>L</sub> = 1.5. The span changes at constant wing area and weight; the heavier structure of a longer wing is not included. Density from the standard atmosphere. Drag the point along the curve.</p>
+          </div>
+        </div>
+
+        <h3>Worked example 7</h3>
+        <div class="prose" style="max-width:none">
+          <p class="problem">The light airplane of Interactive 5 (W = <input type="number" id="e7_W" value="11" min="0.1" step="1" aria-label="Weight in kilonewtons"> kN, S = <input type="number" id="e7_S" value="16" min="0.1" step="1" aria-label="Wing area in square meters"> m², b = <input type="number" id="e7_b" value="11" min="0.1" step="0.5" aria-label="Span in meters"> m, C<sub>D,0</sub> = 0.027, e = 0.8) flies level at sea level (ρ<sub>∞</sub> = 1.225 kg/m³) at <input type="number" id="e7_V" value="55" min="1" step="5" aria-label="Speed in m/s"> m/s. Find (a) the induced drag and the total drag, and (b) the speed of least drag and the drag there.</p>
+          <div class="tblwrap"><table id="e7_tab"></table></div>
+          <p class="exnote">At 55 m/s the induced drag is 21% of the total. At the speed of least drag, 39.6 m/s, it is one half.</p>
+        </div>
+      </section>
+
+<!-- ================= 5.5 BEYOND ================= -->
+      <section class="sec" id="beyond" aria-labelledby="h-be">
+        <div class="sechead"><p class="eyebrow">Sections 5.4 and 5.5</p><h2 id="h-be">Beyond the lifting line</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <p><b>What the theory assumes.</b> The chord has shrunk to a line, so the downwash is taken at a single point of each section, and the flow around each section is that of an airfoil. This is good for straight wings with AR above about 4. It fails for low aspect ratios, for swept wings and for delta wings.</p>
+            <p><b>A nonlinear lifting line (Section 5.4).</b> Near stall c<sub>l</sub> is no longer linear in α<sub>eff</sub>. The theory can still be used by iteration:</p>
+            <ol>
+              <li>Assume Γ(y), for example an ellipse.</li>
+              <li>Compute α<sub>i</sub>(y) from (8), and α<sub>eff</sub> = α − α<sub>i</sub>.</li>
+              <li>Read c<sub>l</sub> at α<sub>eff</sub> from measured data of the airfoil.</li>
+              <li>Compute the new Γ = ½V<sub>∞</sub>c c<sub>l</sub>.</li>
+              <li>Move the old Γ a small part of the way, about 5%, toward the new one, and repeat until it no longer changes.</li>
+            </ol>
+          </div>
+          <div class="prose">
+            <p><b>Lifting-surface theory (Section 5.5).</b> The next step is to spread the vortices over the whole planform. In the <b>vortex lattice method</b> the wing is divided into panels. Each has a horseshoe vortex with its bound part on the panel’s quarter-chord line, and a control point at three quarters of the panel’s chord, as in the two-panel example of <a href="https://kursatkara.github.io/MAE3293_Fundamentals_of_Aerodynamics/lessons/incompressible-flow-over-airfoils.html#panel">Chapter 4</a>. No flow through the surface at each control point gives a linear system for the strengths. The velocities come from (5).</p>
+            <p>The points in Interactive 4 are computed in this way. For rectangular wings the lifting line gives a lift slope that is too high by 4% at AR = 10, 8% at AR = 6, 23% at AR = 2 and 40% at AR = 1.</p>
+            <p><b>A formula for all aspect ratios.</b> H. B. Helmbold (1942) found for straight wings</p>
+            <div class="eq">\[ a=\frac{a_0}{\sqrt{1+\left(\dfrac{a_0}{\pi A\!R}\right)^2}+\dfrac{a_0}{\pi A\!R}} \tag{24} \]</div>
+            <p>For large AR it approaches the lifting line, and for AR → 0 and a<sub>0</sub> = 2π it gives a = πAR/2. For rectangular wings it stays within 8% of the vortex lattice.</p>
+          </div>
+        </div>
+      </section>
+
+<!-- ================= QUIZ ================= -->
+      <section class="sec" id="check" aria-labelledby="h-q">
+        <div class="sechead"><p class="eyebrow">Self-check</p><h2 id="h-q">Check your understanding</h2></div>
+        <p class="lede" style="font-size:15.5px">Pick an answer to see whether it is right and why. <span class="score" id="q_score"></span></p>
+        <div class="quiz" id="quiz"></div>
+      </section>
+
+<!-- ================= KEY EQUATIONS ================= -->
+      <section class="sec" id="equations" aria-labelledby="h-eqs">
+        <div class="sechead"><p class="eyebrow">Summary</p><h2 id="h-eqs">Key equations</h2></div>
+        <div class="cols2">
+          <div class="prose">
+            <h3>Downwash and vortices</h3>
+            <div class="eq">\[ A\!R=\frac{b^2}S,\qquad\alpha_{\mathrm{eff}}=\alpha-\alpha_i,\qquad D_i'=L'\alpha_i \]</div>
+            <div class="eq">\[ d\vec V=\frac\Gamma{4\pi}\,\frac{d\vec l\times\vec r}{|\vec r|^3} \]</div>
+            <div class="eq">\[ V=\frac\Gamma{2\pi h}\ \text{(infinite)},\qquad V=\frac\Gamma{4\pi h}\ \text{(semi-infinite)} \]</div>
+            <div class="eq">\[ w(y_0)=-\frac1{4\pi}\int_{-b/2}^{b/2}\frac{(d\Gamma/dy)\,dy}{y_0-y} \]</div>
+            <h3>Elliptical lift distribution</h3>
+            <div class="eq">\[ \Gamma=\Gamma_0\sin\theta,\qquad w=-\frac{\Gamma_0}{2b} \]</div>
+            <div class="eq">\[ \alpha_i=\frac{C_L}{\pi A\!R},\qquad C_{D,i}=\frac{C_L^2}{\pi A\!R} \]</div>
+          </div>
+          <div class="prose">
+            <h3>Any wing</h3>
+            <div class="eq">\[ \Gamma=2bV_\infty\sum A_n\sin n\theta,\qquad C_L=\pi A\!R\,A_1 \]</div>
+            <div class="eq">\[ C_{D,i}=\frac{C_L^2}{\pi eA\!R},\qquad\frac1e=1+\sum_{n=2}^Nn\left(\frac{A_n}{A_1}\right)^2 \]</div>
+            <div class="eq">\[ a=\frac{a_0}{1+\dfrac{a_0}{\pi A\!R}(1+\tau)} \]</div>
+            <h3>Airplane in level flight</h3>
+            <div class="eq">\[ C_D=C_{D,0}+\frac{C_L^2}{\pi eA\!R},\qquad D_i=\frac{W^2}{\pi e\,q_\infty b^2} \]</div>
+            <div class="eq">\[ \left(\frac LD\right)_{\max}=\frac12\sqrt{\frac{\pi eA\!R}{C_{D,0}}} \]</div>
+          </div>
+        </div>
+        <p class="note">Equations are numbered within this lesson.</p>
+      </section>
+    </div>
+  </div>
