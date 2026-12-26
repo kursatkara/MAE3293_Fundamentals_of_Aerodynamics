@@ -50,6 +50,33 @@ chk('App D 5 km p/1e4',At.atm(5000).p/1e4,5.4048,0.003);chk('App D 25 km p/1e3',
  const u=P.cylinder(1,1,6*Math.PI);chk('Gamma = 6 pi V R: r/R (28)',-u.stag[0][1],2.62,0.005);chk('  speed there',Math.hypot(...u.vel(...u.stag[0])),0,1e-9);
  const v=P.cylinder(1,1,6);chk('circulation: curve around the cylinder',P.circulation(v.vel,0.6,0.1,1.9),6,1e-6);chk('circulation: curve beside it',P.circulation(v.vel,2.6,0,1),0,1e-6);
  const w=500/(1.225*25),us=w/(T*0.15);chk('Example 8: Gamma',w,16.327,5e-4);chk('Example 8: rev/min',us/0.15*60/T,1103,1);}
+// Airfoils (Chapter 4): thin airfoil theory against numerical integration of its own equations, the panel method against the exact Joukowski
+// solution and the separate panel method of the playgrounds, and the numbers in the text and examples of the lesson
+{const A=require('../src/shared/airfoil.js'),P=require('../src/shared/potential.js'),D=Math.PI/180,pi=Math.PI;
+ const I=(fn,a=0,b=pi,n=20000)=>{let s=0;for(let i=0;i<n;i++)s+=fn(a+(b-a)*(i+0.5)/n);return s*(b-a)/n;},split=(tp,fn)=>I(fn,0,tp)+I(fn,tp,pi);
+ const F=A.naca(0.02,0.4,0.12),T=A.thin(4*D,0.02,0.4,400),s=t=>F.slope((1-Math.cos(t))/2),sp=fn=>split(T.tp,fn);
+ chk('thin: A0 by quadrature',T.A[0],4*D-sp(s)/pi,1e-7);for(const n of [1,2,7])chk('thin: A'+n+' by quadrature',T.A[n],2/pi*sp(t=>s(t)*Math.cos(n*t)),1e-7);
+ chk('thin: alpha L=0 by (16)',T.a0,-sp(t=>s(t)*(Math.cos(t)-1))/pi,1e-7);chk('thin: slope of the camber line',(F.zc(0.7001)-F.zc(0.6999))/2e-4,F.slope(0.7),1e-9);
+ chk('thin: cl from the circulation',I(t=>T.gamma(t)*Math.sin(t),0,pi,4000),T.cl,1e-4);chk('thin: cm,le from the load',-I(t=>T.gamma(t)*(1-Math.cos(t))/2*Math.sin(t),0,pi,4000),T.cmle,1e-4);
+ {let worst=0;const n=40000;for(const x0 of [0.7,1.1,1.9,2.6]){let v=0;for(let i=0;i<n;i++){const t=pi*(i+0.5)/n;v+=(T.gamma(t)*Math.sin(t)-T.gamma(x0)*Math.sin(x0))/(Math.cos(t)-Math.cos(x0));}worst=Math.max(worst,Math.abs(v/n/2-(4*D-s(x0))));}
+  chk('thin: camber line is a streamline (8)',worst,0,2e-3);}   // the principal value of ∫dθ/(cos θ - cos θ0) is zero
+ chk('Example 5: integral of the slope',sp(s),0.0141,5e-5);chk('Example 5: theta_p',T.tp,1.3694,5e-5);chk('Example 5: alpha L=0',T.a0/D,-2.077,5e-4);chk('Example 5: cl',T.cl,0.6664,5e-5);chk('Example 5: cm,c/4',T.cm,-0.0531,5e-5);chk('Example 5: xcp',T.xcp,0.3297,5e-5);
+ {const p=A.thin(0,0.02,0.5);chk('Example 4: alpha L=0 = -2h/c',p.a0,-0.04,1e-9);chk('Example 4: cm = -pi h/c',p.cm,-0.02*pi,1e-9);chk('  per percent of camber: deg',-0.02/D,-1.15,0.005);chk('  cl',4*pi*0.01,0.126,5e-4);chk('  cm',-pi*0.01,-0.031,5e-4);chk('preset: zero lift at -4.15 deg',A.thin(0,0.04,0.4).a0/D,-4.15,0.005);}
+ {const q=0.5*1.225*3600,L=q*1.5*0.65;chk('Example 1: L',L,2149.9,0.05);chk('Example 1: Gamma',L/(1.225*60),29.25,1e-9);chk('Example 1: Re/1e6',1.225*60*1.5/1.789e-5/1e6,6.163,5e-4);chk('Example 1: xcp (m)',1.5*(0.25+0.05/0.65),0.490,5e-4);
+  chk('Example 2: angle (deg)',29.25/(2*pi*15)/60/D,0.296,5e-4);chk('Example 3: L',2*pi*4*D*1531.25*2,1343.4,0.05);chk('Example 3: pl - pu',1.225*50*2*4*D*50*1.5/Math.sin(pi/3),740.6,0.05);chk('Example 3: lift of the front half',0.5+1/pi,0.82,0.005);
+  chk('Example 6: xac/c',0.25-0.006/0.84,0.2429,5e-5);chk('Example 6: cm,ac at both points',-0.049+0.02*(-0.006/0.84),-0.043+0.86*(-0.006/0.84),1e-9);
+  const g=[3/8,1/8];chk('Example 7: first condition',4*g[0]-4*g[1],1,1e-12);chk('Example 7: second condition',4/3*g[0]+4*g[1],1,1e-12);chk('Example 7: xcp/c',(g[0]/8+5*g[1]/8)/(g[0]+g[1]),0.25,1e-12);}
+ for(const [e,h] of [[0.1,0],[0.1,0.1]]){const J=A.joukowski(e,h,5*D,1,P.cylinder),o=[];for(let i=0;i<=300;i++){const t=J.te-2*pi*i/300;o.push(J.foil(J.a*Math.cos(t),J.a*Math.sin(t)));}
+  chk('Joukowski h='+h+': panels against exact, cl ratio',A.panels(o).at(5*D).cl/J.cl,1,0.01);
+  const n=J.speed(J.te+1e-4);chk('  speed at the cusp',J.edge,n,2e-3);}
+ {const rd=f=>require('fs').readFileSync(__dirname+'/../src/shared/'+f,'utf8').split('\n').filter(l=>!/module\.exports/.test(l)).join('\n'),Play=new Function(['core.js','quasi1d.js','figures.js'].map(rd).join('\n')+'\nreturn Play;')();
+  const C=Play.calc,mine=(m,p,t,a)=>A.panels(A.naca(m,p,t).outline(140)).at(a*D);
+  for(const [code,m,p,t] of [['0012',0,0.4,0.12],['2412',0.02,0.4,0.12],['6409',0.06,0.4,0.09]])for(const a of [0,5]){const q=C.panels(code,a*D),r=mine(m,p,t,a);chk('panels '+code+' at '+a+' deg: cl against figures.js',r.cl,q.clGamma,1e-6);let w=0;r.mid.forEach((z,i)=>{w=Math.max(w,Math.abs(z.cp-q.pts[i].cp));});chk('  Cp, largest difference',w,0,1e-6);}}
+ {const B=A.panels(A.naca(0,0.4,0.12).outline(200)),lift=a=>B.at(a*D).cl;chk('0012: panel slope per deg',lift(1),0.121,5e-4);chk('0012: panels over 2 pi',lift(1)/(2*pi*D),1.10,0.005);chk('0012: panel suction peak at 10 deg',Math.min(...B.at(10*D).mid.map(q=>q.cp)),-6.0,0.05);chk('0012: panels over the test at 10.10 deg',lift(10.1)/1.0775,1.13,0.005);
+  // least squares through the points of Ladson (120 grit) from -4 to 8 deg
+  const Q=[[-4.01,-0.4466],[-2.12,-0.2425],[-0.01,-0.0120],[2.15,0.2236],[4.11,0.4397],[6.01,0.6487],[8.08,0.8701]],m=Q.length,x=Q.reduce((s,q)=>s+q[0],0)/m,y=Q.reduce((s,q)=>s+q[1],0)/m;
+  chk('0012: measured slope per deg',Q.reduce((s,q)=>s+(q[0]-x)*(q[1]-y),0)/Q.reduce((s,q)=>s+(q[0]-x)**2,0),0.109,5e-4);
+  let c=1e9;for(const n of [20,60,200]){const d=Math.abs(A.panels(F.outline(n)).at(4*D).cd);if(!(d<c)){bad++;console.log('BAD panel drag does not fall');}c=d;}chk('pressure drag with 200 panels',c,0,0.002);}}
 // Oblique shocks (Section 9.2): classical values for air, limits, and two independent solution methods
 const OD=Math.PI/180;
 chk('M=2 theta_max deg',C.thetaMax(2,g)/OD,22.97,0.005);chk('M=2 beta at theta_max deg',C.betaMax(2,g)/OD,64.67,0.005);

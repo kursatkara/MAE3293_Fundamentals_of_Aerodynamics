@@ -8,10 +8,20 @@
       "chapter": 3,
       "title": "Potential Flow and the Lifting Cylinder",
       "gamma": false,
-      "scripts": ["potential.js", "helpers.js", "kit.js"],
+      "scripts": ["potential.js", "helpers.js", "kit.js", "flowkit.js"],
       "summary": "Inviscid, incompressible flow: Bernoulli’s equation, the Venturi, the low-speed wind tunnel and the Pitot tube, the pressure coefficient, Laplace’s equation, the four elementary flows and their superposition, the half-body and the Rankine oval, the circular cylinder without and with circulation, and the Kutta–Joukowski theorem.",
       "description": "Interactive lesson on incompressible potential flow: Bernoulli's equation, the Venturi, the low-speed wind tunnel, the Pitot tube, the pressure coefficient, Laplace's equation, uniform, source, doublet and vortex flow, superposition into half-bodies and Rankine ovals, flow over a circular cylinder without and with circulation, d'Alembert's paradox and the Kutta-Joukowski theorem. MAE 3293, Oklahoma State University.",
       "image_alt": "Streamlines over a circular cylinder with circulation, its two stagnation points and the surface pressure arrows, with the pressure coefficient around the surface"
+    },
+    {
+      "slug": "incompressible-flow-over-airfoils",
+      "chapter": 4,
+      "title": "Incompressible Flow over Airfoils",
+      "gamma": false,
+      "scripts": ["potential.js", "airfoil.js", "helpers.js", "kit.js", "flowkit.js"],
+      "summary": "Airfoil nomenclature and characteristics, the vortex sheet, the Kutta condition, Kelvin’s theorem and the starting vortex, thin airfoil theory for symmetric and cambered airfoils, the aerodynamic center, the vortex panel method, and a comparison with wind-tunnel data for the NACA 0012.",
+      "description": "Interactive lesson on incompressible flow over airfoils: NACA airfoils, the vortex sheet, the Kutta condition, Kelvin's circulation theorem and the starting vortex, thin airfoil theory for symmetric and cambered airfoils, zero-lift angle, moment and aerodynamic center, the vortex panel method, and theory against wind-tunnel data for the NACA 0012. MAE 3293, Oklahoma State University.",
+      "image_alt": "Airfoil divided into vortex panels with control points and normals, its pressure coefficient along the chord and the lift coefficient against the number of panels"
     },
     {
       "slug": "compressible-flow-preliminaries",
@@ -199,7 +209,8 @@
       "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 3 (lifting flow over a cylinder) and Chapter 4 (the Kutta condition). The transformation itself is treated in Milne-Thomson, <i>Theoretical Aerodynamics</i>.",
       "lessons": [
         ["potential-flow-lifting-cylinder", "lifting", "Chapter 3, lifting flow over a cylinder"],
-        ["potential-flow-lifting-cylinder", "kutta-joukowski", "Chapter 3, the Kutta–Joukowski theorem"]
+        ["potential-flow-lifting-cylinder", "kutta-joukowski", "Chapter 3, the Kutta–Joukowski theorem"],
+        ["incompressible-flow-over-airfoils", "kutta", "Chapter 4, the Kutta condition"]
       ]
     },
     {
@@ -210,7 +221,12 @@
       "summary": "Bend a camber line and turn a flap. Read lift and moment from the coefficients A₀, A₁ and A₂, and check them against a panel method.",
       "description": "Interactive thin airfoil theory: drag the camber line of a NACA 4-digit airfoil and a plain flap, see the vortex sheet and the load along the chord, and compare lift, moment, zero-lift angle and center of pressure with a vortex panel method. MAE 3293, Oklahoma State University.",
       "image_alt": "Airfoil with its camber line and vortex sheet, the load along the chord from thin airfoil theory and from a panel method, two lift curves and a table with the coefficients",
-      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 4 (classical thin airfoil theory: the symmetric airfoil and the cambered airfoil)."
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 4 (classical thin airfoil theory: the symmetric airfoil and the cambered airfoil).",
+      "lessons": [
+        ["incompressible-flow-over-airfoils", "symmetric", "Chapter 4, thin airfoil theory: symmetric airfoil"],
+        ["incompressible-flow-over-airfoils", "cambered", "Chapter 4, the cambered airfoil"],
+        ["incompressible-flow-over-airfoils", "aerodynamic-center", "Chapter 4, the aerodynamic center"]
+      ]
     },
     {
       "slug": "panel-method",
@@ -221,7 +237,11 @@
       "summary": "Drag an airfoil into shape and watch its pressure distribution, lift, pitching moment and critical Mach number follow.",
       "description": "Interactive vortex panel method: shape an airfoil by dragging points on its surface and read the pressure coefficient, lift, pitching moment, critical Mach number, and estimates of transition and separation. MAE 3293, Oklahoma State University.",
       "image_alt": "Airfoil with streamlines and points to drag, its pressure coefficient along the chord from a vortex panel method, and a table with lift, moment and critical Mach number",
-      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 4 (the vortex sheet, the Kutta condition, the vortex panel method) and Chapter 11 (critical Mach number)."
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapter 4 (the vortex sheet, the Kutta condition, the vortex panel method) and Chapter 11 (critical Mach number).",
+      "lessons": [
+        ["incompressible-flow-over-airfoils", "panel", "Chapter 4, the vortex panel method"],
+        ["incompressible-flow-over-airfoils", "real", "Chapter 4, theory and wind-tunnel data"]
+      ]
     },
     {
       "slug": "finite-wing",
@@ -242,7 +262,10 @@
       "summary": "Follow the layer along a plate, an airfoil or a cylinder, from laminar flow through transition to separation. Trip it, or change the Reynolds number.",
       "description": "Interactive boundary layer on a flat plate, an airfoil and a circular cylinder: laminar growth, transition, trips, turbulent flow and separation by the methods of Thwaites, Michel and Head. MAE 3293, Oklahoma State University.",
       "image_alt": "Boundary layer on an airfoil, laminar and then turbulent, with its velocity profile, the skin friction along the surface and a table of transition and separation points",
-      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapters 17–19 (introduction to boundary layers, laminar and turbulent boundary layers). The integral methods of Thwaites and Head are in White, <i>Viscous Fluid Flow</i>."
+      "reading": "Anderson, <i>Fundamentals of Aerodynamics</i>, Chapters 17–19 (introduction to boundary layers, laminar and turbulent boundary layers). The integral methods of Thwaites and Head are in White, <i>Viscous Fluid Flow</i>.",
+      "lessons": [
+        ["incompressible-flow-over-airfoils", "real", "Chapter 4, the real airfoil"]
+      ]
     },
     {
       "slug": "mach-waves-sonic-boom",

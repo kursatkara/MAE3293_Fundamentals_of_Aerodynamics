@@ -18,6 +18,12 @@ const CARDS = {
     setup: async p => {},
     figure: () => { const s = document.getElementById('lc_fig').cloneNode(true); s.setAttribute('viewBox', '0 0 760 600'); return s.outerHTML; }
   },
+  'incompressible-flow-over-airfoils': {
+    blurb: 'The Kutta condition, thin airfoil theory, the vortex panel method, and wind-tunnel data, computed live.',
+    cols: '400px 1fr',
+    setup: async p => {},
+    figure: () => document.getElementById('pm_fig').outerHTML
+  },
   'compressible-flow-preliminaries': {
     blurb: 'Perfect-gas thermodynamics, entropy, compressibility, and total conditions, computed live.',
     cols: '420px 1fr',
